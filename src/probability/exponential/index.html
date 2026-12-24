@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>已经等了半小时，接下来十分钟还等不到电话的机会有多大？ — 概率论 7.2 指数分布</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+:root{--ink:#17354a;--muted:#486477;--line:#d7e2e7;--blue:#006d95;--green:#16634f;--orange:#d47616;--wait:#2578a8;--gone:#d4dde2}
+body{margin:0;background:#f6f8f8;color:var(--ink);font:17px/1.75 "Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{width:min(1080px,93%);margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px 0 16px;border-bottom:1px solid #cddae0}
+header strong{display:flex;align-items:center;gap:9px;color:#0d405b;font-size:20px;white-space:nowrap}
+header strong svg{width:34px;height:34px}
+header span{font-size:14px;color:#435f71}
+h1,h2,h3,p{margin:0;text-wrap:pretty}
+h1{font-size:clamp(25px,2.9vw,36px);line-height:1.4;margin:26px 0 12px;letter-spacing:-.02em}
+.lead{font-size:18px;max-width:62em}
+code{font-family:Consolas,"Cascadia Mono",monospace;font-size:.93em;background:#eef3f5;border-radius:5px;padding:1px 5px}
+.lab{display:grid;grid-template-columns:minmax(285px,31%) minmax(0,1fr);background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:22px 0}
+aside{background:#fff8e8;border-right:1px solid #ebcc90;padding:20px;display:flex;flex-direction:column;gap:13px}
+.tag{display:inline-block;white-space:nowrap;flex-shrink:0;font-size:14px;font-weight:700;border-radius:5px;padding:2px 9px;line-height:1.55}
+.tag.do{color:#754109;background:#ffedc0;border:1px solid #e5be74}
+.tag.see{color:white;background:#16634f;border:1px solid #16634f}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.btns{display:grid;gap:8px}
+.btns.row3{grid-template-columns:repeat(3,1fr)}
+.btns.row2{grid-template-columns:1fr}
+button{font:inherit;cursor:pointer;min-height:44px;border:1.5px solid #be862f;border-radius:10px;background:#fffdf6;color:var(--ink);font-size:15px;font-weight:600;padding:7px 10px;text-align:center;touch-action:manipulation;line-height:1.4}
+button[aria-pressed=true]{background:#86520e;border-color:#86520e;color:white}
+button.primary{background:#16634f;border-color:#16634f;color:white}
+button.primary[aria-pressed=true]{background:#0d4637;border-color:#0d4637;color:white}
+button.secondary{background:#fffdf6;border-color:#b79c6b;color:#3e4f5c;font-size:14px;min-height:40px}
+button:focus-visible,input:focus-visible{outline:3px solid #865003;outline-offset:2px}
+.reset{min-height:36px;border:0;background:none;color:var(--blue);font-size:15px;padding:4px 2px}
+.reset:before{content:"↺ "}
+.ctrl-block{background:#fffdf6;border:1px solid #ebd7ac;border-radius:12px;padding:12px 13px;display:flex;flex-direction:column;gap:9px}
+.ctrl-title{font-size:15px;font-weight:700;line-height:1.55;color:#4f3108}
+.guess-hint{font-size:14px;color:#7a4a0c;background:#fff3d4;border-radius:8px;padding:7px 10px;line-height:1.55}
+.slider-row{display:flex;flex-direction:column;gap:4px}
+.slider-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:15px;font-weight:600}
+.slider-val{font-size:15px;font-weight:700;color:#005777;background:#e4f2f8;padding:1px 8px;border-radius:6px;white-space:nowrap}
+input[type=range]{width:100%;height:30px;margin:0;accent-color:#86520e;cursor:pointer}
+.ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);padding:0 2px}
+.challenges{display:flex;flex-direction:column;gap:8px}
+.ch-card{background:#fffdf6;border:1px solid #e7d3a5;border-left:4px solid #c9923b;border-radius:8px;padding:9px 11px;font-size:14px;line-height:1.55}
+.ch-card.done{background:#eef8f4;border-color:#b8dfd0;border-left-color:#16634f}
+.ch-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:2px}
+.ch-status{font-size:12px;font-weight:700;color:#8a5d1c;white-space:nowrap}
+.ch-card.done .ch-status{color:#16634f}
+.view{padding:22px 26px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.out{background:#f0f8f4;border-left:4px solid #227259;border-radius:0 10px 10px 0;padding:13px 16px;line-height:1.75}
+.out .topline{justify-content:flex-start;gap:10px;margin-bottom:4px;flex-wrap:wrap}
+.out .q{font-weight:700;color:#104d3f}
+.reading{font-size:19px;font-weight:700;color:#115a49}
+.why{margin-top:6px;font-size:16px;color:#143e36;display:flex;flex-direction:column;gap:6px}
+.viz-box{border:1px solid var(--line);border-radius:14px;padding:15px 17px;background:#fbfdfd;display:flex;flex-direction:column;gap:11px}
+.grid-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 14px}
+.grid-summary{font-size:17px;font-weight:700;color:var(--ink)}
+.mode-pill{font-size:13px;font-weight:700;padding:2px 9px;border-radius:99px;background:#e6f2f7;color:#0b5878;white-space:nowrap}
+.mode-pill.bus{background:#f9ecd9;color:#8c4d0c}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:#334e60}
+.legend-item{display:flex;align-items:center;gap:6px}
+.dot-swatch{width:11px;height:11px;border-radius:50%;flex-shrink:0}
+.dot-swatch.wait{background:var(--wait)}.dot-swatch.gone{background:var(--gone)}.dot-swatch.got{background:var(--orange)}.dot-swatch.still{background:var(--green)}
+#dot-grid{width:100%;height:auto;display:block;background:white;border:1px solid #e3ecef;border-radius:10px;padding:6px}
+@keyframes popOrange{0%{fill:#ffb24c}100%{fill:#d47616}}
+.dot-flash{animation:popOrange .45s ease-out}
+.cond-box{border:1px solid #cde0d8;border-radius:12px;padding:13px 15px;background:#f7fbf9;display:flex;flex-direction:column;gap:9px}
+.cond-title{font-size:15px;font-weight:700;color:#115342}
+.cond-empty{font-size:15px;color:var(--muted)}
+.cond-bar{display:flex;height:36px;border-radius:9px;overflow:hidden;background:#e6eef1;border:1px solid #c9d9df}
+.cond-seg{display:flex;align-items:center;justify-content:center;color:white;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;transition:width .15s ease}
+.cond-seg.still{background:var(--green)}.cond-seg.got{background:var(--orange)}
+.cond-labels{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;font-size:15px;font-weight:600}
+.cond-labels .still-txt{color:var(--green)}.cond-labels .got-txt{color:#a8590d}
+.log-box{border:1px solid var(--line);border-radius:12px;padding:13px 15px;background:white}
+.log-title{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:8px}
+.log-empty{font-size:14px;color:var(--muted)}
+.small-note{font-size:13.5px;color:var(--muted);line-height:1.6}
+.log-fluct{margin-top:8px}
+.th-short{display:none}
+table.log-tbl{width:100%;border-collapse:collapse;font-size:14px}
+table.log-tbl th,table.log-tbl td{padding:6px 8px;border-bottom:1px solid #e6eef1;text-align:right}table.log-tbl td{white-space:nowrap}
+table.log-tbl th:first-child,table.log-tbl td:first-child{text-align:left}
+table.log-tbl th{color:var(--muted);font-weight:600;background:#f5f9fa}
+table.log-tbl td.pct-cell{font-weight:700;color:var(--green)}
+details{font-size:15px;background:#f6f9fa;border:1px solid #e1eaee;border-radius:10px;padding:10px 14px}
+summary{cursor:pointer;font-weight:700;color:var(--blue)}
+details p{margin-top:8px;line-height:1.7}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid #cbdedc;padding:16px 0 26px;margin-top:22px;color:#476070;font-size:14px;line-height:1.8}
+footer a{color:var(--blue)}
+@media(max-width:860px){.lab{display:block}aside{border-right:0;border-bottom:1px solid #ebcc90;padding:16px}.view{padding:16px}.lead{font-size:16px}body{font-size:16px}}
+@media(max-width:520px){.th-long{display:none}.th-short{display:inline}table.log-tbl th{white-space:nowrap}}
+@media(max-width:420px){header{display:block}header span{display:block;margin-top:4px}.reading{font-size:17px}table.log-tbl{font-size:13px}table.log-tbl th,table.log-tbl td{padding:5px 4px}}
+</style>
+
+<style>
+.wc-extra{margin:20px auto;padding:22px;background:#fff8e8;border-radius:14px;border:1px solid #e7d7b8}
+.wc-extra p{margin:9px 0}.wc-extra button{color:white;background:#00678a;border:0;border-radius:9px;padding:10px 18px;font:inherit;font-weight:bold;cursor:pointer}
+.wc-extra #trialFeedback:not(:empty){background:#e2f4ec;color:#0b5143;padding:12px 15px}
+.wc-reading{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 18px;margin:10px 0 17px;padding:0 0 0 12px;border-left:3px solid #72aa99;color:#3c5967;font:400 15px/1.75 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;text-align:left}
+.wc-reading a{color:#006486;text-underline-offset:3px;text-decoration:underline;font-weight:600}
+.wc-reading a:focus-visible,.wc-more a:focus-visible{outline:3px solid #b96709;outline-offset:2px}
+.wc-more{display:block;max-width:1180px;width:92%;margin:24px auto;padding:14px 0;border-top:1px solid #cbdedc;font:16px/1.7 system-ui,sans-serif}
+.wc-more a{color:#006486;text-decoration:underline;text-underline-offset:4px}
+</style>
+</head>
+<body id="top">
+<header><strong><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#006d95"/><path d="M6 10q7-2 12 2 5-4 12-2v16q-7-2-12 2-5-4-12-2Z" fill="#f7fcff"/><path d="M18 12v16" stroke="#006d95" stroke-width="2"/><path d="M23 6v12l3-2 3 2V6" fill="#ffc060"/></svg>武辰</strong><span>概率论 · 7.2 指数分布的无记忆性</span><a style="font-size:16px;color:#006683;white-space:nowrap" href="../index.html">实验目录</a></header>
+<main>
+<h1>已经等了半小时，接下来十分钟还等不到电话的机会有多大？</h1><div class="wc-reading"><span>建议先读《大白话概率论》第 7.2 节，再来做这个实验。</span><a target="_blank" rel="noopener" href="https://wuchen2018.github.io/probability-book/samples/exponential-distribution.pdf">读本节样章（PDF）↗</a></div>
+<p class="lead">假设总机平均每小时接到 3 通电话。电话随时可能打来，每小时平均 3 通这个数一直不变，前一段时间有没有来电，也不影响后一段时间。满足这几个条件时，书里说，从开始等到第一通电话打来的时间就服从指数分布。你已经守着电话等了一阵，一通都没来。很多人会觉得：等了这么久，电话也该来了。那么，接下来十分钟还等不到电话的机会，会比刚坐下时小吗？我们来模拟看看：下面有 1000 个人和你一样，同时坐下来等第一通电话，你来找找看。</p>
+
+<section class="lab" aria-label="指数分布无记忆性模拟实验">
+  <aside>
+    <div class="topline">
+      <span class="tag do">你可以操作</span>
+      <button type="button" class="reset" id="reset">重来</button>
+    </div>
+
+    <div class="ctrl-block">
+      <p class="ctrl-title">选择场景</p>
+      <div class="btns row2">
+        <button type="button" id="mode-phone" aria-pressed="true">等电话</button>
+        <button type="button" id="mode-bus" aria-pressed="false">等公交：准点每 30 分钟一班</button>
+      </div>
+    </div>
+
+    <div class="ctrl-block" id="guess-box">
+      <p class="ctrl-title">先猜一下：已经等了半小时的人里，再等十分钟还接不到电话的，比刚坐下时多、少，还是差不多？</p>
+      <div class="btns row3">
+        <button type="button" id="guess-more" data-guess="多" aria-pressed="false">多</button>
+        <button type="button" id="guess-less" data-guess="少" aria-pressed="false">少</button>
+        <button type="button" id="guess-same" data-guess="差不多" aria-pressed="false">差不多</button>
+      </div>
+      <p class="guess-hint" id="guess-hint" hidden></p>
+    </div>
+
+    <div class="ctrl-block">
+      <div class="slider-row">
+        <div class="slider-head">
+          <label for="slider-s">已经等了几分钟</label>
+          <span class="slider-val" id="val-s">0 分钟</span>
+        </div>
+        <input type="range" id="slider-s" min="0" max="30" step="1" value="0">
+        <div class="ticks"><span>0 分钟</span><span>15 分钟</span><span>30 分钟</span></div>
+      </div>
+
+      <button type="button" class="primary" id="btn-wait10" aria-pressed="false">再等 10 分钟</button>
+      <button type="button" class="secondary" id="btn-resample">重新抽一批人</button>
+      <p class="small-note">等公交时滑块最多拖到 29 分钟：车每 30 分钟一班，等满 30 分钟的人都已经上车了。换一批随机的人，记录清空。“重来”还会把场景、猜测和挑战一起清空。</p>
+    </div>
+
+    <div class="challenges">
+      <div class="ch-card" id="ch1">
+        <div class="ch-head">
+          <strong>挑战一（等电话）</strong>
+          <span class="ch-status" id="ch1-status">进行中</span>
+        </div>
+        <p>试着找一个“已经等了”的时间，让“再等 10 分钟也接不到”的比例明显变小（比如低于 50%）。先说好，这样的时间可能根本找不到：至少试 3 个时间，最早和最晚相差 15 分钟以上，比一比就行。</p>
+      </div>
+      <div class="ch-card" id="ch2">
+        <div class="ch-head">
+          <strong>挑战二（等公交）</strong>
+          <span class="ch-status" id="ch2-status">未达成</span>
+        </div>
+        <p>切到“等公交”，再找一个让比例低于 50% 的时间。</p>
+      </div>
+    </div>
+  </aside>
+
+  <div class="view">
+    <div class="out" aria-live="polite">
+      <div class="topline">
+        <span class="tag see">结果</span>
+        <span class="q">还在等的人里，再等十分钟也接不到的占多少？</span>
+      </div>
+      <div class="reading" id="reading"></div>
+      <div class="why" id="why"></div>
+    </div>
+
+    <div class="viz-box">
+      <div class="grid-head">
+        <span class="grid-summary" id="grid-summary">已经等了 0 分钟：还在等的有 1000 人</span>
+        <span class="mode-pill" id="mode-pill">当前：等电话</span>
+      </div>
+      <div class="legend">
+        <span class="legend-item"><i class="dot-swatch wait"></i>还在等</span>
+        <span class="legend-item"><i class="dot-swatch gone"></i>已经走了</span>
+        <span class="legend-item"><i class="dot-swatch got"></i><span id="leg-got">这 10 分钟里接到了</span></span>
+        <span class="legend-item"><i class="dot-swatch still"></i><span id="leg-still">再等 10 分钟也没接到</span></span>
+      </div>
+      <svg id="dot-grid" viewBox="0 0 640 400" role="img" aria-label="1000 个等待者的状态方阵"></svg>
+    </div>
+
+    <div class="cond-box">
+      <div class="cond-title" id="cond-title">把还在等的 1000 人当成 100%</div>
+      <div class="cond-empty" id="cond-empty">点左侧“再等 10 分钟”，这里会画出还在等的人里，没接到和接到的比例。</div>
+      <div id="cond-visual" hidden>
+        <div class="cond-bar" role="img" aria-label="还在等的人再等 10 分钟的结果比例条">
+          <div class="cond-seg still" id="cond-still" style="width:0%"></div>
+          <div class="cond-seg got" id="cond-got" style="width:0%"></div>
+        </div>
+        <div class="cond-labels" style="margin-top:8px">
+          <span class="still-txt" id="cond-still-lbl"></span>
+          <span class="got-txt" id="cond-got-lbl"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="log-box">
+      <div class="log-title" id="log-title">实验记录（等电话，最多留 6 行）</div>
+      <div class="log-empty" id="log-empty">每次点“再等 10 分钟”，这里就会记下一行，方便你对比不同时间的比例。</div>
+      <table class="log-tbl" id="log-tbl" hidden>
+        <thead>
+          <tr>
+            <th><span class="th-long">已等时间</span><span class="th-short">已等</span></th>
+            <th>还在等</th>
+            <th id="log-col-m"><span class="th-long">再等 10 分钟没接到</span><span class="th-short">没接到</span></th>
+            <th><span class="th-long">没接到的比例</span><span class="th-short">比例</span></th>
+          </tr>
+        </thead>
+        <tbody id="log-body"></tbody>
+      </table>
+      <p class="small-note log-fluct" id="log-fluct" hidden>这 1000 个人是随机抽的，每次的比例会在 6 成上下晃几个百分点，这是随机造成的，不是规律变了。想看得更稳，可以点“重新抽一批人”多试几次。</p>
+    </div>
+
+    <details>
+      <summary>这些人的来电时间是怎么抽的</summary>
+      <p>在“等电话”场景里，总机平均每小时接到 3 通电话，也就是平均每分钟 λ = 3 ÷ 60 = 0.05 通。我们给每个人都抽一个 0 到 1 之间的随机数 U，再用公式 <code>T = −20 × ln(U)</code> 算出这个人的来电时间（单位是分钟）。按公式算，不管前面已经等了多久，还在等的人里再等 10 分钟仍接不到的比例都是 <code>e^(−0.5) ≈ 60.65%</code>。</p>
+      <p>在“等公交”场景里，公交车准点每 30 分钟一班，每个人到站的时刻是随机的，所以我们用 <code>T = 30 × U</code> 在 0 到 30 分钟之间均匀抽等待时间。按公式算，已等 s 分钟（s 小于 20）时，再等 10 分钟还等不到的比例是 <code>(20 − s) ÷ (30 − s)</code>；一旦已经等了 20 分钟以上，接下来 10 分钟内车一定会来，没等到的比例就是 0。</p>
+      <p>因为页面每次都是随机抽 1000 个人，所以算出来的比例会在理论值上下小幅晃动；等得越久，还在等的人数越少，这个晃动也会稍微明显一点。</p>
+    </details>
+  </div>
+</section>
+</main>
+<footer>
+  <div><div>《大白话概率论》 · 第 7 章　7.2 指数分布 · 纸书第 303 页起</div><a href="https://wuchen2018.github.io/probability-book/samples/exponential-distribution.pdf">阅读公开样章（PDF）</a></div>
+  <a href="#top">回到顶部 ↑</a>
+</footer>
+<script>
+(() => {
+  const TOTAL = 1000;
+  const COLS = 40, ROWS = 25;
+  const NS = 'http://www.w3.org/2000/svg';
+
+  const svg = document.getElementById('dot-grid');
+  const circles = [];
+  for (let i = 0; i < TOTAL; i++) {
+    const col = i % COLS;
+    const row = Math.floor(i / COLS);
+    const c = document.createElementNS(NS, 'circle');
+    c.setAttribute('cx', String(10 + col * 15.9));
+    c.setAttribute('cy', String(10 + row * 15.8));
+    c.setAttribute('r', '5.2');
+    c.setAttribute('fill', '#2578a8');
+    svg.appendChild(c);
+    circles.push(c);
+  }
+
+  let mode = 'phone';
+  let pushed = false;
+  let guess = null;
+  let ch1Done = false;
+  let ch2Done = false;
+  let phoneTimes = [];
+  let busTimes = [];
+  let phoneLog = [];
+  let busLog = [];
+
+  const sliderS = document.getElementById('slider-s');
+  const valS = document.getElementById('val-s');
+  const btnPhone = document.getElementById('mode-phone');
+  const btnBus = document.getElementById('mode-bus');
+  const btnWait10 = document.getElementById('btn-wait10');
+  const btnResample = document.getElementById('btn-resample');
+  const guessBox = document.getElementById('guess-box');
+  const guessBtns = Array.from(document.querySelectorAll('[data-guess]'));
+  const guessHint = document.getElementById('guess-hint');
+  const reading = document.getElementById('reading');
+  const why = document.getElementById('why');
+  const ch1 = document.getElementById('ch1');
+  const ch1Status = document.getElementById('ch1-status');
+  const ch2 = document.getElementById('ch2');
+  const ch2Status = document.getElementById('ch2-status');
+
+  function drawBatch(which) {
+    const arr = new Array(TOTAL);
+    for (let i = 0; i < TOTAL; i++) {
+      let u = Math.random();
+      if (u <= 1e-12) u = 1e-12;
+      arr[i] = which === 'phone' ? -20 * Math.log(u) : 30 * u;
+    }
+    return arr;
+  }
+
+  function currentTimes() {
+    return mode === 'phone' ? phoneTimes : busTimes;
+  }
+  function currentLog() {
+    return mode === 'phone' ? phoneLog : busLog;
+  }
+
+  function recordLog(s, alive, still) {
+    const log = currentLog();
+    const pct = alive > 0 ? (still / alive) * 100 : 0;
+    const same = log.findIndex(r => r.s === s);
+    if (same >= 0) {
+      log[same] = { s, alive, still, pct };
+      return;
+    }
+    log.push({ s, alive, still, pct });
+    if (log.length > 6) log.shift();
+  }
+
+  function renderLog() {
+    const log = currentLog();
+    const isPhone = mode === 'phone';
+    document.getElementById('log-title').textContent = '实验记录（' + (isPhone ? '等电话' : '等公交') + '，最多留 6 行）';
+    document.getElementById('log-col-m').innerHTML = isPhone ? '<span class="th-long">再等 10 分钟没接到</span><span class="th-short">没接到</span>' : '<span class="th-long">再等 10 分钟没等到</span><span class="th-short">没等到</span>';
+    document.querySelector('#log-tbl thead th:last-child').innerHTML = '<span class="th-long">' + (isPhone ? '没接到的比例' : '没等到的比例') + '</span><span class="th-short">比例</span>';
+    const tbl = document.getElementById('log-tbl');
+    const empty = document.getElementById('log-empty');
+    const body = document.getElementById('log-body');
+    document.getElementById('log-fluct').hidden = !(isPhone && log.length >= 2);
+    if (log.length === 0) {
+      tbl.hidden = true;
+      empty.hidden = false;
+      body.innerHTML = '';
+      return;
+    }
+    tbl.hidden = false;
+    empty.hidden = true;
+    body.innerHTML = log.map(r =>
+      '<tr><td>' + r.s + ' 分钟</td><td>' + r.alive + ' 人</td><td>' + r.still + ' 人</td><td class="pct-cell">' + r.pct.toFixed(1) + '%</td></tr>'
+    ).join('');
+  }
+
+  function update(flashNew) {
+    sliderS.max = mode === 'phone' ? '30' : '29';
+    const s = parseInt(sliderS.value, 10);
+    const isPhone = mode === 'phone';
+    const times = currentTimes();
+    const verbGot = isPhone ? '接到' : '等到';
+    const verbShort = isPhone ? '接' : '等';
+
+    valS.textContent = s + ' 分钟';
+    btnPhone.setAttribute('aria-pressed', String(isPhone));
+    btnBus.setAttribute('aria-pressed', String(!isPhone));
+    btnWait10.setAttribute('aria-pressed', String(pushed));
+    btnWait10.textContent = pushed ? '收回这 10 分钟' : '再等 10 分钟';
+    guessBox.hidden = !isPhone;
+
+    const pill = document.getElementById('mode-pill');
+    pill.textContent = isPhone ? '当前：等电话' : '当前：等公交（准点每 30 分钟一班）';
+    pill.classList.toggle('bus', !isPhone);
+    document.getElementById('leg-got').textContent = '这 10 分钟里' + verbGot + '了';
+    document.getElementById('leg-still').textContent = '再等 10 分钟也没' + verbGot;
+
+    let alive = 0, still = 0, gotIn10 = 0;
+    for (let i = 0; i < TOTAL; i++) {
+      const t = times[i];
+      const c = circles[i];
+      c.classList.remove('dot-flash');
+      if (t <= s) {
+        c.setAttribute('fill', '#d4dde2');
+      } else {
+        alive++;
+        if (!pushed) {
+          c.setAttribute('fill', '#2578a8');
+        } else if (t <= s + 10) {
+          gotIn10++;
+          c.setAttribute('fill', '#d47616');
+          if (flashNew) c.classList.add('dot-flash');
+        } else {
+          still++;
+          c.setAttribute('fill', '#16634f');
+        }
+      }
+    }
+
+    document.getElementById('grid-summary').textContent = '已经等了 ' + s + ' 分钟：还在等的有 ' + alive + ' 人';
+    document.getElementById('cond-title').textContent = '把还在等的 ' + alive + ' 人当成 100%';
+
+    const condEmpty = document.getElementById('cond-empty');
+    const condVisual = document.getElementById('cond-visual');
+    const lines = [];
+
+    if (!pushed) {
+      condEmpty.hidden = false;
+      condEmpty.textContent = '点左侧“再等 10 分钟”，这里会画出还在等的 ' + alive + ' 人里，没' + verbGot + '和' + verbGot + '了的比例。';
+      condVisual.hidden = true;
+      reading.textContent = '已经等了 ' + s + ' 分钟，还在等的有 ' + alive + ' 人。';
+      lines.push('请点左侧“再等 10 分钟”，看这 ' + alive + ' 人里有多少人还' + verbShort + '不到。');
+    } else {
+      condEmpty.hidden = true;
+      condVisual.hidden = false;
+      const pct = alive > 0 ? (still / alive) * 100 : 0;
+      const gotPct = alive > 0 ? (gotIn10 / alive) * 100 : 0;
+      const pctStr = pct.toFixed(1);
+      const gotPctStr = gotPct.toFixed(1);
+
+      const segStill = document.getElementById('cond-still');
+      const segGot = document.getElementById('cond-got');
+      segStill.style.width = pct.toFixed(2) + '%';
+      segGot.style.width = gotPct.toFixed(2) + '%';
+      segStill.textContent = pct >= 18 ? pctStr + '%' : '';
+      segGot.textContent = gotPct >= 18 ? gotPctStr + '%' : '';
+
+      document.getElementById('cond-still-lbl').textContent = '再等 10 分钟也没' + verbGot + '：' + still + ' 人，' + pctStr + '%';
+      document.getElementById('cond-got-lbl').textContent = '这 10 分钟里' + verbGot + '了：' + gotIn10 + ' 人，' + gotPctStr + '%';
+
+      reading.textContent = '还在等的 ' + alive + ' 人里，再等 10 分钟也没' + verbGot + '的有 ' + still + ' 人，占 ' + pctStr + '%。';
+
+      const log = currentLog();
+      if (s === 0) {
+        lines.push('这就是刚坐下时再等 10 分钟没' + verbGot + '的比例，接下来你可以把滑块往右拖，对比不同时间。');
+      } else {
+        const row0 = log.find(r => r.s === 0);
+        if (row0) {
+          lines.push('对比一下，刚坐下时没' + verbGot + '的比例是 ' + row0.pct.toFixed(1) + '%。');
+        } else if (isPhone) {
+          if (!(guess && s === 30)) lines.push('对比一下，刚坐下时按公式算是 60.65%。');
+        } else {
+          lines.push('对比一下，刚坐下时按公式算是 66.7%。');
+        }
+      }
+
+      if (isPhone && guess && s === 30) {
+        const row0g = phoneLog.find(r => r.s === 0);
+        const baseTxt = row0g ? '刚坐下时是 ' + row0g.pct.toFixed(1) + '%' : '按公式算刚坐下时是 60.65%';
+        const baseVal = row0g ? row0g.pct : 60.65;
+        const rel = Math.abs(pct - baseVal) <= 5 ? '差不多' : (pct > baseVal ? '更多' : '更少');
+        lines.push('你刚才猜的是“' + guess + '”。这一批人里，已经等了半小时的是 ' + pctStr + '%，' + baseTxt + '，' + rel + '。');
+      }
+
+      if (isPhone && phoneLog.length >= 3) {
+        const ss = phoneLog.map(r => r.s);
+        const span = Math.max(...ss) - Math.min(...ss);
+        if (span >= 15) {
+          ch1Done = true;
+          lines.push('你试了 ' + phoneLog.length + ' 个不同的已等分钟数，比例一直在 6 成上下。就算等了半小时，还在等的人里也有大约 6 成再等十分钟接不到，跟刚坐下时一样。书里把这叫作指数分布的无记忆性：前面等了多久，不影响接下来。');
+        }
+      }
+
+      if (!isPhone && alive > 0 && still / alive < 0.5) {
+        ch2Done = true;
+        lines.push('找到了。公交车准点发车，等得越久，下一班离你越近，所以接下来十分钟更容易等到。电话没有时刻表，前面等了多久都不算数。');
+      }
+    }
+
+    ch1.classList.toggle('done', ch1Done);
+    ch1Status.textContent = ch1Done ? '✓ 已验证（找不到）' : '进行中';
+    ch2.classList.toggle('done', ch2Done);
+    ch2Status.textContent = ch2Done ? '✓ 已找到' : '未达成';
+
+    why.innerHTML = lines.map(t => '<p>' + t + '</p>').join('');
+    renderLog();
+  }
+
+  btnPhone.addEventListener('click', () => {
+    if (mode === 'phone') return;
+    mode = 'phone';
+    pushed = false;
+    update(false);
+  });
+
+  btnBus.addEventListener('click', () => {
+    if (mode === 'bus') return;
+    mode = 'bus';
+    pushed = false;
+    update(false);
+  });
+
+  guessBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      guess = btn.dataset.guess;
+      guessBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      guessHint.textContent = '好，现在把滑块拖到 30 分钟，再点“再等 10 分钟”看看。';
+      guessHint.hidden = false;
+      update(false);
+    });
+  });
+
+  sliderS.addEventListener('input', () => {
+    pushed = false;
+    update(false);
+  });
+
+  btnWait10.addEventListener('click', () => {
+    if (pushed) {
+      pushed = false;
+      update(false);
+      return;
+    }
+    const s = parseInt(sliderS.value, 10);
+    const times = currentTimes();
+    let alive = 0, still = 0;
+    for (let i = 0; i < TOTAL; i++) {
+      if (times[i] > s) {
+        alive++;
+        if (times[i] > s + 10) still++;
+      }
+    }
+    pushed = true;
+    recordLog(s, alive, still);
+    update(true);
+  });
+
+  btnResample.addEventListener('click', () => {
+    if (mode === 'phone') {
+      phoneTimes = drawBatch('phone');
+      phoneLog = [];
+    } else {
+      busTimes = drawBatch('bus');
+      busLog = [];
+    }
+    pushed = false;
+    update(false);
+  });
+
+  document.getElementById('reset').addEventListener('click', () => {
+    mode = 'phone';
+    sliderS.value = '0';
+    pushed = false;
+    guess = null;
+    ch1Done = false;
+    ch2Done = false;
+    phoneTimes = drawBatch('phone');
+    busTimes = drawBatch('bus');
+    phoneLog = [];
+    busLog = [];
+    guessBtns.forEach(b => b.setAttribute('aria-pressed', 'false'));
+    guessHint.hidden = true;
+    guessHint.textContent = '';
+    update(false);
+  });
+
+  phoneTimes = drawBatch('phone');
+  busTimes = drawBatch('bus');
+  update(false);
+})();
+</script>
+<!-- wc-feedback:begin --><script data-wc-feedback-bootstrap>(function(){if(location.protocol!=="https:"||!["https://wuchen2018.github.io","https://wuchen2018.pages.dev"].includes(location.origin))return;var s=document.createElement("script");s.src="https://wuchen2018.pages.dev/feedback/widget.js?v=5546016625b88ba4";s.dataset.feedback="{\"origins\":[\"https://wuchen2018.github.io\",\"https://wuchen2018.pages.dev\"],\"api\":\"https://wuchen2018.pages.dev/api/feedback\",\"targets\":[{\"content_id\":\"probability:exponential\",\"version\":\"50c05a2945d9a27b\",\"title\":\"大白话概率论｜7.2 指数分布的无记忆性\",\"kind\":\"interactive\",\"source_url\":\"https://wuchen2018.pages.dev/readers/probability/exponential/\"}]}";document.body.appendChild(s);})();</script><!-- wc-feedback:end --></body>
+</html>

@@ -193,7 +193,18 @@ body .lab-workspace .controls.operate-panel{display:block}.lab-workspace .people
   body .lab-workspace .lab-desktop-feedback{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 1.25rem;margin:0 0 .75rem}
   body[data-workspace-page="bayes"] .lab-workspace-controls .linked-output:has(>#mobile-result-summary){display:none}
 }
-</style></head>
+</style>
+<style>
+.wc-extra{margin:20px auto;padding:22px;background:#fff8e8;border-radius:14px;border:1px solid #e7d7b8}
+.wc-extra p{margin:9px 0}.wc-extra button{color:white;background:#00678a;border:0;border-radius:9px;padding:10px 18px;font:inherit;font-weight:bold;cursor:pointer}
+.wc-extra #trialFeedback:not(:empty){background:#e2f4ec;color:#0b5143;padding:12px 15px}
+.wc-reading{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 18px;margin:10px 0 17px;padding:0 0 0 12px;border-left:3px solid #72aa99;color:#3c5967;font:400 15px/1.75 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;text-align:left}
+.wc-reading a{color:#006486;text-underline-offset:3px;text-decoration:underline;font-weight:600}
+.wc-reading a:focus-visible,.wc-more a:focus-visible{outline:3px solid #b96709;outline-offset:2px}
+.wc-more{display:block;max-width:1180px;width:92%;margin:24px auto;padding:14px 0;border-top:1px solid #cbdedc;font:16px/1.7 system-ui,sans-serif}
+.wc-more a{color:#006486;text-decoration:underline;text-underline-offset:4px}
+</style>
+</head>
 <body data-revised="2026-11-25-full" data-workspace-page="bayes">
   <a class="skip" href="#lesson">跳到实验</a>
   <header class="shell masthead"><span class="brand"><span class="stamp" aria-hidden="true">武</span>武辰的概率论交互实验</span><a href="../index.html">实验目录</a></header>
@@ -203,8 +214,8 @@ body .lab-workspace .controls.operate-panel{display:block}.lab-workspace .people
         <div><p>《大白话概率论》 · 第3章 条件概率与贝叶斯公式</p><p><strong>第3.4节 贝叶斯公式</strong> · 纸书第77—88页</p></div>
         <a href="https://wuchen2018.github.io/probability-book/samples/bayes-theorem.pdf" id="sample-link">阅读公开样章（PDF）</a>
       </div>
-      <h1 id="page-title">检测阳性，患病的概率就是99%吗？</h1>
-      <p class="lead">比如你去医院做了一项罕见病检测。听说检测号称“99%准”：真正患病的人里，99%能测出阳性；没病的人里，1%会被误判成阳性。结果单子一出来：阳性。你可能会想，那我有99%的概率真的得病了吧？</p><p>假如参加检测的人里，只有0.1%原本患病，阳性后真正患病的概率其实还不到10%。为什么差这么多？我们让10万人一起参加检测，把阳性的人分成“确实患病”和“被误判”两组，数一数就知道了。下面的人群患病比例和检测准确率都可以改。</p></section>
+      <h1 id="page-title">检测阳性，患病的概率就是99%吗？</h1><div class="wc-reading"><span>建议先读《大白话概率论》第 3.4 节，再来做这个实验。</span><a target="_blank" rel="noopener" href="https://wuchen2018.github.io/probability-book/samples/bayes-theorem.pdf">读本节样章（PDF）↗</a></div>
+      <p class="lead">比如你去医院做了一项罕见病检测。听说检测号称“99%准”：真正患病的人里，99%能测出阳性；没病的人里，1%会被误判成阳性。结果单子一出来：阳性。你可能会想，那我有99%的概率真的得病了吧？</p><p>先看网页刚打开时的例子。参加检测的人里，只有 0.1% 原本患病，阳性后真正患病的概率其实还不到10%。为什么差这么多？我们让10万人一起参加检测，把阳性的人分成“确实患病”和“被误判”两组，数一数就知道了。下面的人群患病比例和检测准确率都可以改。</p></section>
     <section class="lesson shell" id="lesson" data-mode="experiment" aria-label="贝叶斯检测实验">
       <div class="operate-panel compact-operate transient-panel"><span class="operate-badge">你可以操作</span><button type="button" class="mode-return" id="back-to-experiment" hidden="">返回暖米黄区域，自己改参数</button></div>
       <section class="lab-workspace" data-feedback="#mobile-result-summary" data-desktop-feedback="#mobile-result-summary"><div class="lab-workspace-controls"><div class="interaction-region" id="interaction-region">
@@ -242,7 +253,7 @@ body .lab-workspace .controls.operate-panel{display:block}.lab-workspace .people
             </div>
           </div>
         </details>
-        <p>对应影响下方：保持原本患病人数不变，只改测出真阳性、误判假阳性的比例。</p></section></section>
+        <p>人群不变。试着把健康人被误判的概率从 1% 调到 2%，看看阳性报告里多了多少人。</p></section></section>
       </div>
       <div id="experiment-actions" class="experiment-actions operate-panel"><span class="operate-badge">你可以操作</span><button type="button" id="back-to-lesson">分四步再看一遍</button></div>
       <nav id="step-navigation" class="step-navigation operate-panel" aria-label="选择讲解步骤" hidden=""><span class="operate-badge">你可以操作</span>
@@ -312,8 +323,8 @@ body .lab-workspace .controls.operate-panel{display:block}.lab-workspace .people
         <details class="explanation" open=""><summary>把刚才的人数计算写成公式</summary><p>分子只数“确实患病，而且测出阳性”的人；分母把两组测出阳性的人加起来。</p><p class="formula">阳性后患病的概率 = 真阳性人数 ÷（真阳性人数 + 假阳性人数）</p><div id="expanded-calculation"></div></details>
       </div>
     </section>
-  </main>
-  <footer class="shell footer"><p>《大白话概率论》第3.4节 · 武辰</p><nav><a href="https://github.com/wuchen2018/probability-book/tree/main/demos/bayes">查看源码</a><a href="https://wuchen2018.pages.dev/">更多文章与视频</a></nav></footer>
+  <div class="wc-more">再试一题　<a href="interactive.html">能不能让一半阳性报告都是误判？ →</a></div></main>
+  <footer class="shell footer"><p>《大白话概率论》第3.4节 · 武辰</p><nav><a href="https://github.com/wuchen2018/visual-probability">查看项目源码</a><a href="https://wuchen2018.pages.dev/">更多文章与视频</a></nav></footer>
 
 
 <script>(()=>{let armed=false;for(const type of ['input','change','click','pointerdown','keydown'])document.addEventListener(type,()=>{armed=true},{capture:true});for(const node of document.querySelectorAll('[data-linked-label]')){const shell=document.createElement('div');shell.className='linked-output';const badge=document.createElement('span');badge.className='linked-label';badge.textContent=node.dataset.linkedLabel;node.before(shell);shell.append(badge,node);let timer,last=node.innerHTML;new MutationObserver(()=>{const current=node.innerHTML;if(current===last)return;last=current;if(!armed)return;shell.dataset.changeCount=String(Number(shell.dataset.changeCount||0)+1);shell.classList.remove('is-updated');requestAnimationFrame(()=>shell.classList.add('is-updated'));clearTimeout(timer);timer=setTimeout(()=>shell.classList.remove('is-updated'),850)}).observe(node,{childList:true,characterData:true,subtree:true})}})();
@@ -640,4 +651,4 @@ document.documentElement.dataset.labReady = 'true';
   }
   addEventListener('resize',schedule);addEventListener('load',schedule);wide.addEventListener('change',schedule);update();
 })();
-</script></body></html>
+</script><!-- wc-feedback:begin --><script data-wc-feedback-bootstrap>(function(){if(location.protocol!=="https:"||!["https://wuchen2018.github.io","https://wuchen2018.pages.dev"].includes(location.origin))return;var s=document.createElement("script");s.src="https://wuchen2018.pages.dev/feedback/widget.js?v=5546016625b88ba4";s.dataset.feedback="{\"origins\":[\"https://wuchen2018.github.io\",\"https://wuchen2018.pages.dev\"],\"api\":\"https://wuchen2018.pages.dev/api/feedback\",\"targets\":[{\"content_id\":\"probability:bayes\",\"version\":\"d278a62dbdf924e1\",\"title\":\"大白话概率论｜3.4 贝叶斯公式\",\"kind\":\"interactive\",\"source_url\":\"https://wuchen2018.pages.dev/readers/probability/bayes/\"}]}";document.body.appendChild(s);})();</script><!-- wc-feedback:end --></body></html>

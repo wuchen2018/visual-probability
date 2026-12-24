@@ -2,7 +2,7 @@
 
 **通过网页交互理解原理 · 武辰**
 
-40个概率论与统计例子。不用安装软件，也不用写代码，打开网页就能调整参数、拖动图形，观察计算结果怎样变化。
+43个概率论与统计例子。不用安装软件，也不用写代码，打开网页就能调整参数、拖动图形，观察计算结果怎样变化。
 
 **[打开全部交互实验](https://wuchen2018.github.io/visual-probability/)**
 
@@ -13,7 +13,7 @@
 | [检测阳性，患病概率是多少？](https://wuchen2018.github.io/visual-probability/bayes/) | [三门问题，为什么应该换门？](https://wuchen2018.github.io/visual-probability/monty-hall/) |
 | --- | --- |
 | [![贝叶斯实验页面](assets/bayes.png)](https://wuchen2018.github.io/visual-probability/bayes/) | [![三门问题实验页面](assets/monty-hall.png)](https://wuchen2018.github.io/visual-probability/monty-hall/) |
-| [圆周随机三点，连成锐角三角形的机会是多少？](https://wuchen2018.github.io/visual-probability/puzzle-acute-triangle/) | [一组数取平均，重复很多组后会长什么样？](https://wuchen2018.github.io/visual-probability/central-limit/) |
+| [圆周随机三点，连成锐角三角形的机会是多少？](https://wuchen2018.github.io/visual-probability/puzzle-acute-triangle/) | [抛硬币只有 0 分和 1 分，钟形曲线是怎么来的？](https://wuchen2018.github.io/visual-probability/central-limit/) |
 | [![圆周三点实验页面](assets/puzzle-acute-triangle.png)](https://wuchen2018.github.io/visual-probability/puzzle-acute-triangle/) | [![中心极限定理实验页面](assets/central-limit.png)](https://wuchen2018.github.io/visual-probability/central-limit/) |
 
 ## 全部实验
@@ -22,81 +22,84 @@
 
 | 问题 | 对应小节 |
 | --- | --- |
-| [先到的人最多等15分钟，两人能碰面的机会有多大？](https://wuchen2018.github.io/visual-probability/geometric-probability/) | 2.3 |
-| [在圆里随机画一条弦，为什么会有三个答案？](https://wuchen2018.github.io/visual-probability/bertrand-chord/) | 2.4 |
+| [两个人各等 15 分钟，能碰上的机会有多大？](https://wuchen2018.github.io/visual-probability/geometric-probability/) | 2.3 |
+| [同一个圆，随机画一条弦，怎么会有三个答案？](https://wuchen2018.github.io/visual-probability/bertrand-chord/) | 2.4 |
 
 ### 条件概率与反直觉
 
 | 问题 | 对应小节 |
 | --- | --- |
-| [检测阳性，患病概率是多少？](https://wuchen2018.github.io/visual-probability/bayes/) | 3.4 |
-| [用同一枚硬币连抛两次，先看清是哪种硬币，会改变判断吗？](https://wuchen2018.github.io/visual-probability/conditional-independence/) | 3.5.1 |
-| [筛选怎样改变散点图？](https://wuchen2018.github.io/visual-probability/berkson/) | 3.5.2 |
-| [只看住院的人，为什么骨折组的肺炎比例更低？](https://wuchen2018.github.io/visual-probability/berkson/hospital.html) | 3.5.2 |
-| [分组和合并比较为什么会反转？](https://wuchen2018.github.io/visual-probability/simpson/) | 3.5.3 |
-| [从至少一个男孩到星期二男孩，概率为什么从1/3变成13/27？](https://wuchen2018.github.io/visual-probability/tuesday-boy/) | 3.6 |
-| [只剩两扇关着的门，为什么换门更容易赢？](https://wuchen2018.github.io/visual-probability/monty-hall/) | 3.7 |
+| [检测阳性，患病的概率就是 99% 吗？](https://wuchen2018.github.io/visual-probability/bayes/) | 3.4 |
+| [第一回抛出了字，第二回出字的机会会变大吗？](https://wuchen2018.github.io/visual-probability/conditional-independence/) | 3.5.1 |
+| [只看入选的演员，为什么长相和演技会有关系？](https://wuchen2018.github.io/visual-probability/berkson/) | 3.5.2 |
+| [只看住院的人，怎么骨折的人反倒少得肺炎？](https://wuchen2018.github.io/visual-probability/berkson/hospital.html) | 3.5.2 |
+| [小结石和大结石分开看，手术 A 都更成功，合起来怎么输了？](https://wuchen2018.github.io/visual-probability/simpson/) | 3.5.3 |
+| [多知道一个“星期二”，两个都是男孩的机会为什么会变？](https://wuchen2018.github.io/visual-probability/tuesday-boy/) | 3.6 |
+| [只剩两扇门，为什么换门赢车的概率是 2/3？](https://wuchen2018.github.io/visual-probability/monty-hall/) | 3.7 |
 
-### 数字特征与大模型
-
-| 问题 | 对应小节 |
-| --- | --- |
-| [取绝对值与平方，会选同一个最优中心吗？](https://wuchen2018.github.io/visual-probability/variance-squared/) | 5.2 |
-| [两组数怎样一起变化？拖动散点看一看](https://wuchen2018.github.io/visual-probability/correlation/) | 5.3 |
-| [两个方向有多接近？拖动向量试试](https://wuchen2018.github.io/visual-probability/cosine/) | 5.4 |
-| [缺考0分会改变什么？大象和蚂蚁谁更分散？](https://wuchen2018.github.io/visual-probability/outliers-and-cv/) | 5.5 |
-| [相关系数是0，两个数就互不相干吗？](https://wuchen2018.github.io/visual-probability/correlation-causation/) | 5.6 |
-
-### 常见分布与多维分布
+### 分布函数与数字特征
 
 | 问题 | 对应小节 |
 | --- | --- |
-| [抽完放回与不放回，中奖概率差在哪儿？](https://wuchen2018.github.io/visual-probability/binomial-hypergeometric/) | 6.2、6.4 |
-| [平均每小时3通电话，实际会来几通？](https://wuchen2018.github.io/visual-probability/poisson-distribution/) | 6.3 |
-| [平均20抽出金，前20抽就一定能出吗？](https://wuchen2018.github.io/visual-probability/geometric-distribution/) | 6.5 |
-| [已经等了一小时，再等一小时的概率会变吗？](https://wuchen2018.github.io/visual-probability/exponential/) | 7.2 |
-| [两门考试都考85分，表现一样好吗？](https://wuchen2018.github.io/visual-probability/normal-distribution/) | 7.3 |
-| [看到正反面结果后，对未知概率的猜测怎样改变？](https://wuchen2018.github.io/visual-probability/beta/) | 7.5 |
-| [长尾到底有多长？把两种尾部放在一起看](https://wuchen2018.github.io/visual-probability/power-law/) | 7.7 |
-| [知道两件事在一起，怎样只看其中一件？](https://wuchen2018.github.io/visual-probability/joint-distributions/) | 9.1—9.4 |
+| [从 2.9 改到 3，多了哪一种赢法？](https://wuchen2018.github.io/visual-probability/dice-cdf/) | 4.2 |
+| [都能消掉负号，为什么方差偏要用平方？](https://wuchen2018.github.io/visual-probability/variance-squared/) | 5.2 |
+| [只改一个同学的成绩，相关系数能从正数变成负数吗？](https://wuchen2018.github.io/visual-probability/correlation/) | 5.3 |
+| [把一本书的两项评分都减半，它还像原来那本书吗？](https://wuchen2018.github.io/visual-probability/cosine/) | 5.4 |
+| [一个人缺考，能把全组的分数拉低多少？](https://wuchen2018.github.io/visual-probability/outliers-and-cv/) | 5.5 |
+| [冰激凌卖得越多，去游泳的人就越多，是冰激凌带来的吗？](https://wuchen2018.github.io/visual-probability/correlation-causation/) | 5.6 |
+
+### 常见分布与随机变量的运算
+
+| 问题 | 对应小节 |
+| --- | --- |
+| [平均每小时来 3 通电话，恰好来 2 通的机会有多大？](https://wuchen2018.github.io/visual-probability/poisson-distribution/) | 6.3 |
+| [平均 20 抽出金，怎么抽完 20 次还没中？](https://wuchen2018.github.io/visual-probability/geometric-distribution/) | 6.5 |
+| [已经等了半小时，接下来十分钟还等不到电话的机会有多大？](https://wuchen2018.github.io/visual-probability/exponential/) | 7.2 |
+| [平均身高上下各取一个标准差，能圈住多少人？](https://wuchen2018.github.io/visual-probability/normal-distribution/) | 7.3 |
+| [同一枚硬币，抛得越多，两个人的估计会越接近吗？](https://wuchen2018.github.io/visual-probability/beta/) | 7.5 |
+| [只学会最常见的几个词，能认出一半的词吗？](https://wuchen2018.github.io/visual-probability/power-law/) | 7.7 |
+| [平方以后不超过 4，原来的数能有多小？](https://wuchen2018.github.io/visual-probability/square-normal/) | 8.2 |
+| [硬币正面朝上，骰子点数又不超过 3，概率有多大？](https://wuchen2018.github.io/visual-probability/joint-distributions/) | 9.1 |
+| [在圆盘上均匀撒点，横坐标也一样均匀吗？](https://wuchen2018.github.io/visual-probability/disk-projection/) | 9.2 |
+| [两个数相加，和落在哪一段的机会更大？](https://wuchen2018.github.io/visual-probability/sum-uniform/) | 11.2 |
 
 ### 极限定理与直觉陷阱
 
 | 问题 | 对应小节 |
 | --- | --- |
-| [抛的次数多了，正面频率会怎样变化？](https://wuchen2018.github.io/visual-probability/large-numbers/) | 12.1 |
-| [一组数取平均，重复很多组后会长什么样？](https://wuchen2018.github.io/visual-probability/central-limit/) | 12.4 |
-| [完全随机的结果，为什么也会有偏差和扎堆？](https://wuchen2018.github.io/visual-probability/clustering-illusion/) | 14.1 |
-| [本金有限，反复玩下去会怎样？](https://wuchen2018.github.io/visual-probability/gamblers-ruin/) | 14.2 |
+| [正面占的比例更接近一半，正反面出现的次数也更接近吗？](https://wuchen2018.github.io/visual-probability/large-numbers/) | 12.1 |
+| [抛硬币只有 0 分和 1 分，钟形曲线是怎么来的？](https://wuchen2018.github.io/visual-probability/central-limit/) | 12.4 |
+| [每格平均两颗豆，怎么还会有空格？](https://wuchen2018.github.io/visual-probability/clustering-illusion/) | 14.1 |
+| [加倍下注，本金多 500 倍能多撑几局？](https://wuchen2018.github.io/visual-probability/gamblers-ruin/) | 14.2 |
 
 ### 熵与信息论
 
 | 问题 | 对应小节 |
 | --- | --- |
-| [四种结果，什么时候最难猜？](https://wuchen2018.github.io/visual-probability/entropy/) | 15.1 |
-| [知道硬币结果，消息还剩多少不确定性？](https://wuchen2018.github.io/visual-probability/mutual-information/) | 15.2 |
-| [换一个方向算，信息代价为什么会不同？](https://wuchen2018.github.io/visual-probability/kl-divergence/) | 15.3 |
+| [越难抽到的金签，为什么反而让开奖没那么悬？](https://wuchen2018.github.io/visual-probability/entropy/) | 15.1 |
+| [一个人每次都把正反说颠倒，他的消息还有用吗？](https://wuchen2018.github.io/visual-probability/mutual-information/) | 15.2 |
+| [同样两枚硬币，为什么换个方向算就不同？](https://wuchen2018.github.io/visual-probability/kl-divergence/) | 15.3 |
 
 ### 样本、估计、检验与回归
 
 | 问题 | 对应小节 |
 | --- | --- |
-| [用这几个人的平均数算方差，为什么会偏小？](https://wuchen2018.github.io/visual-probability/sample-variance-n-minus-1/) | 16.2 |
-| [已经看到几次正面，怎样反过来猜硬币？](https://wuchen2018.github.io/visual-probability/maximum-likelihood/) | 17.2 |
-| [只看到几个数，怎样猜出原来的上限？](https://wuchen2018.github.io/visual-probability/estimator-criteria-tank/) | 17.3 |
-| [95%置信区间里的95%，指的是什么？](https://wuchen2018.github.io/visual-probability/confidence-interval/) | 17.4 |
-| [一轮显著和反复测试后挑一轮，有什么区别？](https://wuchen2018.github.io/visual-probability/hypothesis-testing/) | 18.1 |
-| [喝咖啡和加班，在这张调查表里有没有关联？](https://wuchen2018.github.io/visual-probability/chi-square-independence/) | 18.2 |
-| [三个班的平均分不同，能认定教学方法有差别吗？](https://wuchen2018.github.io/visual-probability/one-way-anova/) | 19.1 |
-| [自己调直线，能把六个误差的平方和压到多少？](https://wuchen2018.github.io/visual-probability/linear-regression/) | 19.2 |
+| [用样本估计总体方差，为什么要除以 n − 1？](https://wuchen2018.github.io/visual-probability/sample-variance-n-minus-1/) | 16.2 |
+| [已经抛出了 7 个正面，还能改什么？](https://wuchen2018.github.io/visual-probability/maximum-likelihood/) | 17.2 |
+| [量了五根棒子，最长的那根离机器上限还差多少？](https://wuchen2018.github.io/visual-probability/estimator-criteria-tank/) | 17.3 |
+| [95% 置信区间，这个 95% 到底在数谁？](https://wuchen2018.github.io/visual-probability/confidence-interval/) | 17.4 |
+| [抛出 9 次正面，为什么连 1 次正面也要算？](https://wuchen2018.github.io/visual-probability/hypothesis-testing/) | 18.1 |
+| [如果两件事独立，四格都该填一样多的人吗？](https://wuchen2018.github.io/visual-probability/chi-square-independence/) | 18.2 |
+| [三种肥料的效果真有差别，还是恰好有几块田收成好？](https://wuchen2018.github.io/visual-probability/one-way-anova/) | 19.1 |
+| [都穿过平均点，哪条直线猜得更准？](https://wuchen2018.github.io/visual-probability/linear-regression/) | 19.2 |
 
 ### 概率谜题
 
 | 问题 | 对应小节 |
 | --- | --- |
-| [随机切两刀，三段能围成三角形的机会是多少？](https://wuchen2018.github.io/visual-probability/puzzle-broken-stick/) | 20.4A |
-| [集齐5种等概率卡片，为什么平均要11盒多？](https://wuchen2018.github.io/visual-probability/puzzle-coupon-collector/) | 20.4B |
-| [圆周随机三点，连成锐角三角形的机会是多少？](https://wuchen2018.github.io/visual-probability/puzzle-acute-triangle/) | 20.4C |
+| [在圆周上随机选三个点，连成锐角三角形的概率是多少？](https://wuchen2018.github.io/visual-probability/puzzle-acute-triangle/) | 20.4 |
+| [最长一段正好 50 厘米，能围成三角形吗？](https://wuchen2018.github.io/visual-probability/puzzle-broken-stick/) | 20.4 |
+| [明明只差最后一种卡，怎么还得平均买 5 盒？](https://wuchen2018.github.io/visual-probability/puzzle-coupon-collector/) | 20.4 |
 
 ## 离线使用
 
@@ -113,7 +116,7 @@ npm run preview
 
 第一条命令根据 `src/` 中的HTML、CSS和JavaScript生成 `docs/`。第二条命令启动本地预览，在浏览器打开 `http://127.0.0.1:4173`。
 
-- `src/probability/`：实验源码与共享样式、计算和绘图代码。
+- `src/probability/`：每页的 HTML、样式和计算代码。
 - `src/catalog.json`、`src/catalog.html`：实验清单与目录页面。
 - `docs/`：可直接打开或部署的静态网页。
 - `scripts/`：构建和本地预览脚本。

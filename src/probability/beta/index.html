@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>同一枚硬币，抛得越多，两个人的估计会越接近吗？ · 武辰</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#17354a;--muted:#486477;--line:#d7e2e7;--blue:#006d95;--green:#086954}
+body{margin:0;background:#f6f8f8;color:var(--ink);font:17px/1.75 "Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{width:min(1080px,93%);margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px 0 16px;border-bottom:1px solid #cddae0}
+header strong{display:flex;align-items:center;gap:9px;color:#0d405b;font-size:20px;white-space:nowrap}
+header strong svg{width:34px;height:34px}
+header span{font-size:14px;color:#435f71}
+h1,h2,h3,p{margin:0;text-wrap:pretty}
+h1{font-size:clamp(25px,2.9vw,36px);line-height:1.4;margin:26px 0 12px;letter-spacing:-.02em}
+.lead{font-size:18px;max-width:62em}
+.lead+.lead{margin-top:8px}
+.nw{white-space:nowrap}
+.lab{display:grid;grid-template-columns:minmax(290px,33%) minmax(0,1fr);background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:22px 0}
+aside{background:#fff8e8;border-right:1px solid #ebcc90;padding:20px;display:flex;flex-direction:column;gap:12px}
+.tag{display:inline-block;white-space:nowrap;flex-shrink:0;font-size:14px;font-weight:700;border-radius:5px;padding:2px 9px;line-height:1.55}
+.tag.do{color:#754109;background:#ffedc0;border:1px solid #e5be74}
+.tag.see{color:white;background:#16634f;border:1px solid #16634f}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ctrl-block{background:#fffdf6;border:1px solid #ebd7ac;border-radius:12px;padding:12px 13px;display:flex;flex-direction:column;gap:8px}
+.ctrl-title{font-size:15.5px;font-weight:700;line-height:1.6}
+.marks{font-size:13.5px;color:#6b4a17;line-height:1.65}
+.btns{display:grid;gap:7px}.btns.g3{grid-template-columns:repeat(3,1fr)}.btns.g3 button{font-size:14px;padding:5px 3px;white-space:nowrap}.btns.g4{grid-template-columns:repeat(4,1fr)}.btns.g2{grid-template-columns:1fr 1fr}
+button{font:inherit;cursor:pointer;min-height:44px;border:1.5px solid #be862f;border-radius:10px;background:#fffdf6;color:var(--ink);font-size:15px;font-weight:600;padding:5px 8px;line-height:1.35;touch-action:manipulation}
+button[aria-pressed=true]{background:#86520e;border-color:#86520e;color:white}
+button:disabled{opacity:.35;cursor:not-allowed}
+button:focus-visible,summary:focus-visible{outline:3px solid #865003;outline-offset:2px}
+.choice{text-align:left}
+.reset{min-height:36px;border:0;background:none;color:var(--blue);font-size:15px;padding:4px 2px}
+.reset:before{content:"↺ "}
+.guess-hint{font-size:14px;color:#6b4a17;background:#fff3d6;border-radius:8px;padding:7px 10px;line-height:1.6}
+.challenges{display:flex;flex-direction:column;gap:8px}
+.ch-card{background:#fffdf6;border:1px solid #e7d3a5;border-left:4px solid #c9923b;border-radius:8px;padding:9px 11px;font-size:14px;line-height:1.6}
+.ch-card.done{background:#eef8f4;border-color:#b8dfd0;border-left-color:#16634f}
+.ch-status{display:block;font-size:12px;font-weight:700;color:#8a5d1c;margin-top:2px}
+.ch-card.done .ch-status{color:#16634f}
+.ch-prog{font-size:13px;color:#6b4a17;margin-top:3px}
+.ch-prog:empty,.ch-fb:empty{display:none}
+.ch-fb{font-size:14px;color:#143e36;margin-top:6px;padding-top:6px;border-top:1px dashed #b8dfd0;line-height:1.65}
+.view{padding:20px 24px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.out{background:#f0f8f4;border-left:4px solid #227259;border-radius:0 10px 10px 0;padding:13px 16px;line-height:1.75}
+.out .topline{justify-content:flex-start;gap:10px;margin-bottom:4px;flex-wrap:wrap}
+.out .q{font-weight:700;color:#104d3f}
+.reading{font-size:19px;font-weight:700;color:#115a49;line-height:1.65}
+.why{margin-top:4px;font-size:16px;color:#143e36}
+.just-done{margin-top:8px;font-size:15px;font-weight:700;color:#16634f}
+.box{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fbfdfd;min-width:0}
+.box h3{font-size:15px;color:#3c596c;margin-bottom:8px}
+.bar-wrap{position:relative;height:54px;margin:26px 0 22px}
+.bar{position:absolute;left:0;top:0;height:54px;display:flex;border-radius:6px;overflow:hidden;background:#eef3f5;width:100%}
+.seg{height:100%;transition:width .25s}
+.vline{position:absolute;top:-22px;bottom:-6px;border-left:2px dashed #b3261e}
+.vline span{position:absolute;top:0;left:4px;font-size:12.5px;color:#b3261e;font-weight:700;white-space:nowrap}
+.vline.a100{border-left-color:#7a4b9a}.vline.a100 span{color:#7a4b9a}
+.axis{position:relative;height:18px;font-size:12px;color:var(--muted);margin-top:-14px}.axis span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}.axis span:first-child{transform:none}.axis span:last-child{transform:translateX(-100%)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+th,td{padding:6px 6px;border-bottom:1px solid #e3ebee;text-align:left;vertical-align:top}
+th{font-size:13.5px;color:var(--muted);font-weight:600}
+td.n{text-align:right;white-space:nowrap;font-weight:700}td:nth-child(2){white-space:nowrap}
+td .sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+td small{display:block;color:var(--muted);font-size:13px;line-height:1.55}
+tr.off td{color:#9aaab3}tr.off td small{color:#a9b6bd}tr.off .sw{opacity:.25}
+tr.chg td.n{color:#a14a00}
+tr.total td{font-weight:700;border-bottom:0}
+.cap{font-size:14px;color:var(--muted);margin-top:8px;line-height:1.6}
+details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:white}
+summary{cursor:pointer;font-weight:700;color:#0d405b}
+details p{margin-top:8px;font-size:15.5px;line-height:1.75}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid #cbdedc;padding:16px 0 26px;margin-top:22px;color:#476070;font-size:14px;line-height:1.8}
+footer a{color:var(--blue)}
+.mobile-live{display:none}
+[hidden]{display:none!important}
+@media(min-width:861px){.just-done{display:none!important}}
+@media(max-width:860px){
+ .lab{display:block}aside{border-right:0;border-bottom:1px solid #ebcc90;padding:16px}.view{padding:16px}.lead{font-size:16px}body{font-size:16px}
+ .mobile-live{display:block;position:sticky;top:0;z-index:5;background:#f0f8f4;border-bottom:2px solid #227259;padding:8px 14px;margin:0 -3.5%;font-size:15px;font-weight:700;color:#115a49;line-height:1.5}
+}
+@media(max-width:420px){header{display:block}header span{display:block;margin-top:4px}.reading{font-size:17px}.box{padding:10px 8px}table{font-size:14px}th,td{padding:5px 3px}button{font-size:14px}}
+input[type=range]{width:100%;accent-color:#86520e;height:30px}
+.ends{display:flex;justify-content:space-between;font-size:12.5px;color:#6b4a17;margin-top:-6px}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;margin-top:4px}.tbl th,.tbl td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:right}
+.tbl th:first-child,.tbl td:first-child{text-align:left}.tbl th{font-size:13px;color:var(--muted);font-weight:600}.tbl td b{color:#115a49}
+.ratio{margin-top:8px;font-size:15.5px;line-height:1.7}.ratio b{color:#115a49}
+.stack{display:flex;height:30px;border-radius:6px;overflow:hidden;background:#e4e4e4;margin-top:6px}.stack i{display:block;height:100%;color:white;font-style:normal;font-size:12.5px;text-align:center;line-height:30px;font-weight:700;overflow:hidden;white-space:nowrap}
+@media(max-width:600px){.tbl{font-size:12.5px}.tbl th,.tbl td{padding:4px 3px}.tbl th{font-size:11.5px}}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--muted);margin-top:6px}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.plot svg{width:100%;max-width:560px;height:auto;display:block;margin:0 auto}
+.btns.g3 button{font-size:14px;padding:5px 3px}
+.est{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.est div{border:1px solid var(--line);border-radius:9px;background:white;padding:6px 8px;font-size:14px}.est b{display:block;font-size:19px}
+.est .ja b{color:#00678e}.est .yi b{color:#a84b0a}
+</style>
+<style>
+.wc-extra{margin:20px auto;padding:22px;background:#fff8e8;border-radius:14px;border:1px solid #e7d7b8}
+.wc-extra p{margin:9px 0}.wc-extra button{color:white;background:#00678a;border:0;border-radius:9px;padding:10px 18px;font:inherit;font-weight:bold;cursor:pointer}
+.wc-extra #trialFeedback:not(:empty){background:#e2f4ec;color:#0b5143;padding:12px 15px}
+.wc-reading{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 18px;margin:10px 0 17px;padding:0 0 0 12px;border-left:3px solid #72aa99;color:#3c5967;font:400 15px/1.75 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;text-align:left}
+.wc-reading a{color:#006486;text-underline-offset:3px;text-decoration:underline;font-weight:600}
+.wc-reading a:focus-visible,.wc-more a:focus-visible{outline:3px solid #b96709;outline-offset:2px}
+.wc-more{display:block;max-width:1180px;width:92%;margin:24px auto;padding:14px 0;border-top:1px solid #cbdedc;font:16px/1.7 system-ui,sans-serif}
+.wc-more a{color:#006486;text-decoration:underline;text-underline-offset:4px}
+</style>
+</head>
+<body>
+<header><strong><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#006d95"/><path d="M6 10q7-2 12 2 5-4 12-2v16q-7-2-12 2-5-4-12-2Z" fill="#f7fcff"/><path d="M18 12v16" stroke="#006d95" stroke-width="2"/><path d="M23 6v12l3-2 3 2V6" fill="#ffc060"/></svg>武辰</strong><span>概率论 · 第 7 章</span><a style="font-size:16px;color:#006683;white-space:nowrap" href="../index.html">实验目录</a></header>
+<main>
+<h1 id="start">同一枚硬币，抛得越多，两个人的估计会越接近吗？</h1><div class="wc-reading"><span>建议先读《大白话概率论》第 7.5 节，再来做这个实验。</span></div>
+<p class="lead">朋友送了你一枚来历不明的硬币，正面朝上的概率 p 谁也不知道。甲觉得它更容易出正面，乙觉得它更容易出反面。书里用贝塔分布 Beta(α, β) 描述一个人对 p 的看法：α 可以看成他心里想象出来的正面次数，β 是想象出来的反面次数，书里叫“伪计数”。乙一开始是 Beta(2, 5)，相当于想象了 7 次里只有 2 次正面。</p>
+<p class="lead">真抛硬币以后，更新的办法只是做加法：看到几次正面就给 α 加几，看到几次反面就给 β 加几。一个人的平均估计是 α ÷ (α ＋ β)。你来定甲一开始怎么想、真抛多少次、正面占几成，看两个人的估计会不会越来越近。为了看清次数的影响，页面直接按你定的比例给出正反面，不随机；这个比例是抛出来的结果，不是硬币真实的 p。</p>
+<div class="mobile-live" id="mobile-live" aria-hidden="true"></div>
+<section class="lab" aria-label="贝塔分布">
+ <aside>
+  <div class="topline"><span class="tag do">你可以操作</span><button type="button" class="reset" id="reset">重来</button></div>
+  <div class="ctrl-block">
+   <p class="ctrl-title">先猜一下：甲一开始是 Beta(5, 2)，乙是 Beta(2, 5)。两人一起看 1000 次抛掷，正面占三成，他们的平均估计还会差很多吗？</p>
+   <div class="btns">
+    <button type="button" class="choice" data-guess="far" aria-pressed="false">还会差很多，两人一开始就想得相反</button>
+    <button type="button" class="choice" data-guess="near" aria-pressed="false">会差得很少</button>
+   </div>
+   <p class="guess-hint" id="guess-hint" hidden></p>
+  </div>
+  <div class="ctrl-block">
+   <p class="ctrl-title">甲一开始怎么想</p>
+   <label class="ctrl-title" for="a">甲想象的正面次数 α ＝ <output id="a-v">5</output></label>
+   <input type="range" id="a" min="1" max="100" step="1" value="5">
+   <label class="ctrl-title" for="b">甲想象的反面次数 β ＝ <output id="b-v">2</output></label>
+   <input type="range" id="b" min="1" max="100" step="1" value="2">
+   <p class="marks">乙一直是 Beta(2, 5)。</p>
+  </div>
+  <div class="ctrl-block">
+   <label class="ctrl-title" for="n">真抛了 <output id="n-v">0</output> 次</label>
+   <input type="range" id="n" min="0" max="9" step="1" value="0">
+   <div class="ends"><span>0 次</span><span>1000 次</span></div>
+   <label class="ctrl-title" for="r">其中正面占 <output id="r-v">30</output>%</label>
+   <input type="range" id="r" min="0" max="100" step="10" value="30">
+   <p class="marks" id="rec"></p>
+  </div>
+  <p class="marks">下面三个挑战不用提交：做到了，页面会自动打勾。</p>
+  <div class="challenges">
+   <div class="ch-card" id="ch1"><strong>挑战一：甲保持 Beta(5, 2)，真抛 10 次、正面占三成，看甲变成了什么</strong><span class="ch-status" id="ch1-status">未达成</span><p class="ch-prog" id="ch1-prog"></p><p class="ch-fb" id="ch1-fb"></p></div><div class="ch-card" id="ch2"><strong>挑战二：把甲调成书里的“顽固派” Beta(100, 1)，正面占三成，看要抛多少次，甲的平均估计才降到 50% 以下</strong><span class="ch-status" id="ch2-status">未达成</span><p class="ch-prog" id="ch2-prog"></p><p class="ch-fb" id="ch2-fb"></p></div><div class="ch-card" id="ch3"><strong>挑战三：让甲和乙的平均估计相差不到 1 个百分点</strong><span class="ch-status" id="ch3-status">未达成</span><p class="ch-prog" id="ch3-prog"></p><p class="ch-fb" id="ch3-fb"></p></div>
+  </div>
+ </aside>
+ <div class="view">
+  <div class="out" aria-live="polite">
+   <div class="topline"><span class="tag see">结果</span><span class="q">两个人现在估计正面的概率是多少？差多少？</span></div>
+   <div class="reading" id="reading"></div>
+   <div class="why" id="why"></div>
+   <p class="just-done" id="just-done" hidden></p>
+  </div>
+  <div class="box">
+   <h3>两个人对 p 的看法</h3>
+   <div class="plot" id="plot"></div>
+   <p class="cap">横轴是硬币出正面的概率 p。曲线越高的地方，这个人越相信 p 在那里；曲线下某一段的面积，就是他认为 p 落在这一段的可能性。蓝色实线和圆点是甲，橙色虚线和方块是乙，圆点和方块标的是平均估计。曲线最高点是这个人觉得最可能的 p，和平均估计不一定在一处。竖虚线是真抛出来的正面比例。纵轴高度会自动缩放，所以只比形状和位置，不读高度。</p>
+   <div class="est" id="est"></div>
+   <p class="cap" id="math"></p>
+  </div>
+  <details id="explain"><summary>为什么想象的次数会被冲淡？平均估计和曲线最高点为什么不在一处？（点开）</summary>
+   <p>甲的平均估计是 (α ＋ 正面次数) ÷ (α ＋ β ＋ 抛掷次数)。抛掷次数一大，分子分母里的 α 和 β 就占不了多少份量，平均估计就越来越接近真抛出来的正面比例。书里的例子：Beta(5, 2) 看了 3 次正面、7 次反面，变成 Beta(8, 9)，平均估计从 5/7 ≈ 71.4% 降到 8/17 ≈ 47.1%。</p>
+   <p>两人的差不一定一路变小。比如甲 Beta(50, 25)、正面占 100%：抛 10 次时两人正好相等，都是 70.6%；抛 100 次时甲 85.7%、乙 95.3%，反而差 9.6 个百分点。乙想象的只有 7 次，估计跑得快，先追上甲又超了过去。抛得足够多以后，两人都会靠近真抛出来的比例，差最终趋近 0。</p>
+   <p>曲线最高点的位置叫众数，α 和 β 都大于 1 时等于 (α − 1) ÷ (α ＋ β − 2)。Beta(5, 2) 的平均估计是 71.4%，众数是 80%，两者不在一处。数据多了以后，两者几乎重合。</p>
+   <p>这一页让真抛的结果正好是你选的比例，比如 1000 次里正好 300 次正面，方便看清次数的影响。真抛硬币时，正面占的比例会在真实的 p 附近上下波动。</p>
+  </details>
+ </div>
+</section>
+</main>
+<footer><div>《大白话概率论》 · 第 7 章　7.5 贝塔分布（概率的概率） · 纸书第 334 页起<br>本节暂未提供公开样章。</div><a href="#start">回到开头 ↑</a></footer>
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const nw = t => '<span class="nw">' + t + '</span>';
+
+const NS = [0, 10, 20, 50, 100, 200, 250, 300, 500, 1000];
+let a = 5, b = 2, ni = 0, r = 30, acted = false, guess = null, c1 = false, c2 = false, c3 = false, fb2 = '', fb3 = '', prevDone = [false, false, false];
+const pct = x => (x * 100).toFixed(1) + '%';
+const small = () => innerWidth < 600, FS = () => small() ? 16 : 12;
+function lgamma(z) { const g = 7, c = [0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7]; z -= 1; let x = c[0]; for (let i = 1; i < 9; i++) x += c[i] / (z + i); const t = z + g + 0.5; return 0.5 * Math.log(2 * Math.PI) + (z + 0.5) * Math.log(t) - t + Math.log(x); }
+function beta(A, B) { const c = lgamma(A + B) - lgamma(A) - lgamma(B); return { A, B, mean: A / (A + B), d: p => p <= 0 || p >= 1 ? 0 : Math.exp(c + (A - 1) * Math.log(p) + (B - 1) * Math.log1p(-p)) }; }
+function plot(J, Y, n) {
+  const W = 380, H = 200, L = 20, Rt = W - 24, base = H - 34, top = 14, x = p => L + p * (Rt - L);
+  const pts = d => { const o = []; for (let j = 1; j < 600; j++) { const p = j / 600; o.push([x(p), d.d(p)]); } return o; };
+  const PJ = pts(J), PY = pts(Y), mx = Math.max(...PJ.map(q => q[1]), ...PY.map(q => q[1]));
+  const y = v => base - v / mx * (base - top);
+  let m = '';
+  for (let i = 0; i <= 10; i += 2) m += '<path d="M' + x(i / 10) + ' ' + top + 'V' + base + '" stroke="#e3ebeb"/><text x="' + x(i / 10) + '" y="' + (H - 12) + '" text-anchor="middle" font-size="' + FS() + '" fill="#5b7280">' + (i * 10) + '%</text>';
+  if (n) m += '<path d="M' + x(r / 100) + ' ' + top + 'V' + base + '" stroke="#355567" stroke-dasharray="3 4"/>';
+  const path = P => 'M' + P.map(q => q[0].toFixed(1) + ' ' + y(q[1]).toFixed(1)).join(' L');
+  m += '<path d="' + path(PJ) + '" stroke="#00678e" stroke-width="3" fill="none"/><path d="' + path(PY) + '" stroke="#a84b0a" stroke-width="2.6" stroke-dasharray="7 4" fill="none"/>';
+  m += '<path d="M' + L + ' ' + base + 'H' + Rt + '" stroke="#7d949c"/>';
+  m += '<circle cx="' + x(J.mean) + '" cy="' + (base + 7) + '" r="5" fill="#00678e"/><rect x="' + (x(Y.mean) - 4.5) + '" y="' + (base + 2.5) + '" width="9" height="9" fill="#a84b0a"/>';
+  $('plot').innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="甲蓝色实线，乙橙色虚线">' + m + '</svg>';
+}
+function render() {
+  const n = NS[ni], h = Math.round(n * r / 100), t = n - h;
+  const J = beta(a + h, b + t), Y = beta(2 + h, 5 + t), gap = Math.abs(J.mean - Y.mean) * 100;
+  if (acted && a === 5 && b === 2 && n === 10 && r === 30) c1 = true;
+  if (acted && a === 100 && b === 1 && r === 30 && J.mean < 0.5 && !c2) { c2 = true; fb2 = '做到了。你拖到了 ' + n + ' 次，甲变成 Beta(' + (a + h) + ', ' + (b + t) + ')，平均估计 ' + pct(J.mean) + '。顽固派一开始想象了 101 次，其中 100 次正面，所以要看很多次三成正面的真数据才能拉下来：抛 200 次时还是 160/301 ≈ 53.2%，抛 250 次时是 175/351 ≈ 49.9%。算一下：n 是真抛次数，0.3n 是其中的正面次数。(100 ＋ 0.3n) ÷ (101 ＋ n) ＜ 0.5，两边乘 (101 ＋ n) 得 100 ＋ 0.3n ＜ 50.5 ＋ 0.5n，也就是 n ＞ 247.5。可正面次数得是整数，正面要恰好占三成，n 就得是 10 的倍数，所以至少要抛 250 次。一开始的看法再顽固，数据够多也会被拉回来；要抛的 250 次，和他想象的 101 次差不多大。'; }
+  const gap0 = Math.abs(a / (a + b) - 2 / 7) * 100;
+  if (acted && gap < 1 && n > 0 && gap0 >= 10 && !c3) { c3 = true; fb3 = '做到了。你做到的那次是：甲一开始 Beta(' + a + ', ' + b + ')，真抛 ' + n + ' 次、' + h + ' 次正面，两人平均估计相差 ' + gap.toFixed(2) + ' 个百分点。两个人看的是同一份数据，平均估计的分母里都加了同样多的抛掷次数。想象的那几次被冲淡以后，两人最终会靠到一起。甲 Beta(5, 2)、乙 Beta(2, 5) 时，n 是真抛次数，两人的分子都加了同样多的正面次数，所以分子一直差 5 − 2 ＝ 3，分母都是 n ＋ 7。两人相差 3 ÷ (n ＋ 7)，抛 300 次时是 3 ÷ 307 ≈ 0.98%。'; }
+  $('a').value = a; $('a-v').textContent = a; $('b').value = b; $('b-v').textContent = b; $('n').value = ni; $('n-v').textContent = n; $('r').value = r; $('r-v').textContent = r;
+  $('rec').textContent = n ? '两人都看到了 ' + h + ' 次正面、' + t + ' 次反面。' : '两人还没看过真抛的结果。';
+  plot(J, Y, n);
+  $('est').innerHTML = '<div class="ja">甲的平均估计<b>' + pct(J.mean) + '</b>Beta(' + J.A + ', ' + J.B + ')</div><div class="yi">乙的平均估计<b>' + pct(Y.mean) + '</b>Beta(' + Y.A + ', ' + Y.B + ')</div>';
+  $('math').textContent = '甲：(' + a + ' ＋ ' + h + ') ÷ (' + a + ' ＋ ' + b + ' ＋ ' + n + ') ＝ ' + pct(J.mean) + '。乙：(2 ＋ ' + h + ') ÷ (7 ＋ ' + n + ') ＝ ' + pct(Y.mean) + '。甲的账本一共 ' + (a + b) + ' ＋ ' + n + ' ＝ ' + (a + b + n) + ' 次，其中想象的占 ' + pct((a + b) / (a + b + n)) + '，真抛的占 ' + pct(n / (a + b + n)) + '。两人的差按分数算，再四舍五入，所以可能和两个百分数直接相减差 0.1。';
+  $('reading').textContent = (n ? '看了 ' + n + ' 次，' : '还没抛，') + '甲估计正面的概率是 ' + pct(J.mean) + '，乙是 ' + pct(Y.mean) + '，相差 ' + gap.toFixed(1) + ' 个百分点。';
+  let why;
+  if (!n) why = '甲心里想象了 ' + (a + b) + ' 次，其中 ' + a + ' 次正面；乙想象了 7 次，其中 2 次正面。' + (a === 2 && b === 5 ? '两人想象的一样，两条曲线一开始就完全重合，以后加进同样的结果，也会一直重合。' : '两条曲线一开始鼓起来的地方不一样。');
+  else why = '两人都把同样的 ' + h + ' 次正面、' + t + ' 次反面加进自己的账本。甲想象的 ' + (a + b) + ' 次在他的 ' + (a + b + n) + ' 次里占 ' + pct((a + b) / (a + b + n)) + '，乙想象的 7 次在他的 ' + (7 + n) + ' 次里占 ' + pct(7 / (7 + n)) + '。真抛的次数越多，两人的估计都越靠近真抛出来的 ' + r + '%，曲线也越窄。';
+  if (ni > 0) { const pn = NS[ni - 1], ph = Math.round(pn * r / 100), pg = Math.abs((a + ph) / (a + b + pn) - (2 + ph) / (7 + pn)) * 100; if (gap > pg + 0.05) why += '注意：和抛 ' + pn + ' 次时比，两人的差反而从 ' + pg.toFixed(1) + ' 变大到 ' + gap.toFixed(1) + ' 个百分点。乙想象的次数少，估计跑得快，先追上甲又超了过去。抛得更多以后，两人都会靠近 ' + r + '%，差最终会变小，但不一定每一步都在变小。'; }
+  $('why').textContent = why;
+  $('mobile-live').innerHTML = nw('抛 ' + n + ' 次') + ' ｜ ' + nw('甲 ' + pct(J.mean)) + ' ｜ ' + nw('乙 ' + pct(Y.mean)) + ' ｜ ' + nw('差 ' + gap.toFixed(1) + ' 点');
+  
+  const set = (id, done, fb, prog) => {
+    $(id).classList.toggle('done', done);
+    $(id + '-status').textContent = done ? '✓ 已达成' : '未达成';
+    $(id + '-fb').textContent = done ? fb : '';
+    $(id + '-prog').textContent = done ? '' : (prog || '');
+  };
+
+  set('ch1', c1, '做到了。这是书里的例题：甲从 Beta(5, 2) 出发，加上 3 次正面、7 次反面，变成 Beta(8, 9)。平均估计从 5/7 ≈ 71.4% 降到 8/17 ≈ 47.1%，曲线也比原来窄了一些：α ＋ β 一共是 17 了，次数越多，他越确定 p 在哪儿。', a !== 5 || b !== 2 ? '先把甲调回 α ＝ 5、β ＝ 2。' : r !== 30 ? '先把正面比例调回 30%。' : '把真抛的次数拖到 10 次。');
+  set('ch2', c2, fb2, a !== 100 || b !== 1 ? '把甲调成 α ＝ 100、β ＝ 1。' : r !== 30 ? '把正面比例调回 30%。' : '把真抛的次数往右拖，直到甲的平均估计低于 50%。');
+  set('ch3', c3, fb3, gap0 < 10 ? '先让甲一开始的平均估计和乙差 10 个百分点以上，比如 Beta(5, 2)。' : '把真抛的次数往右拖。');
+  
+  const nowDone = [c1, c2, c3], fresh = [];
+  nowDone.forEach((x, j) => { if (x && !prevDone[j]) fresh.push('挑战' + '一二三'[j]); });
+  prevDone = nowDone;
+  $('just-done').hidden = !fresh.length;
+  $('just-done').textContent = fresh.length ? '刚做成' + fresh.join('和') + '，说明写在操作区对应的挑战卡片里。' : '';
+
+  document.querySelectorAll('[data-guess]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.guess === guess)));
+  const gh = $('guess-hint'); gh.hidden = !guess;
+  if (guess) gh.textContent = c3 ? '答案是“会差得很少”，' + (guess === 'near' ? '你猜对了。' : '和你猜的不一样。') + '甲 Beta(5, 2)、乙 Beta(2, 5) 看了 1000 次三成正面，两人的分子一直差 3、分母都是 1007，只差 3 ÷ 1007 ≈ 0.3%。' : '先不判对错。做完挑战三再对照。';
+}
+$('a').addEventListener('input', e => { acted = true; a = +e.target.value; render(); });
+$('b').addEventListener('input', e => { acted = true; b = +e.target.value; render(); });
+$('n').addEventListener('input', e => { acted = true; ni = +e.target.value; render(); });
+$('r').addEventListener('input', e => { acted = true; r = +e.target.value; render(); });
+document.querySelectorAll('[data-guess]').forEach(x => x.addEventListener('click', () => { guess = x.dataset.guess; render(); }));
+$('reset').addEventListener('click', () => { a = 5; b = 2; ni = 0; r = 30; acted = false; guess = null; c1 = c2 = c3 = false; fb2 = fb3 = ''; prevDone = [false, false, false]; $('explain').open = false; render(); });
+render();
+
+})();
+</script>
+<!-- wc-feedback:begin --><script data-wc-feedback-bootstrap>(function(){if(location.protocol!=="https:"||!["https://wuchen2018.github.io","https://wuchen2018.pages.dev"].includes(location.origin))return;var s=document.createElement("script");s.src="https://wuchen2018.pages.dev/feedback/widget.js?v=5546016625b88ba4";s.dataset.feedback="{\"origins\":[\"https://wuchen2018.github.io\",\"https://wuchen2018.pages.dev\"],\"api\":\"https://wuchen2018.pages.dev/api/feedback\",\"targets\":[{\"content_id\":\"probability:beta\",\"version\":\"eaf6040fac6ab98f\",\"title\":\"大白话概率论｜7.5 贝塔分布\",\"kind\":\"interactive\",\"source_url\":\"https://wuchen2018.pages.dev/readers/probability/beta/\"}]}";document.body.appendChild(s);})();</script><!-- wc-feedback:end --></body></html>

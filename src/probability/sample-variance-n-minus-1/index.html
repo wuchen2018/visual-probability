@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>用样本估计总体方差，为什么要除以 n − 1？ · 武辰</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#153348;--blue:#00678e;--line:#d1dedc;--pale:#fff6df;--gold:#904100;--teal:#075f4a;--green:#e5f5ed}
+body{margin:0;background:#f8faf8;color:var(--ink);font:17px/1.7 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:0 22px}header,footer,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:18px 0 14px;border-bottom:1px solid var(--line);font-size:14px;color:#425d6f}
+header strong{display:flex;align-items:center;gap:7px;font-size:20px;color:var(--blue)}header svg{width:29px;height:29px}
+h1{font-size:clamp(24px,3.3vw,36px);line-height:1.38;margin:24px 0 14px;letter-spacing:-.02em}
+p{margin:8px 0}h2,h3{font-size:18px;line-height:1.55;margin:0}
+.lab{display:grid;grid-template-columns: 4fr 6fr;margin:20px 0;border:1px solid var(--line);background:white;border-radius:15px;overflow:hidden}
+aside,.view{padding:22px;min-width:0}
+aside{background:var(--pale);border-right:1px solid #eed8aa}
+aside h2,.bar{color:var(--gold)}
+.bar{margin-bottom:10px}
+button{font:inherit;font-weight:650;cursor:pointer;color:var(--blue);background:white;border:1px solid #c38742;border-radius:8px;min-height:43px;padding:7px 12px;line-height:1.45}
+button:focus-visible{outline:3px solid #a45a05;outline-offset:2px}
+button:hover:enabled{box-shadow:0 0 0 2px #e2ad64}
+button:disabled{cursor:default;opacity:.68}
+button[aria-pressed=true],.primary{background:var(--blue);color:white;border-color:var(--blue)}
+#reset{color:var(--gold);background:none;font-size:15px;min-height:36px;border:0;padding:0 5px}
+.small,small{font-size:15px;color:#435f71;line-height:1.6}
+.result{background:var(--green);color:var(--teal);border-left:4px solid #147550;padding:13px 16px;margin-top:16px;border-radius:0 9px 9px 0}
+.result h2{font-size:17px}.result p{margin:4px 0 0}
+footer{padding:18px 0 28px;border-top:1px solid var(--line);color:#466173;font-size:14px;flex-wrap:wrap}
+a{color:var(--blue);text-underline-offset:4px}
+@media(max-width:790px){.lab{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid #eed8aa}main{max-width:660px;padding:0 12px}aside,.view{padding:14px}body{font-size:16px;line-height:1.62}h1{margin:17px 0 10px}header{padding:12px 0}button{font-size:15px}.lab{margin:14px 0}.bar{margin-bottom:5px}.result{padding:10px 12px}.small,small{font-size:14px}}
+details{margin:0 0 22px}summary{cursor:pointer;color:var(--blue);font-weight:700;padding:6px 0}details p{overflow-wrap:anywhere}.options{display:grid;gap:7px}.options button{padding:6px 2px}.view{font-variant-numeric:tabular-nums}
+.options{grid-template-columns:repeat(3,1fr)}.draws{grid-template-columns:3fr 4fr;margin:13px 0 0}
+.last{margin:14px 0 8px}.balls{display:flex;gap:6px;flex-wrap:wrap;margin:7px 0}
+.balls b{display:grid;place-items:center;width:37px;aspect-ratio:1;border:1px solid #dbab68;border-radius:50%;background:white;color:var(--gold);font-size:20px}
+#sample{margin-bottom:0}.guide{border-top:1px solid #e2cca3;padding-top:10px;margin-top:12px}
+.estimate{margin-top:12px}.row{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.row strong{font-size:25px;line-height:1.4}.track{height:18px;margin-top:4px;border-radius:4px;position:relative;background:#edf2f3}
+.fill{display:block;border-radius:4px;height:100%;background:currentColor}
+.target{color:#495f6a}.corrected{color:var(--blue)}.raw{color:#a94f12}
+.track:after{content:'';position:absolute;left:27.777778%;top:-3px;bottom:-3px;border-left:2px dashed #19354a}
+.example{margin:10px 0 18px;background:white;border:1px solid var(--line);padding:12px 17px;border-radius:9px}
+.example p{margin:3px 0}.example b{color:var(--blue)}
+@media(max-width:790px){.last{margin-top:7px}.balls{gap:5px}.balls b{width:30px;font-size:17px}.estimate{margin-top:8px}.row strong{font-size:22px}.track{height:15px}.result{margin-top:14px}.example{padding:10px 12px}}
+@media(max-width:375px){.balls b{width:24px;font-size:15px}.balls{gap:3px}.draws button{font-size:14px}}
+</style>
+<style>
+.wc-extra{margin:20px auto;padding:22px;background:#fff8e8;border-radius:14px;border:1px solid #e7d7b8}
+.wc-extra p{margin:9px 0}.wc-extra button{color:white;background:#00678a;border:0;border-radius:9px;padding:10px 18px;font:inherit;font-weight:bold;cursor:pointer}
+.wc-extra #trialFeedback:not(:empty){background:#e2f4ec;color:#0b5143;padding:12px 15px}
+.wc-reading{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 18px;margin:10px 0 17px;padding:0 0 0 12px;border-left:3px solid #72aa99;color:#3c5967;font:400 15px/1.75 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;text-align:left}
+.wc-reading a{color:#006486;text-underline-offset:3px;text-decoration:underline;font-weight:600}
+.wc-reading a:focus-visible,.wc-more a:focus-visible{outline:3px solid #b96709;outline-offset:2px}
+.wc-more{display:block;max-width:1180px;width:92%;margin:24px auto;padding:14px 0;border-top:1px solid #cbdedc;font:16px/1.7 system-ui,sans-serif}
+.wc-more a{color:#006486;text-decoration:underline;text-underline-offset:4px}
+</style>
+</head>
+<body><main id="top">
+<header><strong><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#006d95"/><path d="M6 10q7-2 12 2 5-4 12-2v16q-7-2-12 2-5-4-12-2Z" fill="#f7fcff"/><path d="M18 12v16" stroke="#006d95" stroke-width="2"/><path d="M23 6v12l3-2 3 2V6" fill="#ffc060"/></svg>武辰</strong><span class="lab-topic">样本方差</span><a style="font-size:16px;color:#006683;white-space:nowrap" href="../index.html">实验目录</a></header>
+<h1 id="start">用样本估计总体方差，为什么要除以 n − 1？</h1><div class="wc-reading"><span>建议先读《大白话概率论》第 16.2 节，再来做这个实验。</span></div>
+<p>盒子里有 4 个球，分别写着 <b>2、4、6、8</b>。算这 4 个数的方差，我们把这 4 个数和平均数的差分别平方，加起来，最后除以 4。现在我从盒子里摸两次，每次摸完都放回去。我想用摸到的两个数估计整盒球的方差。摸了两次，样本量 n 就是 2。照刚才的算法，最后应该除以 2，怎么书上说要除以 n − 1，也就是 1？</p>
+<p>为了检验哪种算法好，咱们先看答案。整盒球的平均数是 5，方差碰巧也是 <b>5</b>。</p>
+<section class="lab">
+<aside>
+<div class="bar"><h2>你可以操作</h2><button id="reset">↻ 重来</button></div>
+<p>你想让电脑每组摸几次？</p>
+<div class="options" aria-label="每组摸球次数"><button id="n2">2 次</button><button id="n4">4 次</button><button id="n10">10 次</button></div>
+<p class="small">每组摸的次数记作 n。换个次数，电脑就从第一组重新开始。</p>
+<h3 class="last" id="group"></h3>
+<div class="balls" id="balls"></div>
+<p id="sample"></p>
+<p class="guide" id="hint"></p>
+<div class="options draws"><button id="one">再摸 1 组</button><button id="hundred">再摸 100 组</button><button class="primary" id="many" style="grid-column:1/-1">让电脑再摸 1 万组</button></div>
+</aside>
+<div class="view" aria-live="polite">
+<h2 id="headline"></h2>
+<p class="small" id="compare"></p>
+<div class="estimate target"><div class="row"><b>整盒球的方差</b><strong>5</strong></div><div class="track"><span class="fill" style="width:27.777778%"></span></div></div>
+<div class="estimate raw"><div class="row"><b id="rawLabel"></b><strong id="raw"></strong></div><div class="track"><span class="fill" id="rawBar"></span></div></div>
+<div class="estimate corrected"><div class="row"><b id="correctedLabel"></b><strong id="corrected"></strong></div><div class="track"><span class="fill" id="correctedBar"></span></div></div>
+<div class="result"><h2 id="result"></h2><p id="why"></p></div>
+</div></section>
+<h2>除以 n，为什么平均下来会低估总体方差？</h2>
+<p>假如你知道整盒球的平均数是 5，你就可以拿每个数跟 5 比。偏偏抽样的时候，你通常连整盒球的平均数也不知道，只好拿摸出来的几个数算一个平均数。</p>
+<div class="example">
+<b>比如，你摸到了 2 和 4。</b>
+<p>跟整盒球的平均数 5 比，两个数分别差 3 和 1，平方和是 <b>9 ＋ 1 ＝ 10</b>。</p>
+<p>跟这两个数的平均数 3 比，两个数都只差 1，平方和就剩 <b>1 ＋ 1 ＝ 2</b>。</p>
+</div>
+<p>拿一组数跟它们自己的平均数比，平方和总是最小的。只要这组的平均数跟整盒的平均数不同，你就会少算一些。再照原来的办法除以 n，平均下来，估计的方差自然就偏小了。</p>
+<details><summary>为什么分母恰好少 1？（选看）</summary>
+<p>整盒球的方差是 (9 ＋ 1 ＋ 1 ＋ 9) ÷ 4 ＝ 5。每摸一次，摸到的数跟 5 的差的平方，平均就是 5。独立摸 n 次，平方和平均是 5n。</p>
+<p>换成这组数自己的平均数，平方和少了多少？把两个平均数之间的距离记作 d。把平方展开，再利用这组数与组内平均数的差加起来等于 0，就能算出平方和少了 n × d²。刚才摸到 2 和 4，两个平均数相差 2，所以少了 2 × 2² ＝ 8。</p>
+<p>每次摸完都放回去，各次互相独立。n 个数的平均数的期望是 5，方差是 5 ÷ n。这个方差正好就是 d² 的平均值。所以 n × d² 平均下来正好等于 5。</p>
+<p>原来的 5n 减掉一个 5，就剩下 5 × (n − 1)。除以 n − 1，平均下来才是 5。</p>
+</details>
+<footer class="book-note"><div><div>《大白话概率论》 · 第 16 章　16.2 统计量 · 纸书第 613 页起</div><span>本节暂未提供公开样章。</span></div><a href="#start">回到开头 ↑</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let n,groups,total,last,mean,ss,seed;
+// 固定伪随机序列，便于重来后核对同一组。每次从四个球里等概率选一个。
+function draw(){
+ let z=seed=(seed+0x6D2B79F5)|0;
+ z=Math.imul(z^z>>>15,1|z);
+ z^=z+Math.imul(z^z>>>7,61|z);
+ return ((z^z>>>14)>>>30)*2+2;
+}
+const fmt=x=>String(+x.toFixed(3));
+function add(count){
+ for(let j=0;j<count;j++){
+  let sum=0,squares=0;
+  for(let i=0;i<n;i++){
+   const x=draw();last[i]=x;sum+=x;squares+=x*x;
+  }
+  mean=sum/n;
+  ss=squares-sum*mean;
+  total+=ss;groups++;
+ }
+ show();
+}
+function show(){
+ for(const i of [2,4,10])$('n'+i).setAttribute('aria-pressed',i===n);
+ $('group').textContent=groups===1?'第 1 组，电脑摸到了':'共摸了 '+groups+' 组，最后一组摸到了';
+ $('balls').innerHTML=last.map(b=>'<b>'+b+'</b>').join('');
+ $('sample').textContent='这组的平均数是 '+fmt(mean)+'。每个数减去 '+fmt(mean)+'，再分别平方，加起来是 '+fmt(ss)+'。';
+ $('hint').textContent=groups===1?'先点“再摸 1 组”，换一组数试试。再让电脑摸 1 万组，看看两种算法平均下来各是多少。':'你可以继续摸。电脑每摸一组，就用同一组数分别算两次方差。';
+ $('headline').textContent=groups===1?'同一组数，最后一步除以几？':'一共 '+groups+' 组，平均估出的方差是多少？';
+ $('compare').textContent=groups===1?'两种算法用的平方和都是 '+fmt(ss)+'。虚线标着咱们要估的方差 5。':'电脑把每一组估出的方差记下来，按两种算法各求一次平均。虚线标着方差 5。';
+ const a=total/groups/n,b=total/groups/(n-1);
+ for(const [id,label,k,v] of [['raw','n',n,a],['corrected','n − 1',n-1,b]]){
+  $(id+'Label').textContent='除以 '+label+'（'+k+'）';
+  $(id).textContent=v.toFixed(3);
+  $(id+'Bar').style.width=(v/18*100)+'%';
+ }
+ let heading,why;
+ if(groups===1){
+  heading='这一组，'+(Math.abs(a-5)<Math.abs(b-5)?'除以 '+n+' 更接近 5。':Math.abs(a-5)>Math.abs(b-5)?'除以 '+(n-1)+' 更接近 5。':'两种算法离 5 一样远。');
+  why='要是换一组数，哪种算法更接近 5 呢？';
+ }else if(groups<100){
+  heading='只看一组，有时除以 n 反倒更准。';
+  why=n===2?'比如摸到 2 和 8，除以 2 得 9，除以 1 得 18，9 离 5 更近。多摸几组，两种算法的平均值会怎么样？':'每组摸到的数不同，估计也跟着变。让电脑再摸 1 万组，看看哪种算法的平均值更接近 5。';
+ }else{
+  heading='除以 '+n+'，长期平均是 '+fmt(5*(n-1)/n)+'。除以 '+(n-1)+'，长期平均是 5。';
+  why='每组摸 '+n+' 次，除以 n 平均会少算 '+fmt(5/n)+'，也就是总体方差的 '+(100/n)+'%。电脑随机摸球，实际算出的平均值会在理论值附近波动。';
+ }
+ $('result').textContent='结果　'+heading;
+ $('why').textContent=why;
+}
+function start(size){
+ seed=118;n=size;groups=0;total=0;last=[];add(1);
+}
+for(const size of [2,4,10])$('n'+size).onclick=()=>{if(n!==size)start(size)};
+$('one').onclick=()=>add(1);
+$('hundred').onclick=()=>add(100);
+$('many').onclick=()=>add(10000);
+$('reset').onclick=()=>{start(2);document.querySelector('details').open=false};
+start(2);
+</script><!-- wc-feedback:begin --><script data-wc-feedback-bootstrap>(function(){if(location.protocol!=="https:"||!["https://wuchen2018.github.io","https://wuchen2018.pages.dev"].includes(location.origin))return;var s=document.createElement("script");s.src="https://wuchen2018.pages.dev/feedback/widget.js?v=5546016625b88ba4";s.dataset.feedback="{\"origins\":[\"https://wuchen2018.github.io\",\"https://wuchen2018.pages.dev\"],\"api\":\"https://wuchen2018.pages.dev/api/feedback\",\"targets\":[{\"content_id\":\"probability:sample-variance-n-minus-1\",\"version\":\"1d4b776996132556\",\"title\":\"大白话概率论｜16.2 样本方差\",\"kind\":\"interactive\",\"source_url\":\"https://wuchen2018.pages.dev/readers/probability/sample-variance-n-minus-1/\"}]}";document.body.appendChild(s);})();</script><!-- wc-feedback:end --></body></html>

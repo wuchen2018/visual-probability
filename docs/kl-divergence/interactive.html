@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>把 80% 说成 100%，跟把 100% 说成 80%，后果一样吗？ · 武辰</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#153348;--blue:#00678e;--line:#d1dedc;--pale:#fff6df;--gold:#904100;--teal:#075f4a;--green:#e5f5ed}
+body{margin:0;background:#f8faf8;color:var(--ink);font:17px/1.7 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:0 22px}header,footer,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:18px 0 14px;border-bottom:1px solid var(--line);font-size:14px;color:#425d6f}
+header strong{display:flex;align-items:center;gap:7px;font-size:20px;color:var(--blue)}header svg{width:29px;height:29px}
+h1{font-size:clamp(24px,3.3vw,36px);line-height:1.38;margin:24px 0 14px;letter-spacing:-.02em}
+p{margin:8px 0}h2,h3{font-size:18px;line-height:1.55;margin:0}
+.lab{display:grid;grid-template-columns: 4fr 6fr;margin:20px 0;border:1px solid var(--line);background:white;border-radius:15px;overflow:hidden}
+aside,.view{padding:22px;min-width:0}
+aside{background:var(--pale);border-right:1px solid #eed8aa}
+aside h2,.bar{color:var(--gold)}
+.bar{margin-bottom:10px}
+button{font:inherit;font-weight:650;cursor:pointer;color:var(--blue);background:white;border:1px solid #c38742;border-radius:8px;min-height:43px;padding:7px 12px;line-height:1.45}
+button:focus-visible{outline:3px solid #a45a05;outline-offset:2px}
+button:hover:enabled{box-shadow:0 0 0 2px #e2ad64}
+button:disabled{cursor:default;opacity:.68}
+button[aria-pressed=true],.primary{background:var(--blue);color:white;border-color:var(--blue)}
+#reset{color:var(--gold);background:none;font-size:15px;min-height:36px;border:0;padding:0 5px}
+.small,small{font-size:15px;color:#435f71;line-height:1.6}
+.result{background:var(--green);color:var(--teal);border-left:4px solid #147550;padding:13px 16px;margin-top:16px;border-radius:0 9px 9px 0}
+.result h2{font-size:17px}.result p{margin:4px 0 0}
+footer{padding:18px 0 28px;border-top:1px solid var(--line);color:#466173;font-size:14px;flex-wrap:wrap}
+a{color:var(--blue);text-underline-offset:4px}
+@media(max-width:790px){.lab{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid #eed8aa}main{max-width:660px;padding:0 12px}aside,.view{padding:14px}body{font-size:16px;line-height:1.62}h1{margin:17px 0 10px}header{padding:12px 0}button{font-size:15px}.lab{margin:14px 0}.bar{margin-bottom:5px}.result{padding:10px 12px}.small,small{font-size:14px}}
+.lab{grid-template-columns:41fr 59fr}.coin{display:flex;justify-content:space-between;gap:6px;margin:12px 0 4px;font-size:16px}
+.track{height:21px;border-radius:5px;display:flex;overflow:hidden;background:#c46621}
+.heads{background:var(--blue);width:80%}.track span{display:block}
+input{width:100%;height:32px;accent-color:var(--blue);cursor:pointer;margin:6px 0 0}
+.presets{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}.presets button{padding:7px 0}
+#bs{color:var(--blue)}.coin strong{color:#97440d}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}.card{border-top:4px solid var(--blue);background:#eef5fa;padding:12px;border-radius:7px}
+.card:last-child{border-color:#955019;background:#fff5eb}
+.card b{display:block;font-size:18px}.val{display:block;font-size:24px;color:var(--blue);font-weight:bold;margin-top:5px}.card:last-child .val{color:#904100}
+.card p{font-size:16px;line-height:1.58}
+details{margin:0 0 20px}summary{cursor:pointer;color:var(--blue);font-weight:bold;padding:6px 0}
+@media(max-width:790px){.lab{grid-template-columns:1fr}.compare{gap:7px}.card{padding:9px}.card b{font-size:16px}.card p{font-size:14px}.val{font-size:20px}.coin{font-size:15px}.presets{margin-top:6px}}
+@media(max-width:370px){.compare{grid-template-columns:1fr}.card p{margin:4px 0}.val{font-size:18px}}
+</style>
+<style>
+.wc-extra{margin:20px auto;padding:22px;background:#fff8e8;border-radius:14px;border:1px solid #e7d7b8}
+.wc-extra p{margin:9px 0}.wc-extra button{color:white;background:#00678a;border:0;border-radius:9px;padding:10px 18px;font:inherit;font-weight:bold;cursor:pointer}
+.wc-extra #trialFeedback:not(:empty){background:#e2f4ec;color:#0b5143;padding:12px 15px}
+.wc-reading{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 18px;margin:10px 0 17px;padding:0 0 0 12px;border-left:3px solid #72aa99;color:#3c5967;font:400 15px/1.75 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;text-align:left}
+.wc-reading a{color:#006486;text-underline-offset:3px;text-decoration:underline;font-weight:600}
+.wc-reading a:focus-visible,.wc-more a:focus-visible{outline:3px solid #b96709;outline-offset:2px}
+.wc-more{display:block;max-width:1180px;width:92%;margin:24px auto;padding:14px 0;border-top:1px solid #cbdedc;font:16px/1.7 system-ui,sans-serif}
+.wc-more a{color:#006486;text-decoration:underline;text-underline-offset:4px}
+</style>
+</head>
+<body><main id="top">
+<header><strong><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#006d95"/><path d="M6 10q7-2 12 2 5-4 12-2v16q-7-2-12 2-5-4-12-2Z" fill="#f7fcff"/><path d="M18 12v16" stroke="#006d95" stroke-width="2"/><path d="M23 6v12l3-2 3 2V6" fill="#ffc060"/></svg>武辰</strong><span class="lab-topic">交叉熵与 KL 散度</span><a style="font-size:16px;color:#006683;white-space:nowrap" href="../index.html">实验目录</a></header>
+<h1 id="start">把 80% 说成 100%，跟把 100% 说成 80%，后果一样吗？</h1><div class="wc-reading"><span>建议先读《大白话概率论》第 15.3 节，再来做这个实验。</span></div>
+<p>甲硬币有 80% 的机会出正面。先假设乙硬币两面都是正面。我告诉你要抛哪枚硬币，你却把两枚硬币的概率记反了。</p>
+<p>这时，不管我抛哪一枚，你报的正面概率都差了 20 个百分点。那要是我真的抛出了一次反面，哪一种预测会出大问题？</p>
+<section class="lab"><aside>
+<div class="bar"><h2>你可以操作</h2><button id="reset">↻ 重来</button></div>
+<p id="hint"></p>
+<div class="coin"><b>甲　正面 80%</b><strong>反面 20%</strong></div><div class="track" aria-hidden="true"><span class="heads"></span></div>
+<div class="coin"><b id="bs"></b><strong id="bt"></strong></div><div class="track" aria-hidden="true"><span class="heads" id="fill"></span></div>
+<label for="chance" class="small">拖动滑块，改变乙硬币出正面的概率</label>
+<input id="chance" type="range" min="50" max="100" value="100" step="1">
+<div class="presets"><button id="v60">60%</button><button id="v80">80%</button><button id="v99">99%</button><button id="v100">100%</button></div>
+</aside>
+<div class="view" aria-live="polite">
+<h2>每抛一次，平均多扣多少分？</h2>
+<p class="small">假如抛出了反面，你事先给反面报的概率越低，扣分就越多。概率每减半，多扣 1 分。报成 0，扣分就没有上限。正面也按同样的规则打分。</p><p class="small">跟按真实概率预测相比，你每次平均多扣的分数就是 KL 散度。这里 1 分代表 1 比特。</p>
+<div class="compare">
+<div class="card"><b>实际抛甲，按乙预测</b><p id="ab"></p><span class="val" id="costAB"></span></div>
+<div class="card"><b>实际抛乙，按甲预测</b><p id="ba"></p><span class="val" id="costBA"></span></div>
+</div>
+<div class="result"><h2 id="result"></h2><p id="why"></p></div>
+</div></section>
+<details><summary>这些分数怎么算出来的？（选看）</summary>
+<p>把实际情况记作 P，把你用来预测的概率记作 Q。KL 散度比较的是，按 Q 预测比按 P 预测，每抛一次平均多出多少信息量。这里用以 2 为底的对数，单位是比特。</p>
+<p>每次实际抛出哪一面，就按那一面算分。算平均时，正面和反面各自多扣的分数，要按它们实际出现的概率加权。下面是程序算出的结果。</p>
+<p id="m1"></p><p id="m2"></p>
+<p>某一面如果根本不会出现，计算平均值时就不用管它。如果它可能出现，你却把它的概率估成了零，KL 散度就是无穷大。</p>
+</details>
+<footer class="book-note"><div><div>《大白话概率论》 · 第 15 章　15.3 交叉熵与 KL 散度 · 纸书第 596 页起</div><span>本节暂未提供公开样章。</span></div><a href="#start">回到开头 ↑</a></footer>
+<div class="wc-more">再试一题　<a href="index.html">两个方向的 KL 散度为什么不同？试着分别调整两枚硬币的概率。 →</a></div></main>
+<script>
+const $=id=>document.getElementById(id);
+const part=(p,q)=>p===0?0:q===0?Infinity:p*Math.log2(p/q);
+const kl=(a,b)=>part(a/100,b/100)+part((100-a)/100,(100-b)/100);
+const fmt=x=>!Number.isFinite(x)?'∞（无穷大）':x===0?'0 分':Number(x.toPrecision(3))+' 分';
+function math(a,b,name){
+ const term=(x,y)=>x===0?'':x/100+' × log₂('+x/100+' ÷ '+y/100+')';
+ if(!Number.isFinite(kl(a,b)))return name+'：反面有 '+(100-a)+'% 的机会出现，预测概率却是 0，所以结果为无穷大。';
+ return name+'：'+[term(a,b),term(100-a,100-b)].filter(Boolean).join(' ＋ ')+(a===b?' ＝ ':' ≈ ')+fmt(kl(a,b))+'。'
+}
+function show(p){
+ $('chance').value=p;$('chance').setAttribute('aria-valuetext',p+'%');
+ $('bs').textContent='乙　正面 '+p+'%';$('bt').textContent='反面 '+(100-p)+'%';$('fill').style.width=p+'%';
+ for(const n of [60,80,99,100])$('v'+n).setAttribute('aria-pressed',p===n);
+ $('costAB').textContent=fmt(kl(80,p));$('costBA').textContent=fmt(kl(p,80));
+ $('ab').textContent='反面有 20% 的机会出现。'+(p===100?'你却说绝不可能。':'你估计是 '+(100-p)+'%。');
+ $('ba').textContent=(p===100?'反面根本不会出现。':'反面有 '+(100-p)+'% 的机会出现。')+'你估计是 20%。';
+ let out,why,hint;
+ if(p===100){
+  out='结果　把甲当成乙，平均多扣的分数是无穷大。';
+  why='抛甲时，反面迟早会出现，你却给它报了 0%。反过来抛乙，每次都出正面，你给正面报的是 80%，从没把实际出现的结果说成不可能。';
+  hint='点 99%，让乙也有 1% 的机会出反面。看看“实际抛甲”时的分数会怎么变。';
+ }else if(p===80){
+  out='结果　两次都是 0。';why='两枚硬币出正面的概率一样，出反面的概率也一样。记反了，你报出的概率仍然全对。';
+  hint='现在两枚硬币的正反面概率完全相同。你也可以点 60%，再比较两种预测。';
+ }else{
+  const hi=p>80;
+  out='结果　把'+(hi?'甲当成乙':'乙当成甲')+'，平均扣分更多。';
+  why=p===99?'你给反面报的概率从 0% 改成了 1%。反面真出现时，虽然还要扣很多分，至少分数已经是有限的了。':p===60?'抛乙时，反面有 40% 的机会出现，你却只报了 20%。每出一次反面就多扣 1 分。抛甲时则相反，你高估了反面，反面却只占 20%。把正面和反面的扣分都算进去，把乙当成甲更吃亏。':'想象两枚硬币各抛 100 次。抛甲时，平均有 20 次按反面扣分。抛乙时，平均有 '+(100-p)+' 次按反面扣分。把每次扣的分摊到 100 次里，两边多扣的分数就不同了。';
+  hint=p===99?'看甲的反面。实际概率还是 20%，你这次不再说它绝不可能发生了。':'比较两条橙色的部分。哪枚硬币更容易出反面？';
+ }
+ $('result').textContent=out;$('why').textContent=why;$('hint').textContent=hint;
+ $('m1').textContent=math(80,p,'实际抛甲');$('m2').textContent=math(p,80,'实际抛乙')
+}
+$('chance').oninput=e=>show(+e.target.value);
+for(const n of [60,80,99,100])$('v'+n).onclick=()=>show(n);
+$('reset').onclick=()=>{show(100);document.querySelector('details').open=false};show(100);
+</script><!-- wc-feedback:begin --><script data-wc-feedback-bootstrap>(function(){if(location.protocol!=="https:"||!["https://wuchen2018.github.io","https://wuchen2018.pages.dev"].includes(location.origin))return;var s=document.createElement("script");s.src="https://wuchen2018.pages.dev/feedback/widget.js?v=5546016625b88ba4";s.dataset.feedback="{\"origins\":[\"https://wuchen2018.github.io\",\"https://wuchen2018.pages.dev\"],\"api\":\"https://wuchen2018.pages.dev/api/feedback\",\"targets\":[{\"content_id\":\"probability:kl-divergence-practice\",\"version\":\"86b0088b9b6bb699\",\"title\":\"大白话概率论｜15.3 把 80% 说成 100%，跟把 100% 说成 80%，后果一样吗？\",\"kind\":\"interactive\",\"source_url\":\"https://wuchen2018.pages.dev/readers/probability/kl-divergence/interactive.html\"}]}";document.body.appendChild(s);})();</script><!-- wc-feedback:end --></body></html>

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>抛硬币只有 0 分和 1 分，钟形曲线是怎么来的？ · 武辰</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#153348;--blue:#00678e;--line:#d1dedc;--pale:#fff6df;--gold:#904100;--teal:#075f4a;--green:#e5f5ed}
+body{margin:0;background:#f8faf8;color:var(--ink);font:17px/1.7 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:0 22px}header,footer,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:18px 0 14px;border-bottom:1px solid var(--line);font-size:14px;color:#425d6f}
+header strong{display:flex;align-items:center;gap:7px;font-size:20px;color:var(--blue)}header svg{width:29px;height:29px}
+h1{font-size:clamp(24px,3.3vw,36px);line-height:1.38;margin:24px 0 14px;letter-spacing:-.02em}
+p{margin:8px 0}h2,h3{font-size:18px;line-height:1.55;margin:0}
+.lab{display:grid;grid-template-columns: 4fr 6fr;margin:20px 0;border:1px solid var(--line);background:white;border-radius:15px;overflow:hidden}
+aside,.view{padding:22px;min-width:0}
+aside{background:var(--pale);border-right:1px solid #eed8aa}
+aside h2,.bar{color:var(--gold)}
+.bar{margin-bottom:10px}
+button{font:inherit;font-weight:650;cursor:pointer;color:var(--blue);background:white;border:1px solid #c38742;border-radius:8px;min-height:43px;padding:7px 12px;line-height:1.45}
+button:focus-visible{outline:3px solid #a45a05;outline-offset:2px}
+button:hover:enabled{box-shadow:0 0 0 2px #e2ad64}
+button:disabled{cursor:default;opacity:.68}
+button[aria-pressed=true],.primary{background:var(--blue);color:white;border-color:var(--blue)}
+#reset{color:var(--gold);background:none;font-size:15px;min-height:36px;border:0;padding:0 5px}
+.small,small{font-size:15px;color:#435f71;line-height:1.6}
+.result{background:var(--green);color:var(--teal);border-left:4px solid #147550;padding:13px 16px;margin-top:16px;border-radius:0 9px 9px 0}
+.result h2{font-size:17px}.result p{margin:4px 0 0}
+footer{padding:18px 0 28px;border-top:1px solid var(--line);color:#466173;font-size:14px;flex-wrap:wrap}
+a{color:var(--blue);text-underline-offset:4px}
+@media(max-width:790px){.lab{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid #eed8aa}main{max-width:660px;padding:0 12px}aside,.view{padding:14px}body{font-size:16px;line-height:1.62}h1{margin:17px 0 10px}header{padding:12px 0}button{font-size:15px}.lab{margin:14px 0}.bar{margin-bottom:5px}.result{padding:10px 12px}.small,small{font-size:14px}}
+.options{display:grid;gap:7px;margin:10px 0 14px}.options button{padding:8px 2px}
+summary{cursor:pointer;font-weight:700;color:var(--blue);padding:6px 0}details{margin:0 0 18px}
+b{color:var(--blue)}.graph svg{display:block;width:100%;height:auto;overflow:visible}svg text{font-family:inherit;font-variant-numeric:tabular-nums}
+@media(max-width:790px){.options{margin:7px 0 10px}.result{margin-top:11px}.view h2{font-size:17px}}
+.coins{grid-template-columns:repeat(2,1fr)}.sizes{grid-template-columns:repeat(4,1fr)}
+#hint{border-top:1px solid #e5c88e;padding-top:12px}
+.graph{max-width:480px;margin:0 auto}
+.view .small{margin:4px 0}
+#zoomTitle{margin-top:12px}
+.orange{color:#9b490c;font-weight:bold}
+@media(max-width:790px){#hint{padding-top:7px;margin:4px 0 0}.options{gap:5px}.options button{font-size:14px}.view .small{margin:2px 0}}
+@media(max-width:350px){.options button{font-size:13px}}
+</style>
+<style>
+.wc-extra{margin:20px auto;padding:22px;background:#fff8e8;border-radius:14px;border:1px solid #e7d7b8}
+.wc-extra p{margin:9px 0}.wc-extra button{color:white;background:#00678a;border:0;border-radius:9px;padding:10px 18px;font:inherit;font-weight:bold;cursor:pointer}
+.wc-extra #trialFeedback:not(:empty){background:#e2f4ec;color:#0b5143;padding:12px 15px}
+.wc-reading{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 18px;margin:10px 0 17px;padding:0 0 0 12px;border-left:3px solid #72aa99;color:#3c5967;font:400 15px/1.75 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;text-align:left}
+.wc-reading a{color:#006486;text-underline-offset:3px;text-decoration:underline;font-weight:600}
+.wc-reading a:focus-visible,.wc-more a:focus-visible{outline:3px solid #b96709;outline-offset:2px}
+.wc-more{display:block;max-width:1180px;width:92%;margin:24px auto;padding:14px 0;border-top:1px solid #cbdedc;font:16px/1.7 system-ui,sans-serif}
+.wc-more a{color:#006486;text-decoration:underline;text-underline-offset:4px}
+</style>
+</head>
+<body><main id="top">
+<header><strong><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#006d95"/><path d="M6 10q7-2 12 2 5-4 12-2v16q-7-2-12 2-5-4-12-2Z" fill="#f7fcff"/><path d="M18 12v16" stroke="#006d95" stroke-width="2"/><path d="M23 6v12l3-2 3 2V6" fill="#ffc060"/></svg>武辰</strong><span class="lab-topic">中心极限定理</span><a style="font-size:16px;color:#006683;white-space:nowrap" href="../index.html">实验目录</a></header>
+<h1 id="start">抛硬币只有 0 分和 1 分，钟形曲线是怎么来的？</h1><div class="wc-reading"><span>建议先读《大白话概率论》第 12.4 节，再来做这个实验。</span></div>
+<p>先用一枚偏心的硬币，每次只有 <b>10%</b> 的机会出正面，各次抛掷互不影响。正面记 1 分，反面记 0 分。你抛一次，得分只可能是 0 或 1。</p>
+<p>我们先把每 10 次抛掷分成一组，只记下这一组的平均分。比如 10 次里有 2 次正面，这一组就记 0.2 分。你要是这么抛上很多组，哪些平均分最常见？每组改成 100 次、1000 次呢？</p>
+<section class="lab"><aside>
+<div class="bar"><h2>你可以操作</h2><button id="reset">↻ 重来</button></div>
+<p>点“100 次”，再点“1000 次”。先比一比前两幅图，看看平均分往哪里集中。再看第三幅图，蓝色柱子的轮廓跟橙线像不像？</p>
+<h3>每组抛几次？</h3>
+<div class="options sizes"><button id="n1">1 次</button><button id="n10">10 次</button><button id="n100">100 次</button><button id="n1000">1000 次</button></div>
+<h3>换一枚硬币试试</h3><p>保持每组的次数不变，把正面朝上的概率从 10% 改成 50%。第二幅图的最高点会移到哪里？</p>
+<div class="options coins"><button id="biased">正面 10%</button><button id="fair">正面 50%</button></div>
+<p id="hint"></p>
+<p class="small">前两幅图用同一套刻度。程序把得分按每 0.025 分一档来统计，柱子越高，得分落在这一档的概率就越大。</p>
+</aside>
+<div class="view">
+<h2>只抛一次，得几分？</h2>
+<div class="graph" id="single"></div>
+<h2 id="groupTitle"></h2>
+<div class="graph" id="averages"></div><p id="range" class="small" style="color:#884300"></p>
+<h2 id="zoomTitle">把平均分的分布放大，看它的轮廓</h2>
+<p class="small">程序把每组平均分的期望移到 0，再用平均分的标准差作单位，方便你跟<span class="orange">橙色的钟形曲线</span>比。<span id="axis"></span></p>
+<div class="graph" id="shape"></div>
+<div class="result" aria-live="polite"><h2 id="result"></h2><p id="why"></p></div>
+</div></section>
+<details><summary>三幅图是怎么算出来的？（选看）</summary>
+<p>每组抛 n 次，正面出现的概率是 p。如果一组里出现了 k 次正面，平均分就是 k ÷ n。程序按二项分布算出正面恰好出现 k 次的概率，再把这个概率分给对应的平均分。</p>
+<p id="math"></p>
+<p>前两幅图的横轴都是 0 到 1 分，纵轴都是概率。程序每隔 0.025 分画一根柱子，把离这个刻度最近的得分归到同一根柱子里。比如 0.1 分这根柱子包括 0.09、0.1 和 0.11 分。每幅图里所有柱子的概率加起来都是 100%。</p>
+<p>每组抛的次数越多，平均分就越集中。为了单独比较形状，第三幅图把平均分减去它的期望 p，再除以平均分的标准差 √[p × (1 − p) ÷ n]。这样一来，每幅图的中心都是 0，标准差都是 1。</p>
+
+<p>第三幅图里，每个可能的平均分对应一根柱子，柱宽等于相邻两个平均分在新刻度上的距离。程序用概率除以柱宽算出柱高，所以每根柱子的面积就是它的概率。图里只画了中心附近的一段。橙线是标准正态分布的密度曲线。</p>
+<p>每组独立抛掷的次数越多，经过这样处理的平均分的分布就越接近标准正态分布。这就是中心极限定理在这个例子里说的事。</p>
+</details>
+<footer class="book-note"><div><div>《大白话概率论》 · 第 12 章　12.4 中心极限定理 · 纸书第 533 页起</div><span>本节暂未提供公开样章。</span></div><a href="#start">回到开头 ↑</a></footer>
+<div class="wc-more">再试一题　<a href="sample.html">每组多掷几次骰子，跟多做几组实验，有什么区别？ →</a></div></main>
+<script>
+const $=id=>document.getElementById(id);
+const sizes=[1,10,100,1000];
+let n=10,p=.1;
+const fmt=x=>Number(x.toFixed(4));
+const percent=x=>(100*x).toFixed(1)+'%';
+function probabilities(count,prob){
+ // Starting at the mode avoids small tail probabilities in the denominator.
+ const mode=Math.floor((count+1)*prob);
+ const a=Array(count+1).fill(0);
+ a[mode]=1;
+ for(let k=mode;k>0;k--)a[k-1]=a[k]*k/(count-k+1)*(1-prob)/prob;
+ for(let k=mode;k<count;k++)a[k+1]=a[k]*(count-k)/(k+1)*prob/(1-prob);
+ const total=a.reduce((s,x)=>s+x,0);
+ return a.map(x=>x/total);
+}
+function svg(height,description,content){
+ return '<svg viewBox="0 0 372 '+height+'" role="img" aria-label="'+description+'" font-size="12" text-anchor="middle" fill="#415e70">'+content+'</svg>';
+}
+function raw(id,probs,description){
+ const bins=Array(41).fill(0);
+ probs.forEach((v,k)=>bins[Math.round(40*k/(probs.length-1))]+=v);
+ let body='';
+ if(id==='averages'&&n>1){
+  const left=45+(p-.05)*320;
+  body+='<rect x="'+left+'" y="8" width="32" height="61" fill="#ffebbc"/><path d="M'+left+' 8v61m32 0V8" stroke="#945110" stroke-dasharray="3 2"/>';
+ }
+ for(const level of [0,.5,1]){
+  const y=69-level*58;
+  body+='<path d="M41 '+y+'H369" stroke="#d9e5e5"/><text x="36" y="'+(y+4)+'" text-anchor="end">'+100*level+'%</text>';
+ }
+ bins.forEach((v,i)=>{
+  const x=45+8*i,h=v*58;
+  if(v>1e-6)body+='<rect x="'+(x-3.8)+'" y="'+(69-h)+'" width="7.6" height="'+h+'" fill="#087da1"><title>'+fmt(i/40)+' 分附近，概率 '+percent(v)+'</title></rect>';
+  if(i%4===0)body+='<text x="'+x+'" y="84">'+i/40+'</text>';
+ });
+ $(id).innerHTML=svg(88,description,body);
+}
+function shape(probs){
+ const unit=1/Math.sqrt(n*p*(1-p)), step=35, baseline=103;
+ const x=z=>186+step*z, y=d=>baseline-225*d;
+ let body='<path d="M18 103H354" stroke="#9cb3b9"/>';
+ for(let j=-4;j<=4;j++){
+  body+='<path d="M'+x(j)+' 7V103" stroke="'+(j?'#e4eff2':'#92b0bb')+'"/><text x="'+x(j)+'" y="119">'+j+'</text>';
+ }
+ probs.forEach((v,k)=>{
+  const z=(k-n*p)*unit;
+  if(Math.abs(z)>4.76+unit/2||v<1e-7)return;
+  const left=Math.max(18,x(z-unit/2)),right=Math.min(354,x(z+unit/2));
+  if(right>left)body+='<rect x="'+left+'" y="'+y(v/unit)+'" width="'+(right-left)+'" height="'+225*v/unit+'" fill="#55aeca" stroke="white" stroke-width=".55"><title>平均 '+fmt(k/n)+' 分，概率 '+percent(v)+'</title></rect>';
+ });
+ let path='';
+ for(let i=-168;i<=168;i++){
+  const z=i/step;
+  path+=(i===-168?'M':'L')+(186+i)+' '+y(Math.exp(-z*z/2)/Math.sqrt(2*Math.PI)).toFixed(2);
+ }
+ body+='<path d="'+path+'" stroke="#af4e0a" fill="none" stroke-width="2.3"/>';
+ $('axis').textContent='图上的 0 对应 '+p+' 分，往右一格就多约 '+fmt(Math.sqrt(p*(1-p)/n))+' 分。';
+ $('shape').innerHTML=svg(124,'每组抛 '+n+' 次，平均分的分布与标准正态曲线对照',body);
+}
+function draw(){
+ const probs=probabilities(n,p),peak=Math.round(n*p);
+ for(const v of sizes)$('n'+v).setAttribute('aria-pressed',v===n);
+ $('fair').setAttribute('aria-pressed',p===.5);
+ $('biased').setAttribute('aria-pressed',p===.1);
+ $('groupTitle').textContent='每组抛 '+n+' 次，平均得几分？';
+ $('range').textContent=n===1?'':'图中浅黄色区域是 '+fmt(p-.05)+' 到 '+fmt(p+.05)+' 分。';
+ raw('single',[1-p,p],'得 0 分的概率是 '+percent(1-p)+'，得 1 分的概率是 '+percent(p));
+ raw('averages',probs,'每组抛 '+n+' 次，最常见的平均分是 '+(n===1?(p===.5?'0 和 1':0):p)+' 分');
+ shape(probs);
+ const middle=probs.reduce((s,x,k)=>s+(Math.abs(k-peak)<=n*.05?x:0),0);
+ $('hint').textContent=n===1?'每组只抛一次，平均分就是这一次的得分。前两幅图完全一样。':'每组抛 '+n+' 次，平均分最常见的是 '+p+' 分，也就是这一组出了 '+peak+' 次正面。';
+ $('zoomTitle').textContent=n===1?'把这两根柱子跟钟形曲线比一比':'放大看平均分的分布，像不像钟形？';
+ let message,why;
+ if(n===1){
+  message='两根柱子，离钟形还远。';
+  why='一组只抛一次，你拿不到 0 和 1 之间的分数。把每组改成 10 次，看看 0 和 1 之间会多出哪些柱子。';
+ }else{
+  message=n===10?(p===.1?'左边两根柱子很高，右边拖着一条长尾巴。':'两边已经对称了，柱子还有些宽。'):n===100?(p===.1?'平均分聚在 0.1 分附近，轮廓开始像钟形了。':'柱子变得更细，轮廓更像钟形了。'):'平均分的分布已经很像钟形了。';
+  why='每组抛 '+n+' 次，平均分在 '+fmt(p-.05)+' 到 '+fmt(p+.05)+' 分之间（含两端）的概率'+(middle>.9995?'超过 99.9%':'约为 '+percent(middle))+'。'+(n===10&&p===.1?'一组里连一次正面都没抛出来，平均分就是 0。这种情况占了 '+percent(probs[0])+'。':'只抛一次的得分仍然只有 0 和 1。');
+ }
+ $('result').textContent='结果　'+message;$('why').textContent=why;
+ $('math').textContent=n===1?'每组只抛一次，得到 1 分的概率是 '+percent(p)+'。':'现在每组抛 '+n+' 次，正面恰好出现 '+peak+' 次的概率约为 '+percent(probs[peak])+'。所以这一组的平均分恰好是 '+p+' 分的概率也约为 '+percent(probs[peak])+'。';
+ 
+}
+for(const v of sizes)$('n'+v).onclick=()=>{n=v;draw()};
+$('fair').onclick=()=>{p=.5;draw()};
+$('biased').onclick=()=>{p=.1;draw()};
+$('reset').onclick=()=>{n=10;p=.1;draw();document.querySelector('details').open=false};draw();
+</script><!-- wc-feedback:begin --><script data-wc-feedback-bootstrap>(function(){if(location.protocol!=="https:"||!["https://wuchen2018.github.io","https://wuchen2018.pages.dev"].includes(location.origin))return;var s=document.createElement("script");s.src="https://wuchen2018.pages.dev/feedback/widget.js?v=5546016625b88ba4";s.dataset.feedback="{\"origins\":[\"https://wuchen2018.github.io\",\"https://wuchen2018.pages.dev\"],\"api\":\"https://wuchen2018.pages.dev/api/feedback\",\"targets\":[{\"content_id\":\"probability:central-limit\",\"version\":\"b3bc8eb2e961994e\",\"title\":\"大白话概率论｜12.4 中心极限定理\",\"kind\":\"interactive\",\"source_url\":\"https://wuchen2018.pages.dev/readers/probability/central-limit/\"}]}";document.body.appendChild(s);})();</script><!-- wc-feedback:end --></body></html>

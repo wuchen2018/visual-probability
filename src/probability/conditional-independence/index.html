@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第一回抛出了字，第二回出字的机会会变大吗？ — 概率论 第 3 章 3.5.1</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+:root{--ink:#17354a;--muted:#486477;--line:#d7e2e7;--blue:#006d95;--green:#16634f}
+body{margin:0;background:#f6f8f8;color:var(--ink);font:17px/1.75 "Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{width:min(1080px,93%);margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px 0 16px;border-bottom:1px solid #cddae0}
+header strong{display:flex;align-items:center;gap:9px;color:#0d405b;font-size:20px;white-space:nowrap}
+header strong svg{width:34px;height:34px}
+header span{font-size:14px;color:#435f71}
+h1,h2,h3,p{margin:0;text-wrap:pretty}
+h1{font-size:clamp(25px,2.9vw,36px);line-height:1.4;margin:26px 0 12px;letter-spacing:-.02em}
+.lead{font-size:18px;max-width:62em}
+.lab{display:grid;grid-template-columns:minmax(290px,31%) minmax(0,1fr);background:white;border:1px solid var(--line);border-radius:18px;margin:22px 0}
+aside{background:#fff8e8;border-right:1px solid #ebcc90;padding:20px;display:flex;flex-direction:column;gap:13px;border-radius:18px 0 0 18px}
+.tag{display:inline-block;white-space:nowrap;flex-shrink:0;font-size:14px;font-weight:700;border-radius:5px;padding:2px 9px;line-height:1.55}
+.tag.do{color:#754109;background:#ffedc0;border:1px solid #e5be74}
+.tag.see{color:white;background:#16634f;border:1px solid #16634f}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.btns{display:grid;gap:8px}
+.btns.row3{grid-template-columns:repeat(3,1fr)}
+button{font:inherit;cursor:pointer;min-height:44px;border:1.5px solid #be862f;border-radius:10px;background:#fffdf6;color:var(--ink);font-size:15px;font-weight:600;padding:7px 10px;text-align:center;touch-action:manipulation;line-height:1.4}
+button[aria-pressed=true]{background:#86520e;border-color:#86520e;color:white}
+button:disabled{color:#8a98a1;border-color:#d3dcdf;background:#f1f4f5;cursor:default}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #865003;outline-offset:2px}
+.reset{min-height:36px;border:0;background:none;color:var(--blue);font-size:15px;padding:4px 2px}
+.reset:before{content:"↺ "}
+.ctrl-block{background:#fffdf6;border:1px solid #ebd7ac;border-radius:12px;padding:12px 13px;display:flex;flex-direction:column;gap:9px}
+.ctrl-title{font-size:15px;font-weight:700;line-height:1.55;color:#4f3108}
+.ctrl-note{font-size:13.5px;color:#6b4a17;line-height:1.55}
+.guess-hint{font-size:14px;color:#7a4a0c;background:#fff3d4;border-radius:8px;padding:7px 10px;line-height:1.55}
+.slider-row{display:flex;flex-direction:column;gap:4px}
+.slider-head{font-size:15px;font-weight:600;line-height:1.5}
+.bag-line{font-size:15px;font-weight:700;color:#005777;background:#e4f2f8;padding:3px 9px;border-radius:6px;align-self:flex-start}
+input[type=range]{width:100%;height:30px;margin:0;accent-color:#86520e;cursor:pointer}
+input[type=range]:disabled{cursor:default;opacity:.55}
+.ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);padding:0 2px}
+.know-btns{display:grid;gap:7px}
+.challenges{display:flex;flex-direction:column;gap:8px}
+.ch-card{background:#fffdf6;border:1px solid #e7d3a5;border-left:4px solid #c9923b;border-radius:8px;padding:9px 11px;font-size:14px;line-height:1.55}
+.ch-card.done{background:#eef8f4;border-color:#b8dfd0;border-left-color:#16634f}
+.ch-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:2px}
+.ch-status{font-size:12px;font-weight:700;color:#8a5d1c;white-space:nowrap}
+.ch-card.done .ch-status{color:#16634f}
+.ch-prog{font-size:13px;color:#6b4a17;margin-top:3px}
+.ch-fb{font-size:14px;color:#143e36;margin-top:6px;padding-top:6px;border-top:1px dashed #b8dfd0;line-height:1.65}
+.ch-fb:empty{display:none}
+.just-done{margin-top:8px;font-size:15px;font-weight:700;color:#16634f}
+.mobile-live{display:none}
+.nw{white-space:nowrap}
+.view{padding:22px 26px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.out{background:#f0f8f4;border-left:4px solid #227259;border-radius:0 10px 10px 0;padding:13px 16px;line-height:1.75}
+.out .topline{justify-content:flex-start;gap:10px;margin-bottom:4px;flex-wrap:wrap}
+.out .q{font-weight:700;color:#104d3f}
+.reading{font-size:17px;font-weight:700;color:#115a49;line-height:1.7}
+.why{margin-top:6px;font-size:16px;color:#143e36;display:flex;flex-direction:column;gap:6px}
+.why .ch-msg{padding-top:6px;border-top:1px dashed #bcd8cc}
+.grid-box,.log-box{border:1px solid var(--line);border-radius:12px;padding:13px 15px;background:white}
+.box-title{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:6px}
+.remain{font-size:16px;font-weight:700;color:#115a49;margin-bottom:6px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:#334e60;margin-bottom:8px}
+.legend-item{display:flex;align-items:center;gap:6px}
+.sw{width:16px;height:16px;border-radius:4px;flex-shrink:0;display:inline-block;background:#fff}
+.sw.grey{background:#e3e7e9;border:1px solid #c9d1d5}
+.sw.green{border:3px solid #1f8a68}
+.sw.plain{border:1px solid #b9c7ce}
+.board{display:flex;flex-direction:column;gap:12px}
+.brow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.brow.ten{grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
+.coin{display:flex;flex-direction:column;gap:3px;min-width:0;padding:4px 3px 3px;border-radius:8px;background:#f7fafb}
+.coin.dbl{background:#fff6e6}
+.coin.gone{opacity:.75}
+.coin-name{text-align:center;font-size:13px;font-weight:700;line-height:1.4;color:#345}
+.coin.dbl .coin-name{color:#8a4d08}
+.coin-no{text-align:center;font-size:12px;color:var(--muted);line-height:1.3}
+.cell{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:50px;border:1px solid #b9c7ce;border-radius:6px;background:white;cursor:pointer;padding:2px 0;line-height:1.2;color:var(--ink);font:inherit}
+.cell .t1,.cell .t2{font-size:15px;font-weight:700}
+.cell .t1{color:#8a4d08}.cell .t2{color:#0b5878}
+.cell .t1.hua{color:#0b5878}
+.cell .fn{font-size:13px;color:#5b7080;margin-top:1px}
+.cell.hit{border:3px solid #1f8a68;background:#f1faf6}
+.cell.grey{background:#e3e7e9;border-color:#c9d1d5;color:#7b8a93}
+.cell.grey .t1,.cell.grey .t2,.cell.grey .fn{color:#7b8a93}
+.cell.sel{outline:3px solid #d47616;outline-offset:1px}
+.pick-note{font-size:14.5px;color:#334e60;line-height:1.65;margin-top:8px;min-height:1.6em}
+.brk{margin-top:6px;font-size:15px;font-weight:400;color:#2d5a4e;line-height:1.7}
+.grid-help{font-size:14.5px;color:#334e60;line-height:1.65;margin-bottom:6px}
+.dbl-note{font-size:14.5px;color:var(--muted);line-height:1.65;margin-top:6px}
+.log-empty{font-size:14px;color:var(--muted)}
+table.log-tbl{width:100%;border-collapse:collapse;font-size:14px}
+table.log-tbl th,table.log-tbl td{padding:6px 6px;border-bottom:1px solid #e6eef1;text-align:center;white-space:nowrap}
+table.log-tbl th{color:var(--muted);font-weight:600;background:#f5f9fa;white-space:normal;line-height:1.35}
+table.log-tbl tr.cur td{background:#fff6e0;font-weight:700}
+table.log-tbl td.rise{color:#115a49;font-weight:700}
+.log-note{font-size:14px;color:var(--muted);margin-top:6px}
+.after{margin:22px 0}
+.after h2{font-size:22px;margin-bottom:8px}
+.after p+p{margin-top:.55em}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid #cbdedc;padding:16px 0 26px;margin-top:22px;color:#476070;font-size:14px;line-height:1.8}
+footer a{color:var(--blue)}
+@media(max-width:860px){
+ .lab{display:flex;flex-direction:column}
+ .mobile-live{display:block;position:sticky;top:0;z-index:5;background:#f0f8f4;border-bottom:2px solid #227259;padding:8px 14px;font-size:15px;font-weight:700;color:#115a49;line-height:1.5}
+ aside{border-right:0;border-bottom:1px solid #ebcc90;padding:16px;border-radius:18px 18px 0 0}
+ .view{padding:16px}
+ .lead{font-size:16px}body{font-size:16px}
+}
+@media(max-width:420px){
+ header{display:block}header span{display:block;margin-top:4px}
+ .grid-box,.log-box{padding:11px 8px}
+ .brow{gap:5px}
+ .coin{padding:3px 2px 2px}
+ .cell .t1,.cell .t2{font-size:14px}
+ table.log-tbl{font-size:13px}table.log-tbl th,table.log-tbl td{padding:5px 3px}
+}
+</style>
+
+<style>
+.wc-extra{margin:20px auto;padding:22px;background:#fff8e8;border-radius:14px;border:1px solid #e7d7b8}
+.wc-extra p{margin:9px 0}.wc-extra button{color:white;background:#00678a;border:0;border-radius:9px;padding:10px 18px;font:inherit;font-weight:bold;cursor:pointer}
+.wc-extra #trialFeedback:not(:empty){background:#e2f4ec;color:#0b5143;padding:12px 15px}
+.wc-reading{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 18px;margin:10px 0 17px;padding:0 0 0 12px;border-left:3px solid #72aa99;color:#3c5967;font:400 15px/1.75 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;text-align:left}
+.wc-reading a{color:#006486;text-underline-offset:3px;text-decoration:underline;font-weight:600}
+.wc-reading a:focus-visible,.wc-more a:focus-visible{outline:3px solid #b96709;outline-offset:2px}
+.wc-more{display:block;max-width:1180px;width:92%;margin:24px auto;padding:14px 0;border-top:1px solid #cbdedc;font:16px/1.7 system-ui,sans-serif}
+.wc-more a{color:#006486;text-decoration:underline;text-underline-offset:4px}
+</style>
+</head>
+<body id="top">
+<header><strong><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#006d95"/><path d="M6 10q7-2 12 2 5-4 12-2v16q-7-2-12 2-5-4-12-2Z" fill="#f7fcff"/><path d="M18 12v16" stroke="#006d95" stroke-width="2"/><path d="M23 6v12l3-2 3 2V6" fill="#ffc060"/></svg>武辰</strong><span>概率论 · 第 3 章</span><a style="font-size:16px;color:#006683;white-space:nowrap" href="../index.html">实验目录</a></header>
+<main>
+<h1>第一回抛出了字，第二回出字的机会会变大吗？</h1><div class="wc-reading"><span>建议先读《大白话概率论》第 3.5.1 节，再来做这个实验。</span><a target="_blank" rel="noopener" href="https://wuchen2018.github.io/probability-book/samples/conditional-independence-and-paradoxes.pdf">读本节样章（PDF）↗</a></div>
+<p class="lead">书里讲条件独立时，举过一个抛硬币的例子。桌子上摆着一枚普通币和一枚双字币：普通币一面是字、一面是花，双字币两面都是字。你闭着眼睛摸一枚，拿这一枚连抛两次，中途不换硬币。书里说，要是你看到第一回出了字，就会怀疑自己摸到的是双字币。第二回出字的机会，取决于你手里是哪种硬币：你越怀疑手里是双字币，就越觉得第二回容易出字。那么，第二回出字的机会到底涨了多少？我们把桌上的两枚硬币换成一个袋子，袋子里一共 10 枚硬币，其中有几枚双字币由你来定。书里是两种硬币各一枚，一样多，所以相当于 10 枚里有 5 枚双字币。做完下面的挑战三，你会看到书里说的条件独立指的是哪件事。</p>
+
+<section class="lab" aria-label="条件独立：袋子里的硬币实验">
+  <div class="mobile-live" id="mobile-live" aria-hidden="true"></div>
+  <aside>
+    <div class="topline">
+      <span class="tag do">你可以操作</span>
+      <button type="button" class="reset" id="reset">重来</button>
+    </div>
+
+    <div class="ctrl-block" id="guess-box">
+      <p class="ctrl-title">先猜一下：袋子里的双字币越多，“第一回出了字”这条消息让第二回出字的机会涨得越多吗？</p>
+      <div class="btns row3">
+        <button type="button" data-guess="是" aria-pressed="false">是</button>
+        <button type="button" data-guess="不是" aria-pressed="false">不是</button>
+        <button type="button" data-guess="说不准" aria-pressed="false">说不准</button>
+      </div>
+      <p class="guess-hint" id="guess-hint" hidden></p>
+    </div>
+
+    <div class="ctrl-block">
+      <div class="slider-row">
+        <div class="slider-head"><label for="slider-k">拖动滑块，定袋子里有几枚双字币</label></div>
+        <p class="bag-line" id="bag-line">袋子里有 5 枚双字币、5 枚普通币</p>
+        <input type="range" id="slider-k" min="0" max="10" step="1" value="5" aria-label="袋子里的双字币枚数">
+        <div class="ticks"><span>0 枚</span><span>5 枚</span><span>10 枚</span></div>
+      </div>
+      <p class="ctrl-note" id="slider-note" hidden></p>
+    </div>
+
+    <div class="ctrl-block">
+      <p class="ctrl-title">你知道手里是哪种硬币吗</p>
+      <div class="know-btns">
+        <button type="button" data-kind="0" aria-pressed="true">不知道，闭着眼摸的</button>
+        <button type="button" data-kind="1" aria-pressed="false">看清了，是普通币</button>
+        <button type="button" data-kind="2" aria-pressed="false">看清了，是双字币</button>
+      </div>
+    </div>
+
+    <div class="ctrl-block">
+      <p class="ctrl-title">格子图怎么显示</p>
+      <button type="button" id="btn-first" aria-pressed="false">只留第一回出字的格子</button>
+      <p class="ctrl-note" id="first-state"></p>
+      <p class="ctrl-note">这个按钮再点一次，就恢复显示全部格子。格子图里的每一格都可以点。点一下，格子图下面会说明这一格是哪枚硬币、算不算进现在要数的格子。</p>
+    </div>
+
+    <div class="challenges">
+      <div class="ch-card" id="ch1">
+        <div class="ch-head"><strong>挑战一</strong><span class="ch-status" id="ch1-status">未达成</span></div>
+        <p>让“第一回出了字”这条消息一点用都没有：在“不知道，闭着眼摸的”状态下，找一个袋子，让知道第一回出字前后，第二回出字的机会一样大。</p>
+        <p class="ch-prog" id="ch1-prog"></p>
+        <p class="ch-fb" id="ch1-fb"></p>
+      </div>
+      <div class="ch-card" id="ch2">
+        <div class="ch-head"><strong>挑战二</strong><span class="ch-status" id="ch2-status">未达成</span></div>
+        <p>找出让这条消息最管用的袋子：还是在“不知道，闭着眼摸的”状态下，找一个袋子，让第二回出字的机会涨得最多。可以对照下面的记录表。</p>
+        <p class="ch-fb" id="ch2-fb"></p>
+      </div>
+      <div class="ch-card" id="ch3">
+        <div class="ch-head"><strong>挑战三</strong><span class="ch-status" id="ch3-status">未达成</span></div>
+        <p>袋子不变，让这条消息也变得没用。先把滑块停在 1～9 枚之间（这样袋子里两种硬币都有），然后滑块不动，把“你知道手里是哪种硬币吗”从“不知道”改成另外一项，让知道第一回出字前后，第二回出字的机会一样大。</p>
+        <p class="ch-fb" id="ch3-fb"></p>
+      </div>
+    </div>
+  </aside>
+
+  <div class="view">
+    <div class="out" aria-live="polite">
+      <div class="topline">
+        <span class="tag see">结果</span>
+        <span class="q">知道第一回出了字以后，第二回出字的机会涨了多少？</span>
+      </div>
+      <div class="reading" id="reading"></div>
+      <div class="why" id="why"></div>
+      <p class="just-done" id="just-done" hidden></p>
+    </div>
+
+    <div class="grid-box">
+      <div class="box-title">40 个格子：每枚硬币占 4 格，每格是连抛两次的一种面号搭配</div>
+      <p class="grid-help">每格上下各写一回朝上的那一面（字或花），上面是第一回，下面是第二回。每格下面的小字是面号：普通币的 1 号面是字、2 号面是花，双字币的 1 号面和 2 号面都是字。比如 12，表示第一回 1 号面朝上，第二回 2 号面朝上。双字币也有两面，你看不出是哪一面朝上，可是连抛两次，面号照样有 11、12、21、22 四种搭配，所以它也占 4 格。这样每枚硬币都占 4 格，摸到它的机会才和摸到普通币的一样大。</p>
+      <p class="remain" id="remain"></p>
+      <div class="legend">
+        <span class="legend-item"><i class="sw green"></i>绿框：还在计数的格子，第二回是字</span>
+        <span class="legend-item"><i class="sw plain"></i>白格：还在计数的格子，第二回是花</span>
+        <span class="legend-item"><i class="sw grey"></i>灰格：已经排除、不计数的格子</span>
+      </div>
+      <div class="board" id="board"></div>
+      <p class="pick-note" id="pick-note">点任意一格，这里会说明这一格是哪枚硬币、面号是几、两回各是什么、算不算进现在要数的格子。</p>
+          </div>
+
+    <div class="log-box">
+      <div class="box-title" id="log-title">记录表：你试过的袋子（“不知道，闭着眼摸的”状态下）</div>
+      <table class="log-tbl">
+        <thead><tr><th><span class="nw">双字币</span><span class="nw">枚数</span></th><th><span class="nw">还没看</span><span class="nw">第一回</span></th><th><span class="nw">已知第一回</span><span class="nw">出字</span></th><th><span class="nw">涨了多少</span></th></tr></thead>
+        <tbody id="log-body"></tbody>
+      </table>
+      <p class="log-empty" id="log-empty" hidden></p>
+      <p class="log-note">在“不知道，闭着眼摸的”状态下，滑块每停在一个新的枚数，这里就自动记一行。每一行写的是第二回出字的机会。同一个枚数只记一次，按枚数从小到大排。<span id="log-kind"></span></p>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div><div>《大白话概率论》 · 第 3 章　3.5.1 从独立到条件独立 · 纸书第 88 页起</div><a href="https://wuchen2018.github.io/probability-book/samples/conditional-independence-and-paradoxes.pdf">阅读公开样章（PDF）</a></div>
+  <a href="#top">回到开头 ↑</a>
+</footer>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const slider = $('slider-k');
+  const kindBtns = Array.from(document.querySelectorAll('[data-kind]'));
+  const guessBtns = Array.from(document.querySelectorAll('[data-guess]'));
+  const FACES = [[1, 1], [1, 2], [2, 1], [2, 2]];
+
+  let k = 5, kind = 0, only = false, picked = null, guess = null;
+  let recorded = new Set(), found = new Set();
+  let ch1 = false, ch2 = false, ch3 = false, ch3kind = 0, lastDone = '', prevDone = [false, false, false];
+
+  // 第 c 枚硬币（0 起）是不是双字币：普通币放左边
+  const isDbl = (c, kk) => c >= 10 - kk;
+  function cellInfo(c, j, kk) {
+    const dbl = isDbl(c, kk);
+    const [a, b] = FACES[j];
+    return { c, j, dbl, a, b, first: (dbl || a === 1) ? '字' : '花', second: (dbl || b === 1) ? '字' : '花' };
+  }
+  function allCells(kk) { const r = []; for (let c = 0; c < 10; c++) for (let j = 0; j < 4; j++) r.push(cellInfo(c, j, kk)); return r; }
+  // 当前情况留下的格子（还没看第一回）
+  function pool(kk, kd) { return allCells(kk).filter(x => kd === 0 || (kd === 1 ? !x.dbl : x.dbl)); }
+  function stats(kk, kd) {
+    const p = pool(kk, kd);
+    const f = p.filter(x => x.first === '字');
+    return { n0: p.length, a0: p.filter(x => x.second === '字').length, n1: f.length, a1: f.filter(x => x.second === '字').length };
+  }
+  function fmtPct(num, den) {
+    const v = Math.round(num / den * 10000) / 100;
+    let s = v.toFixed(2);
+    if (s.endsWith('0')) s = s.slice(0, -1);
+    if (s.endsWith('.0')) s = s.slice(0, -2);
+    return s + '%';
+  }
+  function fmtRise(s) {
+    const v = Math.round((s.a1 / s.n1 - s.a0 / s.n0) * 10000) / 100;
+    let t = v.toFixed(2);
+    if (t.endsWith('0')) t = t.slice(0, -1);
+    if (t.endsWith('.0')) t = t.slice(0, -2);
+    return t;
+  }
+  const KIND_NAME = ['', '普通币', '双字币'];
+
+  function settle() {
+    // 滑块停下来时：记录、判断挑战
+    if (kind === 0) recorded.add(k);
+    checkChallenges();
+  }
+  function checkChallenges() {
+    if (kind === 0) {
+      const s = stats(k, 0);
+      if (s.a1 * s.n0 === s.a0 * s.n1) found.add(k);
+      if (found.size >= 2) ch1 = true;
+      if (k === 4 && recorded.has(3) && recorded.has(5)) ch2 = true;
+    }
+    if (k >= 1 && k <= 9 && kind !== 0) { ch3 = true; ch3kind = kind; }
+  }
+
+  // 数字和紧跟着的单位不拆开换行
+  function nowrapNums(t) {
+    return t.replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/([0-9]+(?:[.][0-9]+)?(?:%| 个百分点| 格| 枚)?)/g, '<span class="nw">$1</span>')
+      .replace(/(第 [一二三] 回)/g, '<span class="nw">$1</span>');
+  }
+
+  function renderBoard() {
+    const board = $('board');
+    const narrow = window.innerWidth <= 860;
+    const rows = narrow ? [[0, 5], [5, 10]] : [[0, 10]];
+    let html = '';
+    rows.forEach(([s, e]) => {
+      html += '<div class="brow' + (narrow ? '' : ' ten') + '">';
+      for (let c = s; c < e; c++) {
+        const dbl = isDbl(c, k);
+        const gone = kind !== 0 && ((kind === 1 && dbl) || (kind === 2 && !dbl));
+        html += '<div class="coin' + (dbl ? ' dbl' : '') + (gone ? ' gone' : '') + '"><div class="coin-name">' + (dbl ? '双字币' : '普通币') + '</div><div class="coin-no">第 ' + (c + 1) + ' 枚</div>';
+        for (let j = 0; j < 4; j++) {
+          const x = cellInfo(c, j, k);
+          const excluded = gone || (only && x.first === '花');
+          const cls = excluded ? ' grey' : (x.second === '字' ? ' hit' : '');
+          const sel = picked && picked.c === c && picked.j === j ? ' sel' : '';
+          html += '<button type="button" class="cell' + cls + sel + '" data-c="' + c + '" data-j="' + j + '" aria-label="第 ' + (c + 1) + ' 枚' + (dbl ? '双字币' : '普通币') + '，面号 ' + x.a + x.b + '，第一回' + x.first + '，第二回' + x.second + '">'
+            + '<span class="t1' + (x.first === '花' ? ' hua' : '') + '">' + x.first + '</span><span class="t2">' + x.second + '</span><span class="fn">' + x.a + x.b + '</span></button>';
+        }
+        html += '</div>';
+      }
+      html += '</div>';
+    });
+    board.innerHTML = html;
+    Array.from(board.querySelectorAll('.cell')).forEach(btn => btn.addEventListener('click', () => {
+      picked = { c: +btn.dataset.c, j: +btn.dataset.j };
+      renderBoard(); renderPick();
+    }));
+  }
+
+  function renderPick() {
+    const el = $('pick-note');
+    if (!picked) { el.textContent = '点任意一格，这里会说明这一格是哪枚硬币、面号是几、两回各是什么、算不算进现在要数的格子。'; return; }
+    const x = cellInfo(picked.c, picked.j, k);
+    const name = x.dbl ? '双字币' : '普通币';
+    let s = '这一格是第 ' + (x.c + 1) + ' 枚硬币（' + name + '），面号 ' + x.a + x.b + '，第一回是' + x.first + '，第二回是' + x.second + '。';
+    const wrongKind = kind !== 0 && ((kind === 1 && x.dbl) || (kind === 2 && !x.dbl));
+    if (wrongKind) s += '你看清了手里是' + KIND_NAME[kind] + '，这一格是' + name + '，已经排除，不算进现在要数的格子。';
+    else if (only && x.first === '花') s += '你只留第一回出字的格子，这一格第一回是花，已经排除，不算进现在要数的格子。';
+    else if (x.second === '字') s += '这一格算进现在要数的格子，第二回是字，也算进“第二回是字”的格子数。';
+    else s += '这一格算进现在要数的格子，可是第二回是花，不算进“第二回是字”的格子数。';
+    el.textContent = s;
+  }
+
+  function renderLog() {
+    const body = $('log-body');
+    const ks = Array.from(recorded).sort((a, b) => a - b);
+    body.innerHTML = ks.map(kk => {
+      const s = stats(kk, 0);
+      return '<tr class="' + (kk === k && kind === 0 ? 'cur' : '') + '" data-k="' + kk + '"><td>' + kk + ' 枚</td><td>' + fmtPct(s.a0, s.n0) + '</td><td>' + fmtPct(s.a1, s.n1) + '</td><td class="rise">' + '<span class="nw">' + fmtRise(s) + ' 个百分点</span></td></tr>';
+    }).join('');
+    $('log-empty').hidden = ks.length > 0;
+  }
+
+  function update() {
+    $('bag-line').textContent = '袋子里有 ' + k + ' 枚双字币、' + (10 - k) + ' 枚普通币';
+    kindBtns.forEach(b => {
+      const kd = +b.dataset.kind;
+      b.setAttribute('aria-pressed', String(kd === kind));
+      b.disabled = (kd === 1 && k === 10) || (kd === 2 && k === 0);
+    });
+    const sn = $('slider-note');
+    if (k === 0) { sn.hidden = false; sn.textContent = '袋子里没有双字币，所以“看清了，是双字币”不能选。'; }
+    else if (k === 10) { sn.hidden = false; sn.textContent = '袋子里没有普通币，所以“看清了，是普通币”不能选。'; }
+    else sn.hidden = true;
+    $('btn-first').setAttribute('aria-pressed', String(only));
+    $('btn-first').textContent = only ? '恢复显示全部格子' : '只留第一回出字的格子';
+    $('first-state').textContent = only ? '现在格子图只留第一回出字的格子，第一回是花的格子变成了灰色。' : '现在格子图显示全部格子。';
+    $('log-kind').textContent = kind === 0 ? '' : '你现在看清了手里是' + KIND_NAME[kind] + '，这时的数不记进这张表；表里的行都是闭着眼摸时记下的。';
+
+    const s = stats(k, kind);
+    const p = pool(k, kind);
+    const active = only ? p.filter(x => x.first === '字') : p;
+    const y = active.filter(x => x.second === '字').length;
+    let stateTxt = kind === 0 ? '不知道手里是哪枚' : '只数' + KIND_NAME[kind] + '的格子';
+    $('remain').textContent = stateTxt + (only ? '，只留第一回出字的格子' : (kind === 0 ? '，显示全部格子' : '')) + '：图里现在要数的格子有 ' + active.length + ' 格，其中第二回是字的有 ' + y + ' 格。';
+
+    let reading;
+    const rise = fmtRise(s);
+    if (kind === 0) {
+      reading = '袋子里有 ' + k + ' 枚双字币。还没看第一回：' + s.n0 + ' 格（每枚硬币占 4 格，见下面的格子图）里有 ' + s.a0 + ' 格第二回是字，第二回出字的机会是 ' + fmtPct(s.a0, s.n0) + '。知道第一回出了字：剩下 ' + s.n1 + ' 格' + (only ? '' : '（点“只留第一回出字的格子”，就能在图上看到这 ' + s.n1 + ' 格）') + '，其中 ' + s.a1 + ' 格第二回是字，机会是 ' + fmtPct(s.a1, s.n1) + '。' + (rise === '0' ? '没有涨。' : '涨了 ' + rise + ' 个百分点。');
+    } else {
+      reading = '你看清了手里是' + KIND_NAME[kind] + '，袋子里有 ' + k + ' 枚双字币。还没看第一回：' + KIND_NAME[kind] + '的 ' + s.n0 + ' 格里有 ' + s.a0 + ' 格第二回是字，第二回出字的机会是 ' + fmtPct(s.a0, s.n0) + '。知道第一回出了字：剩下 ' + s.n1 + ' 格' + (only ? '' : '（点“只留第一回出字的格子”，就能在图上看到这 ' + s.n1 + ' 格）') + '，其中 ' + s.a1 + ' 格第二回是字，机会是 ' + fmtPct(s.a1, s.n1) + '。没有涨。';
+    }
+    let brk = '';
+    const nNorm = 10 - k;
+    if (kind === 0) {
+      brk = '为什么能数格子：10 枚硬币被摸到的机会一样大，每枚硬币连抛两次，两回各是哪一面朝上，一共有 4 种搭配（下面图里用面号 11、12、21、22 标出），这 4 种的机会也一样大，所以 40 格每一格的机会都一样，数格子就是在算机会。' + (nNorm === 0 ? '袋子里全是双字币，40 格第二回都是字；第一回也都是字，知道第一回出了字以后 40 格全留下，所以前后都是 100%。' : k === 0 ? '袋子里全是普通币，每枚 4 格里第二回是字的有 2 格；知道第一回出了字以后，每枚只留下第一回是字的 2 格，其中第二回是字的有 1 格，所以前后都是一半。' : '这几个格数是这样来的：每枚硬币占 4 格。还没看第一回时，' + nNorm + ' 枚普通币的 ' + (4 * nNorm) + ' 格里，第二回是字的有 ' + (2 * nNorm) + ' 格；' + k + ' 枚双字币的 ' + (4 * k) + ' 格第二回都是字。知道第一回出了字以后，每枚普通币只留下第一回是字的 2 格，其中第二回是字的有 1 格；双字币第一回都是字，4 格全留下。所以剩下 ' + nNorm + '×2＋' + k + '×4＝' + s.n1 + ' 格，其中第二回是字的有 ' + nNorm + '×1＋' + k + '×4＝' + s.a1 + ' 格。');
+    } else if (kind === 1) {
+      brk = '你看清了是普通币，就只数普通币的格子，双字币的格子全部排除。每枚普通币 4 格里，第二回是字的有 2 格；知道第一回出了字以后，每枚普通币只留下 2 格，其中第二回是字的有 1 格。所以前后都是一半。';
+    } else {
+      brk = '你看清了是双字币，就只数双字币的格子，普通币的格子全部排除。双字币的格子第二回都是字，第一回也都是字，所以前后都是 100%。';
+    }
+    $('reading').innerHTML = nowrapNums(reading) + '<div class="brk">' + nowrapNums(brk) + '</div>';
+
+    const msgs = [];
+    if (ch1) msgs.push('挑战一做到了。袋子里全是普通币时，你不用看就知道手里是普通币，第一回出字改变不了第二回出字的机会，第二回出字的机会还是 50%。袋子里全是双字币时，第二回本来就一定出字，也没有可涨的。所以，这条消息有用，是因为袋子里两种硬币都有，你不知道自己拿的是哪一种。');
+    if (ch2) {
+      let m = '挑战二做到了。双字币 4 枚时，第二回出字的机会从 70% 涨到 78.57%，涨了 8.57 个百分点，比 3 枚和 5 枚时都多。那为什么双字币再多下去，涨得反而少了？双字币多的时候，还没抛你就几乎肯定第二回会出字，剩下可涨的已经不多了；双字币少的时候，你几乎肯定手里是普通币，看到一次字也改变不了多少看法。两种硬币都有不少的时候，这条消息才最管用。至于最高点为什么在 4 枚、不在两种一样多的 5 枚，要列公式才算得清，这里先不展开。';
+      m += '把 0 到 10 枚都算一遍，涨幅依次是 0、4.09、6.67、8.08、8.57、8.33、7.5、6.18、4.44、2.37、0 个百分点：双字币从 0 枚加到 4 枚，涨幅一直在变大；再往上加，涨幅一直在变小，到 10 枚变回 0。所以并不是双字币越多，这条消息让第二回出字的机会涨得越多。';
+      if (guess) m += '你刚才猜的是“' + guess + '”，' + (guess === '不是' ? '猜对了。' : '和这个结果对不上。');
+      msgs.push(m);
+    }
+    if (ch3) {
+      const mid = ch3kind === 1 ? '第二回出字的机会还是 50%。' : '第二回出字的机会一直是 100%。';
+      msgs.push('挑战三做到了。你看清了手里是' + KIND_NAME[ch3kind] + '，袋子里还有几枚双字币都没关系了：只剩这种硬币的格子，第一回出字以后，' + mid + '（看清是' + KIND_NAME[3 - ch3kind] + '也一样，' + (ch3kind === 1 ? '前后都是 100%' : '前后都是 50%') + '。）所以，不知道手里是哪枚的时候，第一回的结果会改变第二回出字的机会，也就是说两回的结果不独立；知道了是哪枚，两回的结果就互不影响。书里把这叫作条件独立：在已经知道硬币真实身份的条件下，两回的结果独立。');
+    }
+    $('why').innerHTML = '';
+    const nowDone = [ch1, ch2, ch3];
+    nowDone.forEach((d, i) => { if (d && !prevDone[i]) lastDone = '一二三'[i]; });
+    prevDone = nowDone;
+    $('just-done').hidden = !lastDone;
+    $('just-done').textContent = lastDone ? '刚做成挑战' + lastDone + '，说明写在挑战' + lastDone + '下面。' : '';
+    $('ch1-fb').textContent = ch1 ? msgs.find(m => m.startsWith('挑战一')).replace('挑战一做到了。', '做到了。') : '';
+    $('ch2-fb').textContent = ch2 ? msgs.find(m => m.startsWith('挑战二')).replace('挑战二做到了。', '做到了。') : '';
+    $('ch3-fb').textContent = ch3 ? msgs.find(m => m.startsWith('挑战三')).replace('挑战三做到了。', '做到了。') : '';
+
+    $('ch1').classList.toggle('done', ch1);
+    $('ch1-status').textContent = ch1 ? '✓ 已达成' : '未达成';
+    $('ch1-prog').textContent = (!ch1 && found.size === 1) ? '已经找到 1 种装法，还有 1 种' : '';
+    $('ch2').classList.toggle('done', ch2);
+    $('ch2-status').textContent = ch2 ? '✓ 已达成' : '未达成';
+    $('ch3').classList.toggle('done', ch3);
+    $('ch3-status').textContent = ch3 ? '✓ 已达成' : '未达成';
+
+    const gh = $('guess-hint');
+    if (guess && !ch2) { gh.hidden = false; gh.textContent = '你猜的是“' + guess + '”。先不判对错，等挑战二做完，再拿你的猜测来对照。'; }
+    else gh.hidden = true;
+
+    const doneNow = [ch1 && '一', ch2 && '二', ch3 && '三'].filter(Boolean);
+    const nw = t => '<span class="nw">' + t + '</span>';
+    $('mobile-live').innerHTML = nw((kind === 0 ? '双字币 ' + k + ' 枚' : '看清是' + KIND_NAME[kind]) + '：' + fmtPct(s.a0, s.n0) + ' → ' + fmtPct(s.a1, s.n1)) + '，' + nw(rise === '0' ? '没涨' : '涨 ' + rise + ' 个百分点') + (doneNow.length ? '　' + nw('挑战' + doneNow.join('、') + ' ✓') : '');
+
+    renderBoard(); renderPick(); renderLog();
+  }
+
+  slider.addEventListener('input', () => {
+    k = +slider.value;
+    if ((kind === 1 && k === 10) || (kind === 2 && k === 0)) kind = 0;
+    if (kind === 0) recorded.add(k);
+    checkChallenges();
+    update();
+  });
+  slider.addEventListener('change', () => { settle(); update(); });
+  kindBtns.forEach(b => b.addEventListener('click', () => { kind = +b.dataset.kind; settle(); update(); }));
+  $('btn-first').addEventListener('click', () => { only = !only; update(); });
+  guessBtns.forEach(b => b.addEventListener('click', () => {
+    guess = b.dataset.guess;
+    guessBtns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    update();
+  }));
+  $('reset').addEventListener('click', () => {
+    k = 5; kind = 0; only = false; picked = null; guess = null;
+    recorded = new Set(); found = new Set(); ch1 = ch2 = ch3 = false; ch3kind = 0; lastDone = ''; prevDone = [false, false, false];
+    slider.value = '5';
+    recorded.add(5);
+    guessBtns.forEach(x => x.setAttribute('aria-pressed', 'false'));
+    update();
+  });
+  window.addEventListener('resize', () => renderBoard());
+  recorded.add(5);
+  update();
+})();
+</script>
+<!-- wc-feedback:begin --><script data-wc-feedback-bootstrap>(function(){if(location.protocol!=="https:"||!["https://wuchen2018.github.io","https://wuchen2018.pages.dev"].includes(location.origin))return;var s=document.createElement("script");s.src="https://wuchen2018.pages.dev/feedback/widget.js?v=5546016625b88ba4";s.dataset.feedback="{\"origins\":[\"https://wuchen2018.github.io\",\"https://wuchen2018.pages.dev\"],\"api\":\"https://wuchen2018.pages.dev/api/feedback\",\"targets\":[{\"content_id\":\"probability:conditional-independence\",\"version\":\"45d3e742d7434acc\",\"title\":\"大白话概率论｜3.5.1 条件独立\",\"kind\":\"interactive\",\"source_url\":\"https://wuchen2018.pages.dev/readers/probability/conditional-independence/\"}]}";document.body.appendChild(s);})();</script><!-- wc-feedback:end --></body>
+</html>

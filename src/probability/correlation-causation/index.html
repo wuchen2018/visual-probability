@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>冰激凌卖得越多，去游泳的人就越多，是冰激凌带来的吗？ — 概率论 5.6 相关性、独立性与因果性</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+:root{--ink:#17354a;--muted:#486477;--line:#d7e2e7;--blue:#006d95;--green:#16634f;--orange:#d47616;--pt-blue:#2578a8;--pt-orange:#e08a2b}
+body{margin:0;background:#f6f8f8;color:var(--ink);font:17px/1.75 "Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{width:min(1080px,93%);margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px 0 16px;border-bottom:1px solid #cddae0}
+header strong{display:flex;align-items:center;gap:9px;color:#0d405b;font-size:20px;white-space:nowrap}
+header strong svg{width:34px;height:34px}
+header span{font-size:14px;color:#435f71}
+h1,h2,h3,p{margin:0;text-wrap:pretty}
+h1{font-size:clamp(25px,2.9vw,36px);line-height:1.4;margin:26px 0 12px;letter-spacing:-.02em}
+.lead{font-size:18px;max-width:62em}
+code{font-family:Consolas,"Cascadia Mono",monospace;font-size:.93em;background:#eef3f5;border-radius:5px;padding:1px 5px}
+.lab{display:grid;grid-template-columns:minmax(285px,31%) minmax(0,1fr);background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:22px 0}
+aside{background:#fff8e8;border-right:1px solid #ebcc90;padding:20px;display:flex;flex-direction:column;gap:13px}
+.tag{display:inline-block;white-space:nowrap;flex-shrink:0;font-size:14px;font-weight:700;border-radius:5px;padding:2px 9px;line-height:1.55}
+.tag.do{color:#754109;background:#ffedc0;border:1px solid #e5be74}
+.tag.see{color:white;background:#16634f;border:1px solid #16634f}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.btns{display:grid;gap:8px}
+.btns.row3{grid-template-columns:repeat(3,1fr)}
+.btns.row2{grid-template-columns:1.4fr 1fr}
+button{font:inherit;cursor:pointer;min-height:44px;border:1.5px solid #be862f;border-radius:10px;background:#fffdf6;color:var(--ink);font-size:15px;font-weight:600;padding:7px 10px;text-align:center;touch-action:manipulation;line-height:1.4}
+button[aria-pressed=true]{background:#86520e;border-color:#86520e;color:white}
+button.primary{background:#16634f;border-color:#16634f;color:white}
+button.primary:disabled{background:#e3e9eb;border-color:#c9d5da;color:#6b7f8b;cursor:default}
+button.secondary{background:#fffdf6;border-color:#b79c6b;color:#3e4f5c;font-size:14px;min-height:40px}
+button.secondary:disabled{color:#8a98a1;border-color:#d3dcdf;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid #865003;outline-offset:2px}
+.reset{min-height:36px;border:0;background:none;color:var(--blue);font-size:15px;padding:4px 2px}
+.reset:before{content:"↺ "}
+.ctrl-block{background:#fffdf6;border:1px solid #ebd7ac;border-radius:12px;padding:12px 13px;display:flex;flex-direction:column;gap:9px}
+.ctrl-title{font-size:15px;font-weight:700;line-height:1.55;color:#4f3108}
+.ctrl-note{font-size:13.5px;color:#6b4a17;line-height:1.55}
+.guess-hint{font-size:14px;color:#7a4a0c;background:#fff3d4;border-radius:8px;padding:7px 10px;line-height:1.55}
+.slider-row{display:flex;flex-direction:column;gap:4px}
+.slider-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:15px;font-weight:600}
+.slider-val{font-size:15px;font-weight:700;color:#005777;background:#e4f2f8;padding:1px 8px;border-radius:6px;white-space:nowrap}
+input[type=range]{width:100%;height:30px;margin:0;accent-color:#86520e;cursor:pointer}
+.ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);padding:0 2px}
+.rec-note{font-size:13.5px;color:#6b4a17;line-height:1.55;min-height:0}
+.challenges{display:flex;flex-direction:column;gap:8px}
+.ch-card{background:#fffdf6;border:1px solid #e7d3a5;border-left:4px solid #c9923b;border-radius:8px;padding:9px 11px;font-size:14px;line-height:1.55}
+.ch-card.done{background:#eef8f4;border-color:#b8dfd0;border-left-color:#16634f}
+.ch-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:2px}
+.ch-status{font-size:12px;font-weight:700;color:#8a5d1c;white-space:nowrap}
+.ch-card.done .ch-status{color:#16634f}
+.ch-prog{font-size:13px;color:#6b4a17;margin-top:3px}
+.ch-card.done .ch-prog{display:none}
+.mobile-live{display:none}
+.view{padding:22px 26px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.out{background:#f0f8f4;border-left:4px solid #227259;border-radius:0 10px 10px 0;padding:13px 16px;line-height:1.75}
+.out .topline{justify-content:flex-start;gap:10px;margin-bottom:4px;flex-wrap:wrap}
+.out .q{font-weight:700;color:#104d3f}
+.reading{font-size:19px;font-weight:700;color:#115a49}
+.why{margin-top:6px;font-size:16px;color:#143e36;display:flex;flex-direction:column;gap:6px}
+.why .ch-msg{padding-top:6px;border-top:1px dashed #bcd8cc}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{border:1px solid var(--line);border-radius:12px;padding:12px 15px;background:#fbfdfd}
+.card-name{font-size:15px;font-weight:700;color:var(--muted)}
+.card-num{font-size:30px;font-weight:800;line-height:1.3}
+.card.ice .card-num{color:#0b5878}
+.card.swim .card-num{color:#16634f}
+.card-num small{font-size:15px;font-weight:600;margin-left:3px}
+.card-yest{font-size:14px;color:var(--muted);line-height:1.5}
+.calc{font-size:14px;color:var(--muted);line-height:1.7;margin-top:-6px}
+.plot-box,.log-box{border:1px solid var(--line);border-radius:12px;padding:13px 15px;background:white}
+.box-title{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:6px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:#334e60;margin-bottom:6px}
+.legend-item{display:flex;align-items:center;gap:6px}
+.sw{width:12px;height:12px;border-radius:50%;flex-shrink:0;display:inline-block}
+.sw.blue{background:var(--pt-blue)}.sw.orange{background:var(--pt-orange)}
+.sw.yest{background:white;border:2.5px solid #5b4a8a;border-radius:2px;transform:rotate(45deg);width:10px;height:10px}
+#plot{width:100%;height:auto;display:block}
+.plot-empty{font-size:14px;color:var(--muted)}
+.log-empty{font-size:14px;color:var(--muted)}
+table.log-tbl{width:100%;border-collapse:collapse;font-size:14px}
+table.log-tbl th,table.log-tbl td{padding:6px 8px;border-bottom:1px solid #e6eef1;text-align:right;white-space:nowrap}
+table.log-tbl th:first-child,table.log-tbl td:first-child{text-align:left}
+table.log-tbl th{color:var(--muted);font-weight:600;background:#f5f9fa}
+table.log-tbl td.ice-cell{color:#0b5878;font-weight:700}
+table.log-tbl td.swim-cell{color:#16634f;font-weight:700}
+table.log-tbl tr.disc td:nth-child(2){color:#a8590d;font-weight:700}
+table.log-tbl tr.yest td{color:#5b4a8a}
+details{font-size:15px;background:#f6f9fa;border:1px solid #e1eaee;border-radius:10px;padding:10px 14px}
+summary{cursor:pointer;font-weight:700;color:var(--blue)}
+details p{margin-top:8px;line-height:1.7}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid #cbdedc;padding:16px 0 26px;margin-top:22px;color:#476070;font-size:14px;line-height:1.8}
+@media(max-width:860px){.lab{display:flex;flex-direction:column}.mobile-live{display:block;position:sticky;top:0;z-index:5;background:#f0f8f4;border-bottom:2px solid #227259;padding:8px 14px;font-size:15px;font-weight:700;color:#115a49;line-height:1.5}aside{border-right:0;border-bottom:1px solid #ebcc90;padding:16px}.view{padding:16px}.lead{font-size:16px}body{font-size:16px}}
+@media(max-width:420px){header{display:block}header span{display:block;margin-top:4px}.reading{font-size:17px}.cards{gap:8px}.card{padding:10px 11px}.card-num{font-size:25px}table.log-tbl{font-size:13px}table.log-tbl th,table.log-tbl td{padding:5px 4px}.plot-box,.log-box{padding:11px 10px}}
+</style>
+
+<style>
+.wc-extra{margin:20px auto;padding:22px;background:#fff8e8;border-radius:14px;border:1px solid #e7d7b8}
+.wc-extra p{margin:9px 0}.wc-extra button{color:white;background:#00678a;border:0;border-radius:9px;padding:10px 18px;font:inherit;font-weight:bold;cursor:pointer}
+.wc-extra #trialFeedback:not(:empty){background:#e2f4ec;color:#0b5143;padding:12px 15px}
+.wc-reading{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 18px;margin:10px 0 17px;padding:0 0 0 12px;border-left:3px solid #72aa99;color:#3c5967;font:400 15px/1.75 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;text-align:left}
+.wc-reading a{color:#006486;text-underline-offset:3px;text-decoration:underline;font-weight:600}
+.wc-reading a:focus-visible,.wc-more a:focus-visible{outline:3px solid #b96709;outline-offset:2px}
+.wc-more{display:block;max-width:1180px;width:92%;margin:24px auto;padding:14px 0;border-top:1px solid #cbdedc;font:16px/1.7 system-ui,sans-serif}
+.wc-more a{color:#006486;text-decoration:underline;text-underline-offset:4px}
+</style>
+</head>
+<body id="top">
+<header><strong><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#006d95"/><path d="M6 10q7-2 12 2 5-4 12-2v16q-7-2-12 2-5-4-12-2Z" fill="#f7fcff"/><path d="M18 12v16" stroke="#006d95" stroke-width="2"/><path d="M23 6v12l3-2 3 2V6" fill="#ffc060"/></svg>武辰</strong><span>概率论 · 5.6 相关性、独立性与因果性</span><a style="font-size:16px;color:#006683;white-space:nowrap" href="../index.html">实验目录</a></header>
+<main>
+<h1>冰激凌卖得越多，去游泳的人就越多，是冰激凌带来的吗？</h1><div class="wc-reading"><span>建议先读《大白话概率论》第 5.6 节，再来做这个实验。</span></div>
+<p class="lead">书里说，冰激凌卖得多的日子，去游泳的人也多。可是吃冰激凌并不会让人想去游泳，让这两样一起变多的是天热。我们假设一座小城：气温是 15°C 时，冰激凌店一天卖 20 份，游泳馆一天来 50 人；气温每高 1°C，冰激凌多卖 8 份，游泳馆多来 15 人。店主打折也能多卖冰激凌，打折能让当天多卖的百分比，由你来调。昨天是 30°C，没打折，卖了 140 份冰激凌，来了 275 个游泳的人。下面你来调气温和打折，看看冰激凌份数和游泳人数怎么变。然后你可以把几天的数记下来，页面会把记下的日子画成散点图，你可以对照着看。</p>
+
+<section class="lab" aria-label="相关与因果：气温和打折实验">
+  <div class="mobile-live" id="mobile-live" aria-hidden="true"></div>
+  <aside>
+    <div class="topline">
+      <span class="tag do">你可以操作</span>
+      <button type="button" class="reset" id="reset">重来</button>
+    </div>
+
+    <div class="ctrl-block" id="guess-box">
+      <p class="ctrl-title">先猜一下：气温不变，只让店主打折多卖冰激凌，游泳馆的人会变多吗？</p>
+      <div class="btns row3">
+        <button type="button" data-guess="会" aria-pressed="false">会</button>
+        <button type="button" data-guess="不会" aria-pressed="false">不会</button>
+        <button type="button" data-guess="说不准" aria-pressed="false">说不准</button>
+      </div>
+      <p class="guess-hint" id="guess-hint" hidden></p>
+    </div>
+
+    <div class="ctrl-block">
+      <div class="slider-row">
+        <div class="slider-head">
+          <label for="slider-t">今天的气温（你来当老天爷）</label>
+          <span class="slider-val" id="val-t">25°C</span>
+        </div>
+        <input type="range" id="slider-t" min="15" max="35" step="1" value="25">
+        <div class="ticks"><span>15°C</span><span>25°C</span><span>35°C</span></div>
+      </div>
+      <div class="slider-row">
+        <div class="slider-head">
+          <label for="slider-p">店主打折，让冰激凌多卖</label>
+          <span class="slider-val" id="val-p">0%</span>
+        </div>
+        <input type="range" id="slider-p" min="0" max="50" step="5" value="0">
+        <div class="ticks"><span>0%</span><span>25%</span><span>50%</span></div>
+      </div>
+      <p class="ctrl-note" id="p-note"></p>
+    </div>
+
+    <div class="ctrl-block">
+      <div class="btns row2">
+        <button type="button" class="primary" id="btn-record">记下这一天</button>
+        <button type="button" class="secondary" id="btn-clear" disabled>清空记录</button>
+      </div>
+      <p class="rec-note" id="rec-note">记下的每一天会出现在记录表和散点图上，最多记 8 天。</p>
+    </div>
+
+    <div class="challenges">
+      <div class="ch-card" id="ch1">
+        <div class="ch-head"><strong>挑战一</strong><span class="ch-status" id="ch1-status">未达成</span></div>
+        <p>卖得和昨天一样多，游泳的人却比昨天少：让冰激凌卖到 135～145 份，同时游泳的人少于 275 人（差 5 份以内就算一样多）。</p>
+      </div>
+      <div class="ch-card" id="ch2">
+        <div class="ch-head"><strong>挑战二</strong><span class="ch-status" id="ch2-status">未达成</span></div>
+        <p>气温不动，换三种不同的打折力度，看游泳的人变不变。</p>
+      </div>
+      <div class="ch-card" id="ch3">
+        <div class="ch-head"><strong>挑战三（看散点）</strong><span class="ch-status" id="ch3-status">未达成</span></div>
+        <p>先只改气温、不打折，记下至少 4 天气温各不相同的日子；然后再记 2 天打折的。先记哪一种都可以。</p>
+        <p class="ch-prog" id="ch3-prog"></p>
+      </div>
+    </div>
+  </aside>
+
+  <div class="view">
+    <div class="out" aria-live="polite">
+      <div class="topline">
+        <span class="tag see">结果</span>
+        <span class="q">冰激凌多卖了，游泳的人会跟着变多吗？</span>
+      </div>
+      <div class="reading" id="reading"></div>
+      <div class="why" id="why"></div>
+    </div>
+
+    <div class="cards">
+      <div class="card ice">
+        <div class="card-name">今天卖出的冰激凌</div>
+        <div class="card-num"><span id="card-ice">100</span><small>份</small></div>
+        <div class="card-yest">昨天：140 份</div>
+      </div>
+      <div class="card swim">
+        <div class="card-name">今天游泳馆来的人</div>
+        <div class="card-num"><span id="card-swim">200</span><small>人</small></div>
+        <div class="card-yest">昨天：275 人</div>
+      </div>
+    </div>
+    <p class="calc" id="calc"></p>
+
+    <div class="plot-box">
+      <div class="box-title">散点图：横轴是冰激凌份数，纵轴是游泳人数</div>
+      <div class="legend">
+        <span class="legend-item"><i class="sw blue"></i>没打折的一天</span>
+        <span class="legend-item"><i class="sw orange"></i>打折的一天</span>
+        <span class="legend-item"><i class="sw yest"></i>昨天（30°C，没打折）</span>
+      </div>
+      <svg id="plot" viewBox="0 0 640 400" role="img" aria-label="记下的每一天在散点图上的位置"></svg>
+      <p class="plot-empty" id="plot-empty">还没有记下任何一天。调好气温和打折，点“记下这一天”，这里就会多一个点。</p>
+    </div>
+
+    <div class="log-box">
+      <div class="box-title" id="log-title">记录表（最多 8 天）</div>
+      <table class="log-tbl">
+        <thead><tr><th>气温</th><th>打折</th><th>冰激凌</th><th>游泳</th></tr></thead>
+        <tbody id="log-body"></tbody>
+      </table>
+      <p class="log-empty" id="log-empty">第一行是昨天，用来对照。你记下的日子会接着往下排。</p>
+    </div>
+
+    <details>
+      <summary>这两个数是怎么算出来的</summary>
+      <p>气温 T 从 15°C 往上算，比 15°C 高的度数记作 d = T − 15。不打折时，冰激凌一天卖 <code>20 + 8 × d</code> 份；打折让冰激凌多卖 p%，份数就再乘上 <code>(1 + p%)</code>。游泳馆的人数只看气温，是 <code>50 + 15 × d</code> 人。</p>
+      <p>冰激凌的份数按一天的平均数算，所以可以有小数；游泳的人数是整数。</p>
+    </details>
+  </div>
+</section>
+</main>
+<footer>
+  <div><div>《大白话概率论》 · 第 5 章　5.6 相关性、独立性与因果性 · 纸书第 193 页起</div><span>本节暂未提供公开样章。</span></div>
+  <a href="#top">回到顶部 ↑</a>
+</footer>
+<script>
+(() => {
+  const NS = 'http://www.w3.org/2000/svg';
+  const MAX_REC = 8;
+  const sliderT = document.getElementById('slider-t');
+  const sliderP = document.getElementById('slider-p');
+  const valT = document.getElementById('val-t');
+  const valP = document.getElementById('val-p');
+  const btnRecord = document.getElementById('btn-record');
+  const btnClear = document.getElementById('btn-clear');
+  const recNote = document.getElementById('rec-note');
+  const guessBtns = Array.from(document.querySelectorAll('[data-guess]'));
+  const guessHint = document.getElementById('guess-hint');
+  const reading = document.getElementById('reading');
+  const why = document.getElementById('why');
+  const svg = document.getElementById('plot');
+
+  let records = [];
+  let guess = null;
+  let movedP = false;
+  let ch1 = null;           // {T, p, ice, swim}
+  let pByT = {};            // 每个气温下拖过的打折值
+  let ch2 = null;           // {T, ps:[...]}
+  let prevP = 0;            // 打折滑块上一次停下的值
+  let ch3Done = false;
+  let recMsg = '';
+
+  const fmt = x => { const r = Math.round(x * 10) / 10; return Number.isInteger(r) ? String(r) : r.toFixed(1); };
+  const base = T => 20 + 8 * (T - 15);
+  const iceOf = (T, p) => base(T) * (1 + p / 100);
+  const swimOf = T => 50 + 15 * (T - 15);
+  const curT = () => parseInt(sliderT.value, 10);
+  const curP = () => parseInt(sliderP.value, 10);
+
+  function cmp(diff, unit, same) {
+    if (Math.abs(diff) < 1e-9) return same;
+    return (diff > 0 ? '多了 ' : '少了 ') + fmt(Math.abs(diff)) + ' ' + unit;
+  }
+
+  // ---------- 散点图 ----------
+  const X0 = 62, X1 = 612, Y0 = 352, Y1 = 22;
+  const xmin = 0, xmax = 300, ymin = 0, ymax = 380;
+  const px = v => X0 + (v - xmin) / (xmax - xmin) * (X1 - X0);
+  const py = v => Y0 - (v - ymin) / (ymax - ymin) * (Y0 - Y1);
+  function el(tag, attrs, text) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function drawPlot() {
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    for (let v = 0; v <= 300; v += 50) {
+      svg.appendChild(el('line', { x1: px(v), x2: px(v), y1: Y1, y2: Y0, stroke: '#e6eef1' }));
+      svg.appendChild(el('text', { x: px(v), y: Y0 + 20, 'text-anchor': 'middle', 'font-size': 13, fill: '#486477' }, String(v)));
+    }
+    for (let v = 0; v <= 350; v += 50) {
+      svg.appendChild(el('line', { x1: X0, x2: X1, y1: py(v), y2: py(v), stroke: '#e6eef1' }));
+      svg.appendChild(el('text', { x: X0 - 8, y: py(v) + 5, 'text-anchor': 'end', 'font-size': 13, fill: '#486477' }, String(v)));
+    }
+    svg.appendChild(el('line', { x1: X0, x2: X1, y1: Y0, y2: Y0, stroke: '#9fb3bd', 'stroke-width': 1.5 }));
+    svg.appendChild(el('line', { x1: X0, x2: X0, y1: Y0, y2: Y1, stroke: '#9fb3bd', 'stroke-width': 1.5 }));
+    svg.appendChild(el('text', { x: X1, y: Y0 + 40, 'text-anchor': 'end', 'font-size': 14, fill: '#17354a', 'font-weight': 700 }, '冰激凌（份）'));
+    svg.appendChild(el('text', { x: 16, y: Y1 + 2, 'font-size': 14, fill: '#17354a', 'font-weight': 700 }, '游泳（人）'));
+
+    // 昨天
+    const yx = px(140), yy = py(275);
+    svg.appendChild(el('rect', { x: yx - 6, y: yy - 6, width: 12, height: 12, transform: 'rotate(45 ' + yx + ' ' + yy + ')', fill: 'white', stroke: '#5b4a8a', 'stroke-width': 2.5 }));
+    svg.appendChild(el('text', { x: yx - 12, y: yy - 8, 'text-anchor': 'end', 'font-size': 13, fill: '#5b4a8a', 'font-weight': 700 }, '昨天 30°C'));
+
+    const placed = [{ x: yx - 12 - 70, y: yy - 20, w: 80, h: 18 }];
+    const pts = records.map(r => ({ r, x: px(r.ice), y: py(r.swim) }));
+    pts.forEach(pt => {
+      const { r } = pt;
+      svg.appendChild(el('circle', { cx: pt.x, cy: pt.y, r: 7, fill: r.p > 0 ? '#e08a2b' : '#2578a8', stroke: 'white', 'stroke-width': 2 }));
+    });
+    pts.forEach(pt => {
+      const { r } = pt;
+      if (r.T === 30 && r.p === 0) return;
+      const label = r.T + '°C' + (r.p > 0 ? ' 打折 ' + r.p + '%' : '');
+      const w = label.length * 12.5 + 4, h = 18;
+      const cands = [
+        { x: pt.x + 10, y: pt.y - 9 },
+        { x: pt.x + 10, y: pt.y + 20 },
+        { x: pt.x - 10 - w, y: pt.y - 9 },
+        { x: pt.x - 10 - w, y: pt.y + 20 },
+        { x: pt.x - w / 2, y: pt.y - 26 },
+        { x: pt.x - w / 2, y: pt.y + 36 },
+      ];
+      let best = null, bestScore = Infinity;
+      cands.forEach((c, i) => {
+        const box = { x: c.x, y: c.y - 14, w, h };
+        let score = i * 0.3;
+        if (box.x < X0 - 40 || box.x + w > 638 || box.y < 2 || box.y + h > Y0 + 2) score += 50;
+        placed.forEach(b => { if (box.x < b.x + b.w && box.x + w > b.x && box.y < b.y + b.h && box.y + h > b.y) score += 10; });
+        pts.forEach(q => { if (q !== pt && q.x + 8 > box.x && q.x - 8 < box.x + w && q.y + 8 > box.y && q.y - 8 < box.y + h) score += 6; });
+        if (score < bestScore) { bestScore = score; best = c; }
+      });
+      placed.push({ x: best.x, y: best.y - 14, w, h });
+      svg.appendChild(el('text', { x: best.x, y: best.y, 'font-size': 13, fill: r.p > 0 ? '#a8590d' : '#0b5878', 'font-weight': 700, stroke: 'white', 'stroke-width': 3, 'paint-order': 'stroke' }, label));
+    });
+  }
+
+  function renderLog() {
+    const body = document.getElementById('log-body');
+    let html = '<tr class="yest"><td>昨天 30°C</td><td>没打折</td><td>140 份</td><td>275 人</td></tr>';
+    html += records.map(r => '<tr class="' + (r.p > 0 ? 'disc' : '') + '"><td>' + r.T + '°C</td><td>' + (r.p > 0 ? '多卖 ' + r.p + '%' : '没打折') + '</td><td class="ice-cell">' + fmt(r.ice) + ' 份</td><td class="swim-cell">' + r.swim + ' 人</td></tr>').join('');
+    body.innerHTML = html;
+    document.getElementById('log-empty').hidden = records.length > 0;
+    document.getElementById('plot-empty').hidden = records.length > 0;
+    document.getElementById('log-title').textContent = '记录表（已记 ' + records.length + ' 天，最多 8 天）';
+    btnClear.disabled = records.length === 0;
+    btnRecord.disabled = records.length >= MAX_REC;
+  }
+
+  function ch3Counts() {
+    const temps = new Set(records.filter(r => r.p === 0).map(r => r.T));
+    const disc = records.filter(r => r.p > 0).length;
+    return { blue: temps.size, orange: disc };
+  }
+
+  function update() {
+    const T = curT(), p = curP();
+    const ice = iceOf(T, p), swim = swimOf(T), d = T - 15, b = base(T);
+    valT.textContent = T + '°C';
+    valP.textContent = p + '%';
+    document.getElementById('p-note').textContent = p === 0 ? '现在没打折。比如调到 40%，就是在当天不打折时能卖的份数上再多卖四成。打折每档 5%。' : '现在打折多卖 ' + p + '%，就是在当天不打折时能卖的份数上再多卖' + (p / 10) + ' 成。';
+    document.getElementById('card-ice').textContent = fmt(ice);
+    document.getElementById('card-swim').textContent = String(swim);
+    document.getElementById('calc').textContent = '今天比 15°C 高 ' + d + ' 度。不打折的话能卖 20 + 8 × ' + d + ' = ' + b + ' 份；打折多卖 ' + p + '%，' + b + ' × (1 + ' + p + '%) = ' + fmt(ice) + ' 份。游泳的人：50 + 15 × ' + d + ' = ' + swim + ' 人。冰激凌的份数按一天的平均数算，所以可以有小数。';
+
+    // 挑战一
+    if (ice >= 135 - 1e-9 && ice <= 145 + 1e-9 && swim < 275) ch1 = { T, p, ice, swim };
+    // 挑战三
+    const c3 = ch3Counts();
+    if (!ch3Done && c3.blue >= 4 && c3.orange >= 2) ch3Done = true;
+
+    reading.textContent = '今天 ' + T + '°C，' + (p > 0 ? '打折多卖 ' + p + '%' : '没打折') + '：冰激凌 ' + fmt(ice) + ' 份，游泳馆 ' + swim + ' 人。';
+    document.getElementById('mobile-live').textContent = reading.textContent;
+    const lines = [];
+    const di = ice - 140, ds = swim - 275;
+    let s2;
+    if (Math.abs(di) < 1e-9 && ds === 0) s2 = '冰激凌和游泳的人都和昨天一样。';
+    else if (Math.abs(di) < 1e-9) s2 = '冰激凌和昨天一样，都是 140 份；游泳的人比昨天的 275 人' + cmp(ds, '人') + '。';
+    else if (ds === 0) s2 = '冰激凌比昨天的 140 份' + cmp(di, '份') + '；游泳的人和昨天一样，都是 275 人。';
+    else s2 = '冰激凌比昨天的 140 份' + cmp(di, '份') + '，游泳的人比昨天的 275 人' + cmp(ds, '人') + '。';
+    lines.push('<p>' + s2 + '</p>');
+
+    if (guess) {
+      if (movedP) lines.push('<p>你猜的是“' + guess + '”。现在你已经动过打折滑块了，游泳的人数有没有跟着变，可以看下面两个大数字。</p>');
+    }
+
+    if (ch1) {
+      let m;
+      if (ch1.p > 0 && ch1.T < 30) {
+        m = '做到了。达成的那一天，你把气温调到比昨天低的 ' + ch1.T + '°C，再用打折把冰激凌补回到 ' + fmt(ch1.ice) + ' 份，可游泳的只有 ' + ch1.swim + ' 人。';
+      } else {
+        m = '做到了。达成的那一天是 ' + ch1.T + '°C，冰激凌卖了 ' + fmt(ch1.ice) + ' 份，游泳的只有 ' + ch1.swim + ' 人。';
+      }
+      lines.push('<p class="ch-msg">挑战一：' + m + '冰激凌卖得一样多，去游泳的人却不一样多，所以去游泳的人多少，跟冰激凌卖了多少没关系。</p>');
+    }
+    if (ch2) {
+      const ps2 = (pByT[ch2.T] && pByT[ch2.T].length >= ch2.ps.length) ? pByT[ch2.T] : ch2.ps;
+      const vals = ps2.map(q => iceOf(ch2.T, q));
+      const lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
+      lines.push('<p class="ch-msg">挑战二：你在 ' + ch2.T + '°C 试了 ' + ps2.length + ' 种打折力度，冰激凌从 ' + fmt(lo) + ' 份变到 ' + fmt(hi) + ' 份，游泳的人一直是 ' + swimOf(ch2.T) + ' 人。所以，打折只让冰激凌多卖了，游泳的人数没有变。</p>');
+    }
+    if (ch3Done) {
+      lines.push('<p class="ch-msg">挑战三：蓝点排成一条斜线：气温越高，两样都越多，看起来冰激凌和游泳紧紧相关。橙点却跑到了斜线右边：冰激凌多了，游泳的人没跟着多。两样一起涨，是因为气温同时推着它们。书里把气温这种同时影响两件事的因素，叫作混杂因素。</p>');
+    }
+    why.innerHTML = lines.join('');
+
+    const setCh = (id, done, txt) => {
+      document.getElementById(id).classList.toggle('done', done);
+      document.getElementById(id + '-status').textContent = done ? txt : '未达成';
+    };
+    setCh('ch1', !!ch1, '✓ 已达成');
+    setCh('ch2', !!ch2, '✓ 已验证：做不到');
+    setCh('ch3', ch3Done, '✓ 已达成');
+    document.getElementById('ch3-prog').textContent = '现在记录里：没打折、气温各不相同的有 ' + c3.blue + ' 天，打折的有 ' + c3.orange + ' 天。';
+
+    if (guess) {
+      guessHint.hidden = false;
+      guessHint.textContent = movedP ? '你已经动过打折滑块了，看看游泳馆的人数变了没有。' : '好，现在气温不动，拖一拖打折滑块，看看游泳馆的人数变不变。';
+    } else {
+      guessHint.hidden = true;
+    }
+    renderLog();
+    drawPlot();
+  }
+
+  sliderT.addEventListener('input', () => { recMsg = ''; pByT = {}; recNote.textContent = defaultNote(); update(); });
+  sliderP.addEventListener('input', () => {
+    const T = curT(), p = curP();
+    movedP = true;
+    recMsg = '';
+    if (!pByT[T]) pByT[T] = [];
+    if (!pByT[T].includes(prevP)) pByT[T].push(prevP);
+    if (!pByT[T].includes(p)) pByT[T].push(p);
+    prevP = p;
+    if (!ch2 && pByT[T].length >= 3) ch2 = { T, ps: pByT[T].slice() };
+    recNote.textContent = defaultNote();
+    update();
+  });
+  function defaultNote() {
+    if (records.length >= MAX_REC) return '已经记满 8 天了。想再记，先点“清空记录”。';
+    return '记下的每一天会出现在记录表和散点图上，最多记 8 天。';
+  }
+
+  btnRecord.addEventListener('click', () => {
+    const T = curT(), p = curP();
+    if (records.length >= MAX_REC) { recNote.textContent = defaultNote(); return; }
+    if (records.some(r => r.T === T && r.p === p)) {
+      recNote.textContent = T + '°C、' + (p > 0 ? '打折多卖 ' + p + '%' : '没打折') + ' 的这一天已经记过了，换个气温或打折再记。';
+      return;
+    }
+    records.push({ T, p, ice: iceOf(T, p), swim: swimOf(T) });
+    recNote.textContent = '记下了：' + T + '°C，' + (p > 0 ? '打折多卖 ' + p + '%' : '没打折') + '。' + (records.length >= MAX_REC ? '已经记满 8 天了。' : '');
+    update();
+  });
+  btnClear.addEventListener('click', () => {
+    records = [];
+    recNote.textContent = defaultNote();
+    update();
+  });
+  guessBtns.forEach(btn => btn.addEventListener('click', () => {
+    guess = btn.dataset.guess;
+    guessBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    update();
+  }));
+  document.getElementById('reset').addEventListener('click', () => {
+    sliderT.value = '25'; sliderP.value = '0';
+    records = []; guess = null; movedP = false;
+    ch1 = null; pByT = {}; ch2 = null; ch3Done = false; prevP = 0;
+    guessBtns.forEach(b => b.setAttribute('aria-pressed', 'false'));
+    recNote.textContent = defaultNote();
+    update();
+  });
+
+  recNote.textContent = defaultNote();
+  update();
+})();
+</script>
+<!-- wc-feedback:begin --><script data-wc-feedback-bootstrap>(function(){if(location.protocol!=="https:"||!["https://wuchen2018.github.io","https://wuchen2018.pages.dev"].includes(location.origin))return;var s=document.createElement("script");s.src="https://wuchen2018.pages.dev/feedback/widget.js?v=5546016625b88ba4";s.dataset.feedback="{\"origins\":[\"https://wuchen2018.github.io\",\"https://wuchen2018.pages.dev\"],\"api\":\"https://wuchen2018.pages.dev/api/feedback\",\"targets\":[{\"content_id\":\"probability:correlation-causation\",\"version\":\"be594dc455362676\",\"title\":\"大白话概率论｜5.6 相关与因果\",\"kind\":\"interactive\",\"source_url\":\"https://wuchen2018.pages.dev/readers/probability/correlation-causation/\"}]}";document.body.appendChild(s);})();</script><!-- wc-feedback:end --></body>
+</html>

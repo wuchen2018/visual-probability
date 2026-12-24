@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>三门问题 · 武辰</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#17354a;--muted:#486477;--line:#d7e2e7;--blue:#006d95;--sky:#e4f3fa;--green:#086954;--mint:#dff4e9;--gold:#a35112;--cream:#fff5d8;--paper:#fffefa}
+body{margin:0;background:#f6f8f8;color:var(--ink);font:17px/1.75 "Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{width:min(1180px,92%);margin:auto}
+header,footer,.row,.topline{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:24px 0 17px;border-bottom:1px solid #cddae0}header strong{display:flex;align-items:center;gap:9px;color:#0d405b;white-space:nowrap;font-size:20px}header strong svg{width:34px;height:34px}
+.source{color:var(--muted);font-size:14px;text-align:right;line-height:1.7}.source b{color:var(--ink)}
+a{color:var(--blue);text-underline-offset:4px}h1,h2,h3,p{margin:0;text-wrap:pretty}
+h1{font-size:clamp(27px,3.1vw,40px);line-height:1.35;margin:28px 0 12px;letter-spacing:-.025em}
+h2{font-size:23px;line-height:1.45}h3{font-size:18px;line-height:1.55}
+p+p{margin-top:.55em}
+.lead{max-width:62em;font-size:18px}.minor,small{font-size:14px;line-height:1.65;color:var(--muted)}
+.lab,.panel{background:white;border:1px solid var(--line);border-radius:20px;overflow:hidden;margin:24px 0;box-shadow:0 5px 16px #17354a04}
+.lab{display:grid;grid-template-columns:minmax(310px,32%) minmax(0,1fr)}
+aside{background:#fff7df;padding:24px;border-right:1px solid #ecdfbc;display:flex;flex-direction:column;gap:16px}
+aside h2{font-size:20px}aside .topline{margin-bottom:-6px}aside p{font-size:16px;line-height:1.68}
+button{cursor:pointer;min-height:44px;border:1px solid #b7ccd5;border-radius:10px;font:inherit;font-size:16px;font-weight:600;line-height:1.45;background:white;color:var(--ink);padding:10px 14px;touch-action:manipulation;transition:background-color .13s,color .13s,border-color .13s}
+button[aria-pressed=true],button.primary{background:var(--blue);border-color:var(--blue);color:white}
+button:focus-visible,a:focus-visible{outline:3px solid #f68e2d;outline-offset:3px}
+@media(hover:hover){button:hover{border-color:var(--blue);box-shadow:0 2px 6px #006d951c}}
+button.reset{font-size:15px;min-height:40px;color:var(--blue);background:none;border:0;padding:5px 2px 5px 10px}
+button.reset:before{content:"↺";font:21px Arial;vertical-align:-1px;margin-right:5px}
+.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.stack{display:grid;gap:8px}.label{font-weight:700;display:block;margin-bottom:8px;font-size:16px}
+.view{padding:22px 27px;min-width:0;align-self:center}
+.panel{padding:26px 30px}
+.panel h2+p{margin:9px 0 16px}
+.feedback{background:#eff7fa;border-radius:12px;padding:14px 18px;font-size:16px;line-height:1.7}
+strong.accent,.accent{color:var(--blue)}
+footer{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding:18px 0 32px;margin-top:28px}
+[hidden]{display:none!important}
+@media(max-width:930px){.lab{grid-template-columns:294px minmax(0,1fr)}.view,aside{padding:18px}.source{font-size:13px}}
+@media(max-width:790px){
+main,header,footer{width:min(94%,650px)}header{align-items:flex-start;padding:15px 0 12px;gap:9px}header strong{font-size:17px;gap:5px}header strong svg{width:26px;height:26px}.source{font-size:12px}
+body,.lead{font-size:16px}h1{margin:18px 0 10px}h2{font-size:20px}
+.lab,.panel{margin:16px 0;border-radius:15px}.lab{display:flex;flex-direction:column}.view{order:-1;width:100%}aside{border-right:0;border-top:1px solid #ecdfbc;gap:12px}
+.view,.panel,aside{padding:16px}.feedback{padding:11px 13px;font-size:15px}aside h2{font-size:18px}button{font-size:15px;padding:9px}
+}
+@media(max-width:420px){header{display:block}.source{text-align:left;margin-top:7px}.panel,.view,aside{padding:13px}h1{font-size:25px}footer{font-size:12px}.minor,small{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:end;text-align:center;padding:14px 5% 17px;background:linear-gradient(#eaf6fa 70%,#e1edf0 70%);border-radius:14px}
+.door{display:block;min-width:0;background:none;padding:0;border:2px solid transparent;border-radius:12px;font-size:16px;line-height:1.6;color:#193e55;font-weight:700}
+.door svg{display:block;width:100%;max-width:182px;margin:0 auto 2px}
+button.door[aria-pressed=true]{color:var(--blue);background:#ffffffaa}
+button.door[aria-pressed=true] span:before{content:"✓ ";font-weight:bold}
+.stack button{text-align:left;display:flex;align-items:center;gap:9px}
+.stack button:before{content:"";width:12px;height:12px;border:2px solid #7291a2;border-radius:50%;flex-shrink:0}
+.stack button[aria-pressed=true]:before{border-color:white;background:white;box-shadow:inset 0 0 0 3px var(--blue)}
+#result{margin-top:13px;min-height:80px;display:flex;align-items:center}
+#result b{color:var(--blue);font-size:20px}
+.cases{display:grid;grid-template-columns:1fr 1.6fr 1.6fr;gap:8px;align-items:stretch;margin-top:14px}
+.cases>div{border-radius:10px;display:flex;align-items:center;justify-content:center;gap:12px;padding:10px;text-align:center}
+.head{font-weight:700;font-size:16px;background:#f1f5f7}.car{font-weight:700}
+.case{border:1px solid var(--line);font-size:16px}
+.case.hit{background:#e5f6ee;color:var(--green);border-color:#9fcebc}
+.case.miss{background:#fff2de;color:#844317;border-color:#ead2b2}
+.case.off{background:#f5f6f7;color:#687a87;border-color:transparent}
+.case b{font-size:16px}.case span{font-size:15px}
+#count{margin:14px 0 10px;font-weight:700}.note{font-size:16px;background:#f6f8fa;padding:14px 17px;border-left:4px solid #9bb9cd;margin-top:16px}
+#filter{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#currentRule{margin:0 0 12px;line-height:1.6;font-size:16px}
+#flip{margin:6px 0 5px;background:#fff6da;color:#724717;font-size:15px;border:1px solid #dcc07b}
+.case.changed{box-shadow:inset 0 0 0 2px #b46a13}
+#delta{font-size:16px;margin-top:10px}
+#note{margin-bottom:5px}
+button{-webkit-tap-highlight-color:transparent}
+@media(max-width:790px){#currentRule,#delta{font-size:15px}.case.changed{box-shadow:inset 0 0 0 2px #b46a13}}#filter button{font-size:15px}
+#why{line-height:1.8}#why b{color:var(--green)}
+@media(max-width:970px){.doors{padding:10px 2%}.door{font-size:14px}}
+@media(max-width:790px){.door svg{max-width:146px}.cases{grid-template-columns:.8fr 1.1fr 1.1fr;gap:5px}.cases>div{padding:7px 2px;flex-direction:column;gap:0;font-size:14px}.case b,.case span{font-size:14px}.note{font-size:15px}#filter button{flex:1;font-size:14px;padding:8px 2px}.doors{gap:3px}#result{min-height:78px}}
+@media(max-width:375px){.door{font-size:13px}.view{padding:9px}.door svg{margin:0}.doors{padding:6px 1%}.choices button{padding-inline:5px}}</style><style>.lab>aside{background:#fff6e1;border-radius:14px;padding:14px;border:1px solid #e7cd96}.lab>aside h2{color:#815016}#result.feedback{background:#e6f4ed;color:#09563f;border-left:4px solid #12735d;padding:12px;margin-top:4px}button{min-height:40px}#filter{background:#fff6e1;padding:8px;border-radius:9px}</style><style>header .lab-topic{font-size:14px;color:#435f71;text-align:right;line-height:1.5;font-weight:500}footer.book-note{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid #cbdedc;padding:16px 0 24px;margin-top:24px;color:#476070;font-size:14px;line-height:1.8;text-align:left}footer.book-note>div{min-width:0;overflow-wrap:anywhere}footer.book-note a{color:#006d95;text-underline-offset:3px}footer.book-note>a{white-space:nowrap}</style>
+<style>
+.wc-extra{margin:20px auto;padding:22px;background:#fff8e8;border-radius:14px;border:1px solid #e7d7b8}
+.wc-extra p{margin:9px 0}.wc-extra button{color:white;background:#00678a;border:0;border-radius:9px;padding:10px 18px;font:inherit;font-weight:bold;cursor:pointer}
+.wc-extra #trialFeedback:not(:empty){background:#e2f4ec;color:#0b5143;padding:12px 15px}
+.wc-reading{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 18px;margin:10px 0 17px;padding:0 0 0 12px;border-left:3px solid #72aa99;color:#3c5967;font:400 15px/1.75 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;text-align:left}
+.wc-reading a{color:#006486;text-underline-offset:3px;text-decoration:underline;font-weight:600}
+.wc-reading a:focus-visible,.wc-more a:focus-visible{outline:3px solid #b96709;outline-offset:2px}
+.wc-more{display:block;max-width:1180px;width:92%;margin:24px auto;padding:14px 0;border-top:1px solid #cbdedc;font:16px/1.7 system-ui,sans-serif}
+.wc-more a{color:#006486;text-decoration:underline;text-underline-offset:4px}
+</style>
+</head>
+<body><header><strong><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#006d95"/><path d="M6 10q7-2 12 2 5-4 12-2v16q-7-2-12 2-5-4-12-2Z" fill="#f7fcff"/><path d="M18 12v16" stroke="#006d95" stroke-width="2"/><path d="M23 6v12l3-2 3 2V6" fill="#ffc060"/></svg>武辰</strong><span class="lab-topic">三门问题 · 选手的视角</span><a style="font-size:16px;color:#006683;white-space:nowrap" href="../index.html">实验目录</a></header>
+<main><h1 id="start">主持人打开了 B 门，你换不换？</h1><div class="wc-reading"><span>建议先读《大白话概率论》第 3.7 节，再来做这个实验。</span></div>
+<p class="lead">三扇门后面有一辆车、两只羊。工作人员随机把车放在一扇门后，每扇门的机会都一样。你想赢那辆车，先选了 A 门。主持人知道车在哪儿，他每次都要从你没选的门里打开一扇有羊的门，再问你换不换。</p>
+<section class="lab" aria-label="三门问题">
+<aside><div class="topline"><h2>你可以操作</h2><button id="reset" class="reset">重来</button></div>
+<div><span class="label">如果 B 和 C 门后面都是羊，主持人开哪扇？</span>
+<div class="stack"><button id="fair">抛硬币，正面开 B，反面开 C</button><button id="bias">只要能开 B，就一定开 B</button></div></div>
+<p id="premise"></p>
+<div><span class="label">这回他开了 B 门。你选哪扇？</span><div class="choices"><button id="keep">不换，选 A</button><button id="swap">换到 C 门</button></div></div>
+</aside>
+<div class="view"><p id="currentRule"></p><div class="doors">
+<button id="A" class="door" aria-label="不换，保留 A 门"><svg viewBox="0 0 188 212" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="gA" x2="1" y2="1"><stop stop-color="#388fb2"/><stop offset="1" stop-color="#145974"/></linearGradient></defs>
+<ellipse cx="94" cy="199" rx="88" ry="8" fill="#16384d" opacity=".1"/>
+<path d="M24 197V27Q24 11 40 11H148Q164 11 164 27V197" fill="#fbf4dc" stroke="#365361" stroke-width="3"/>
+<rect x="33" y="20" width="122" height="177" rx="5" fill="url(#gA)" stroke="#13364e" stroke-width="3"/>
+<path d="M45 31H143V114H45Z M45 128H143V183H45Z" stroke="#10516d" fill="none" stroke-width="3"/><path d="M48 113V34H142M48 182V131H142" fill="none" stroke="#75bbd3" stroke-width="2"/><circle cx="137" cy="122" r="8" fill="#f3b846" stroke="#654526" stroke-width="2"/><circle cx="135" cy="120" r="3" fill="#fff0b9"/>
+<rect x="72" y="48" width="44" height="36" rx="9" fill="#fff4cf" stroke="#675133" stroke-width="2"/><text x="94" y="74" text-anchor="middle" fill="#1b4055" font-family="Georgia,serif" font-size="26" font-weight="bold">A</text>
+<path d="M19 198H169" stroke="#365361" stroke-linecap="round" stroke-width="4"/></svg><span>最初选的门</span></button>
+<div class="door"><svg viewBox="0 0 188 212" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="gB" x2="1" y2="1"><stop stop-color="#388fb2"/><stop offset="1" stop-color="#145974"/></linearGradient></defs>
+<ellipse cx="94" cy="199" rx="88" ry="8" fill="#16384d" opacity=".1"/>
+<path d="M24 197V27Q24 11 40 11H148Q164 11 164 27V197" fill="#fbf4dc" stroke="#365361" stroke-width="3"/>
+<rect x="33" y="20" width="122" height="177" rx="5" fill="#193b4e" stroke="#13364e" stroke-width="3"/>
+<path d="M35 178h118v18H35" fill="#8fb8b9"/><path d="M45 35v125M144 63v97" stroke="#2a4d61" stroke-width="5"/>
+<g stroke="#472f27" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+<path d="M52 180q-16-48 11-58 42-19 60 10l6 45" fill="#f2c689"/>
+<path d="M52 144q-22-1-23-20 18-3 27 11" fill="#f1c288"/>
+<path d="M55 165v23h13l6-23m36 0 2 23h13l-1-29" fill="#f5d5a6"/>
+<path d="M56 187h12m44 0h12" stroke-width="7"/>
+<path d="M76 94Q44 82 63 51q-2 25 23 28m31 15q29-15 8-43 6 26-19 29" fill="#d39650"/>
+<path d="M77 94Q58 80 35 93q9 25 38 16m37-15q23-15 45-2-10 25-40 17" fill="#ffd9ab"/>
+<path d="M51 98l14 3m75-4-13 5" stroke="#cb8167" stroke-width="5"/>
+<path d="M79 136l4 16 6-4 8 11 8-20" fill="#fffcf1"/>
+<path d="M64 103C56 65 133 60 127 103l-10 29q-19 26-43 0Z" fill="#fff9df"/>
+<path d="M80 84q8-21 20-15l-2 7q11-6 14 1" fill="#fff9df"/>
+<ellipse cx="95" cy="128" rx="21" ry="14" fill="#ffddc3"/>
+<path d="M89 125l6 4 6-4m-6 4v4m-6 1q3 2 6-1 3 3 6 1" fill="none"/>
+<path d="M76 104h5m28 0h5" stroke-width="6"/>
+<path d="M71 116h8m32 0h8" stroke="#efb495" stroke-width="4"/>
+<path d="M77 151l-6 13 13 4 3-15Z" fill="#ffc84c"/></g>
+<rect x="72" y="25" width="44" height="36" rx="9" fill="#fff4cf" stroke="#675133" stroke-width="2"/><text x="94" y="51" text-anchor="middle" fill="#1b4055" font-family="Georgia,serif" font-size="26" font-weight="bold">B</text>
+<path d="M19 198H169" stroke="#365361" stroke-linecap="round" stroke-width="4"/></svg><span>主持人开了 B</span></div>
+<button id="C" class="door" aria-label="换到 C 门"><svg viewBox="0 0 188 212" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="gC" x2="1" y2="1"><stop stop-color="#388fb2"/><stop offset="1" stop-color="#145974"/></linearGradient></defs>
+<ellipse cx="94" cy="199" rx="88" ry="8" fill="#16384d" opacity=".1"/>
+<path d="M24 197V27Q24 11 40 11H148Q164 11 164 27V197" fill="#fbf4dc" stroke="#365361" stroke-width="3"/>
+<rect x="33" y="20" width="122" height="177" rx="5" fill="url(#gC)" stroke="#13364e" stroke-width="3"/>
+<path d="M45 31H143V114H45Z M45 128H143V183H45Z" stroke="#10516d" fill="none" stroke-width="3"/><path d="M48 113V34H142M48 182V131H142" fill="none" stroke="#75bbd3" stroke-width="2"/><circle cx="137" cy="122" r="8" fill="#f3b846" stroke="#654526" stroke-width="2"/><circle cx="135" cy="120" r="3" fill="#fff0b9"/>
+<rect x="72" y="48" width="44" height="36" rx="9" fill="#fff4cf" stroke="#675133" stroke-width="2"/><text x="94" y="74" text-anchor="middle" fill="#1b4055" font-family="Georgia,serif" font-size="26" font-weight="bold">C</text>
+<path d="M19 198H169" stroke="#365361" stroke-linecap="round" stroke-width="4"/></svg><span>可以换的门</span></button></div>
+<strong style="display:block;color:#116853;margin-top:10px">结果</strong><div id="result" class="feedback" aria-live="polite"></div></div></section>
+<section class="panel"><h2>车在哪儿，主持人才会开 B 门？</h2>
+<p>假设车就在 A 门后。你选了 A，另外两扇门后面都是羊，主持人按约定的办法挑一扇开。要是车在 C 门后呢？他不能开你选的 A，又不能把车露出来，只能开 B。</p>
+<p id="coin"></p>
+<button id="flip"></button><div id="filter"><button id="only">只算开 B 的局</button><button id="all">所有局都算</button></div>
+<div class="cases" id="cases"></div>
+<div id="delta" hidden></div><div id="count" aria-live="polite"></div>
+<div id="why"></div>
+<div class="note" id="note"></div>
+</section></main>
+<footer class="book-note"><div class="book-source"><b>《大白话概率论》 · 第 3 章　3.7 三门问题 · 纸书第 103 页起</b><br>本节暂未提供公开样章。</div><a href="#start">回到开头 ↑</a><a href="index.html">回到主持人的视角</a></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const press=(id,on)=>$(id).setAttribute('aria-pressed',String(on));
+let bias=false, pick='', all=false, changed=false;
+function paint(){
+  for(const [id,v] of Object.entries({fair:!bias,bias,keep:pick==='A',swap:pick==='C',A:pick==='A',C:pick==='C',only:!all,all}))press(id,v);
+  $('premise').textContent=bias?'假如车在 A 门后，主持人就有两扇门可以开。按这条规矩，他一定开 B。':'这枚硬币是公平的。只有当 B 和 C 后面都是羊时，主持人才需要用它来选门。';
+  $('currentRule').innerHTML='<strong>这局的规矩</strong>　如果 B 和 C 门后都是羊，主持人'+(bias?'一定开 B 门。':'就抛一枚公平的硬币，正面开 B，反面开 C。');
+  $('flip').textContent=bias?'改成抛硬币选门':'改成只要能开 B 就开 B';
+  $('delta').hidden=!changed;
+  $('delta').textContent='看金色边框这一格。车在 A 门后，硬币反面朝上。'+(bias?'刚才主持人会开 C，现在他一定开 B。':'刚才主持人一定开 B，现在他会开 C。')+(all?'另外五格都没变。':bias?'所以这一格也得算进来。':'这一格就要排除了。');
+  const cases=[];
+  for(const car of 'ABC')for(const heads of [true,false]){
+    const open=car==='B'?'C':car==='C'||bias||heads?'B':'C';
+    const choice=pick==='A'?'A':open==='B'?'C':'B';
+    cases.push({car,heads,open,choice,win:choice===car});
+  }
+  const b=cases.filter(c=>c.open==='B'), shown=all?cases:b;
+  const wins=arr=>arr.filter(c=>c.win).length;
+  const frac=(x,n)=>x*2===n?'1/2':x+'/'+n;
+  const chances=frac(wins(b),b.length), other=frac(b.length-wins(b),b.length);
+  $('result').innerHTML=pick?'<div>已知主持人开了 B 门，你选 <b>'+pick+' 门</b>，赢车的概率是 <b>'+chances+'</b>。选 '+(pick==='A'?'C':'A')+' 门，赢车的概率是 '+other+'。'+(bias?'这时换不换都一样。':'下面这 6 格能看出差别在哪儿。')+'</div>':'<div>现在只剩 A 和 C 两扇门没开。两扇门后面有车的机会一样大吗？<strong class="accent">点一下你想选的门。</strong></div>';
+  $('coin').textContent='为了方便数，咱们让主持人每局都抛一次公平的硬币。'+(bias?'现在他只要能开 B 就开 B，硬币的正反不影响他开哪扇门。':'只有一扇门能开时，他就不用管硬币的正反。')+'车有 3 种放法，硬币有 2 种结果，下面 6 格出现的机会一样大。';
+  let html='<div class="head">车的位置</div><div class="head">硬币正面</div><div class="head">硬币反面</div>';
+  for(const c of cases){
+    if(c.heads)html+='<div class="car">车在 '+c.car+' 门后</div>';
+    const off=!all&&c.open!=='B';
+    html+='<div class="case '+(off?'off':!pick?'hit':c.win?'hit':'miss')+(changed&&c.car==='A'&&!c.heads?' changed':'')+'"><b>开 '+c.open+' 门</b><span>'+(off?'排除':pick?'选 '+c.choice+' · '+(c.win?'赢车':'得到羊'):'保留')+'</span></div>';
+  }
+  $('cases').innerHTML=html;
+  $('count').textContent=all?(pick?(pick==='A'?'每局都不换':'每局都换到另一扇没开的门')+'，6 格里有 '+wins(shown)+' 格能赢车。':'6 格都算在内，主持人开 B 门的有 '+b.length+' 格。'):'你看到的是 B 门打开了，所以排除开 C 门的情况，还剩 '+b.length+' 格。'+(pick?'选 '+pick+' 门能赢其中 '+wins(shown)+' 格。':'');
+  $('why').innerHTML=all?'你一开始选的是 A 门。如果车在 B 或 C 门后，你第一次就选错了。主持人又替你排除了一只羊，换门一定能赢。<b>这 4 格占全部 6 格的 2/3。</b> 主持人偏不偏爱 B 门，都不会改变你第一次选错的概率。':bias?'车在 A 门后，主持人会开 B。车在 C 门后，主持人也会开 B。两种情况各占两格，所以<b>只看他开了 B 门的局，车在 A 和 C 门后的概率各是 1/2。</b>':'车在 A 门后，主持人有一半的机会开 C。这一格跟眼前的情形不符，得去掉。车在 C 门后，主持人每次都得开 B，两格都留下来。<b>所以剩下的 3 格里，车在 A 门后占 1 格，在 C 门后占 2 格。</b>';
+  if(all&&bias){
+    $('why').innerHTML='只看主持人开 B 的 4 格，车在 A 和 C 门后各占两格，换不换都能赢 2 格。另外两格呢？主持人开了 C 门，车就在 B 门后。你要是换到 B，这两格都能赢。<b>所以每局都换能赢 4 格，每局都不换只能赢 2 格。</b>';
+  }
+  $('note').textContent=all?'上面的门只画了主持人开 B 的情形。这里还包括他开 C 的情形，这时换门就是换到 B。':bias?'如果连主持人开 C 的局也算进去，每次都换，赢车的机会还是一半吗？点“所有局都算”试试。':'试试表格上方的“改成只要能开 B 就开 B”。车还在原来的位置，哪一格又回来了？';
+}
+for(const id of ['keep','swap','A','C'])$(id).onclick=()=>{pick=['keep','A'].includes(id)?'A':'C';paint()};
+function changeRule(value){changed=value!==bias;bias=value;paint()}
+for(const id of ['fair','bias'])$(id).onclick=()=>changeRule(id==='bias');
+$('flip').onclick=()=>changeRule(!bias);
+for(const id of ['only','all'])$(id).onclick=()=>{all=id==='all';paint()};
+$('reset').onclick=()=>{bias=false;pick='';all=false;changed=false;paint()};
+paint();
+</script><!-- wc-feedback:begin --><script data-wc-feedback-bootstrap>(function(){if(location.protocol!=="https:"||!["https://wuchen2018.github.io","https://wuchen2018.pages.dev"].includes(location.origin))return;var s=document.createElement("script");s.src="https://wuchen2018.pages.dev/feedback/widget.js?v=5546016625b88ba4";s.dataset.feedback="{\"origins\":[\"https://wuchen2018.github.io\",\"https://wuchen2018.pages.dev\"],\"api\":\"https://wuchen2018.pages.dev/api/feedback\",\"targets\":[{\"content_id\":\"probability:monty-hall-practice\",\"version\":\"de0e864bea2ab9c0\",\"title\":\"大白话概率论｜3.7 主持人打开了 B 门，你换不换？\",\"kind\":\"interactive\",\"source_url\":\"https://wuchen2018.pages.dev/readers/probability/monty-hall/player.html\"}]}";document.body.appendChild(s);})();</script><!-- wc-feedback:end --></body></html>

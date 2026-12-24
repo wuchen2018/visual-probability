@@ -1,0 +1,519 @@
+<!doctype html>
+
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>咖啡店碰面 · 武辰</title>
+
+<style>*{box-sizing:border-box}
+
+:root{--ink:#17354a;--muted:#486477;--line:#d7e2e7;--blue:#006d95;--sky:#e4f3fa;--green:#086954;--mint:#dff4e9;--gold:#a35112;--cream:#fff5d8;--paper:#fffefa}
+
+body{margin:0;background:#f6f8f8;color:var(--ink);font:17px/1.75 "Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+
+main,header,footer{width:min(1180px,92%);margin:auto}
+
+header,footer,.row,.topline{display:flex;align-items:center;justify-content:space-between;gap:12px}
+
+header{padding:24px 0 17px;border-bottom:1px solid #cddae0}header strong{display:flex;align-items:center;gap:9px;color:#0d405b;white-space:nowrap;font-size:20px}header strong svg{width:34px;height:34px}
+
+.source{color:var(--muted);font-size:14px;text-align:right;line-height:1.7}.source b{color:var(--ink)}
+
+a{color:var(--blue);text-underline-offset:4px}h1,h2,h3,p{margin:0;text-wrap:pretty}
+
+h1{font-size:clamp(27px,3.1vw,40px);line-height:1.35;margin:28px 0 12px;letter-spacing:-.025em}
+
+h2{font-size:23px;line-height:1.45}h3{font-size:18px;line-height:1.55}
+
+p+p{margin-top:.55em}
+
+.lead{max-width:62em;font-size:18px}.minor,small{font-size:14px;line-height:1.65;color:var(--muted)}
+
+.lab,.panel{background:white;border:1px solid var(--line);border-radius:20px;overflow:hidden;margin:24px 0;box-shadow:0 5px 16px #17354a04}
+
+.lab{display:grid;grid-template-columns:minmax(310px,32%) minmax(0,1fr)}
+
+aside{background:#fff7df;padding:24px;border-right:1px solid #ecdfbc;display:flex;flex-direction:column;gap:16px}
+
+aside h2{font-size:20px}aside .topline{margin-bottom:-6px}aside p{font-size:16px;line-height:1.68}
+
+button{cursor:pointer;min-height:44px;border:1px solid #b7ccd5;border-radius:10px;font:inherit;font-size:16px;font-weight:600;line-height:1.45;background:white;color:var(--ink);padding:10px 14px;touch-action:manipulation;transition:background-color .13s,color .13s,border-color .13s}
+
+button[aria-pressed=true],button.primary{background:var(--blue);border-color:var(--blue);color:white}
+
+button:focus-visible,a:focus-visible{outline:3px solid #f68e2d;outline-offset:3px}
+
+@media(hover:hover){button:hover{border-color:var(--blue);box-shadow:0 2px 6px #006d951c}}
+
+button.reset{font-size:15px;min-height:40px;color:var(--blue);background:none;border:0;padding:5px 2px 5px 10px}
+
+button.reset:before{content:"↺";font:21px Arial;vertical-align:-1px;margin-right:5px}
+
+.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+
+.stack{display:grid;gap:8px}.label{font-weight:700;display:block;margin-bottom:8px;font-size:16px}
+
+.view{padding:22px 27px;min-width:0;align-self:center}
+
+.panel{padding:26px 30px}
+
+.panel h2+p{margin:9px 0 16px}
+
+.feedback{background:#eff7fa;border-radius:12px;padding:14px 18px;font-size:16px;line-height:1.7}
+
+strong.accent,.accent{color:var(--blue)}
+
+footer{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding:18px 0 32px;margin-top:28px}
+
+[hidden]{display:none!important}
+
+@media(max-width:930px){.lab{grid-template-columns:294px minmax(0,1fr)}.view,aside{padding:18px}.source{font-size:13px}}
+
+@media(max-width:790px){
+
+main,header,footer{width:min(94%,650px)}header{align-items:flex-start;padding:15px 0 12px;gap:9px}header strong{font-size:17px;gap:5px}header strong svg{width:26px;height:26px}.source{font-size:12px}
+
+body,.lead{font-size:16px}h1{margin:18px 0 10px}h2{font-size:20px}
+
+.lab,.panel{margin:16px 0;border-radius:15px}.lab{display:flex;flex-direction:column}.view{order:-1;width:100%}aside{border-right:0;border-top:1px solid #ecdfbc;gap:12px}
+
+.view,.panel,aside{padding:16px}.feedback{padding:11px 13px;font-size:15px}aside h2{font-size:18px}button{font-size:15px;padding:9px}
+
+}
+
+@media(max-width:420px){header{display:block}.source{text-align:left;margin-top:7px}.panel,.view,aside{padding:13px}h1{font-size:25px}footer{font-size:12px}.minor,small{font-size:13px}}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+main,header,footer{width:min(1060px,92%)}
+
+header{padding:16px 0}
+
+h1{font-size:clamp(26px,3vw,36px);margin-top:23px}
+
+.lead{font-size:18px;line-height:1.8}
+
+button{-webkit-tap-highlight-color:transparent;transition:none}
+
+.panel{padding:22px 28px;border-radius:17px;margin:20px 0}
+
+.panel .topline{align-items:center}
+
+h2{font-size:22px}
+
+aside{display:block}
+
+.reset{white-space:nowrap}
+
+
+
+.topline{background:#fff7df;padding:10px 22px;border-bottom:1px solid #ecdfbc}
+
+.panel{padding:0}.part{padding:20px 24px;min-width:0}
+
+.split{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+
+.split>.part+ .part{border-left:1px solid var(--line)}
+
+.actions{display:flex;gap:8px;margin:12px 0}.actions button{flex:1;padding:9px 5px}
+
+svg{display:block;width:100%;font-family:inherit}
+
+.note{margin:12px 0;color:var(--muted);font-size:16px}
+
+.math{font-weight:700;color:var(--blue);font-size:19px;line-height:1.55}
+
+[role=slider]{touch-action:pan-y;cursor:ew-resize;user-select:none;outline-offset:2px}
+
+[role=slider]:focus-visible{outline:3px solid #f68e2d}
+
+@media(max-width:790px){.split{display:block}.split>.part+.part{border:0;border-top:1px solid var(--line)}.part{padding:16px}.topline{padding:8px 16px}h2{font-size:19px}.lead{font-size:16px}.note{font-size:15px}}
+
+@media(max-width:420px){.part{padding:12px}.topline{padding:6px 12px}.math{font-size:17px}.actions{gap:5px}.actions button{font-size:14px}}
+
+
+
+svg.play{touch-action:none;cursor:crosshair;user-select:none;max-width:430px;margin:auto;outline-offset:2px}
+
+svg.play:focus-visible{outline:3px solid #f68e2d}
+
+.feedback{margin-top:10px}.math{margin:9px 0}
+
+h2+p,h3+p{margin-top:9px}p+h2,p+h3{margin-top:20px}
+
+input[type=range]{width:100%;accent-color:var(--blue);height:30px;margin:0;cursor:pointer}
+
+.warm{color:var(--gold)}.cool{color:var(--green)}
+
+.panel .part h2+p{margin-bottom:8px}
+
+@media(max-width:420px){main,header,footer{width:94%}.topline h2{font-size:17px}h1{font-size:24px}.part{padding:11px}}
+
+</style><style>
+
+/* 黄底给操作，绿边给结果。图中的颜色仍表示题目里的对象。 */
+
+main{--paper-op:#fff8e8;--op-line:#dfb368;--op-text:#784607;--answer:#115a49;--answer-bg:#f0f8f4}
+
+main .ux-do,main .ux-see{display:inline-flex;align-items:center;gap:7px;vertical-align:middle;font-size:14px;line-height:1.55;font-weight:700;letter-spacing:.01em;border-radius:5px;padding:3px 9px;flex-shrink:0}
+
+main .ux-do{color:#754109;background:#ffedc0;border:1px solid #e5be74}
+
+main .ux-see{color:#fff;background:#16634f;border:1px solid #16634f}
+
+main .ux-line{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
+
+main .ux-line .reset{margin-left:auto;align-self:center}
+
+main .ux-in{font-size:17px;font-weight:650;line-height:1.6;margin:0;flex:1 1 230px}
+
+main .ux-box{background:var(--paper-op);border:1px solid var(--op-line);border-radius:12px;padding:16px;min-width:0}
+
+main .ux-box .ux-line{margin:0 0 10px}
+
+main .ux-box>p:first-child{margin-top:0}
+
+main .ux-out{background:var(--answer-bg);border-left:4px solid #227259;border-radius:0 10px 10px 0;margin:16px 0 0;padding:13px 16px;color:#143e36;min-width:0;line-height:1.7}
+
+main .ux-out .ux-line{margin-bottom:6px}
+
+main .ux-out .ux-in{color:#104d3f;font-size:16px}
+
+main .ux-out>:is(p,div):not(.ux-line){color:#143e36;background:transparent;border:0;padding:0;margin:5px 0 0}
+
+main .ux-out .ux-reading{font-size:clamp(16px,1.6vw,20px);font-weight:700;line-height:1.6;color:var(--answer)!important;font-variant-numeric:tabular-nums}
+
+main .ux-out:has(.ux-reading:empty:only-of-type){display:none}
+
+main .ux-cap{color:var(--op-text);font-size:16px;font-weight:700;margin:0;line-height:1.6}
+
+main .ux-next{margin:15px 0 9px;padding:7px 10px;border-left:3px solid #ba7b20;background:var(--paper-op);color:var(--op-text);font-size:15px;line-height:1.65;font-weight:650}
+
+main .ux-small{color:#475b68;font-size:15px;line-height:1.65}
+
+main .ux-ops{display:flex;flex-direction:column;gap:12px}
+
+main .ux-ops>p{margin:0}
+
+main button:not(.reset):not(:disabled){cursor:pointer}
+
+main :is(button,input,[tabindex="0"]):focus-visible{outline:3px solid #865003;outline-offset:2px}
+
+main .ux-tap,main .ux-area :where(button:enabled:not(.reset):not([aria-pressed="true"]):not(.primary)){
+
+ outline:1.5px solid #be862f;outline-offset:-1.5px
+
+}
+
+main .ux-area button.ux-tap{background-color:#fffdf6;border-radius:10px;outline-width:2px}
+
+main .ux-tap:focus-visible,main .ux-area button:hover:not(:disabled){outline:2px solid #8b5608;outline-offset:-2px}
+
+main .ux-area button:disabled{outline:none}
+
+main .ux-area input[type=range]{accent-color:#975d0a}
+
+main .ux-area .cta,main .ux-area .ux-verb{display:block;background:#ffedbf;color:#6b4005;padding:7px 10px;border-radius:6px;font-weight:700;text-align:center;margin:9px auto 0;line-height:1.5}
+
+main .ux-area button.scene{padding:10px}
+
+main .ux-step{display:flex;flex-wrap:wrap;gap:7px}
+
+main .ux-step>button{flex:1;min-width:42px;padding:8px 5px}
+
+main .ux-step>button[aria-pressed="true"]{background:#86520e;color:white;border-color:#86520e}
+
+main .ux-grid{display:grid;grid-template-columns:minmax(305px,33%) minmax(0,1fr);align-items:start;gap:24px;margin:22px 0}
+
+main .ux-grid .ux-out:first-child{margin-top:0}
+
+main .ux-grid .ux-plot{background:white;border:1px solid #d4e3de;border-radius:12px;padding:20px;min-width:0}
+
+main .ux-grid .ux-plot .ux-out:first-child{margin:-20px -20px 18px;border-radius:10px 10px 0 0}
+
+main .ux-grid .ux-plot h3{font-size:18px}
+
+main .ux-grid .ux-plot .ux-out:first-child .ux-reading{font-size:clamp(17px,1.65vw,22px)}
+
+main .ux-active>.topline{background:var(--paper-op);border-bottom:1px solid #ebcc90}
+
+main .ux-active .ux-zone{background-color:#fffbf1}
+
+main .ux-active>.topline .reset{margin-left:auto}
+
+main .ux-active>.topline .ux-in{font-size:18px;margin:0}
+
+main .ux-active aside{background:var(--paper-op);gap:12px;align-self:stretch}
+
+main .ux-active aside .topline{margin-bottom:0}
+
+main .ux-active aside .ux-in{flex:auto}
+
+main .ux-active aside p{margin:0}
+
+main .ux-active .view{order:0}
+
+main .ux-active .view .ux-out p{font-size:16px}
+
+main .ux-active .ux-note{margin-top:15px;line-height:1.75;font-size:16px}
+
+main .ux-wide{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+
+main .ux-wide .view{align-self:start}
+
+main .ux-wide .view>.ux-out:first-child{margin-top:0}
+
+main .ux-wide .ux-diagram{padding:10px 0 0}
+
+main .ux-wide .ux-diagram>h2{font-size:17px;margin-bottom:8px}
+
+main .ux-wide aside{display:block}
+
+main .ux-wide .ux-diagram>*{min-width:0}
+
+main .ux-wide .ux-diagram button.scene{margin:0}
+
+main .ux-wide .ux-diagram>p{margin-top:10px}
+
+main .ux-wide aside>.ux-in{margin:10px 0}
+
+main .ux-wide aside>.topline{margin:0}
+
+@media(max-width:820px){
+
+main .ux-grid,main .lab.ux-active{display:block}
+
+main .ux-grid .ux-plot{margin-top:12px}
+
+main .ux-active aside{border-right:0;border-bottom:1px solid #e6cf99}
+
+main .ux-grid{margin:16px 0}
+
+}
+
+@media(max-width:560px){
+
+main .ux-do,main .ux-see{font-size:13px;padding:2px 7px}
+
+main .ux-active>.topline .ux-in,main .ux-in,main .ux-out .ux-in{font-size:16px}
+
+main .ux-out{padding:10px 12px}
+
+main .ux-line{gap:6px 9px}
+
+main .ux-line .ux-in{flex-basis:100%;order:3}
+
+main .ux-box,main .ux-grid .ux-plot{padding:13px}
+
+main .ux-grid .ux-plot .ux-out:first-child{margin:-13px -13px 12px}
+
+main .ux-area button.scene{padding:6px}
+
+main .ux-wide .ux-diagram{padding-top:0}
+
+main .ux-wide .view .ux-out p{font-size:15px}
+
+}
+
+main .ux-active aside>.ux-in{flex:0 0 auto}
+
+main .ux-active .ux-keys{margin:14px 0}
+
+main .ux-keys>.topline{border:0;background:none;padding:0}
+
+main .ux-keys>.tray{margin:12px 0 0}
+
+main .ux-out:has(>#answer[hidden]){display:none}
+
+main .ux-out .ux-reading:is(.note,.feedback){font-size:17px;font-weight:550}
+
+main .ux-active .view .ux-out + .strip{margin-top:14px}
+
+main .ux-reading#center .math{font-size:17px}
+
+main .ux-active .scale{margin-inline:15%}
+
+main .ux-area .ux-now{padding:9px 12px;line-height:1.6;border-left:3px solid #16634f;color:#104d3f;background:#edf7f0;font-weight:700;font-size:16px}
+
+main .ux-now{display:none}
+
+main .ux-grid .ux-step button[aria-pressed=true],main .ux-grid #base[aria-pressed=true]{background:#87510b;color:white;border-color:#87510b}
+
+@media(max-width:820px){main .ux-now{display:block}main .ux-box.ux-ops{gap:9px}main .ux-box.ux-ops h2{margin-top:0}}
+
+main .ux-active .ux-keys .ux-in{margin:0}
+
+main .ux-active .ux-keys button:not(#reset){min-height:42px}
+
+
+
+
+
+</style>
+
+<style>
+
+main details.expl{margin:14px 0 12px;padding:11px 4px;border-top:1px solid #cadbdc}
+
+main details.expl summary{font-size:17px;line-height:1.65;font-weight:700;color:#006d95;cursor:pointer}
+
+main details.expl[open] summary{margin-bottom:9px}
+
+main details.expl summary:focus-visible{outline:3px solid #865003}
+
+main .ux-out .ux-in{min-width:0}
+
+main .ux-out .ux-reading{overflow-wrap:anywhere}
+
+main .ux-out .ux-reading:empty{display:none}
+
+main .ux-zone .minor{line-height:1.55}
+
+main .ux-area .actions{margin-block:10px}
+
+main .ux-area .actions button{min-height:43px}
+
+main .ux-area .actionBox{background:#fff8e8;padding:11px 12px;border-radius:10px;border:1px solid #e7cb92}
+
+main .ux-area .actionBox input[type=range]{display:block;width:100%;margin:4px 0;min-height:32px}
+
+@media(max-width:790px){
+
+main .part.ux-zone{padding-block:11px}
+
+main .ux-out{margin-top:10px;line-height:1.55}
+
+main .ux-out .ux-reading{line-height:1.55}
+
+main .ux-area .ux-in{font-size:15px;line-height:1.55}
+
+main .ux-active>.topline{padding-block:7px}
+
+main .ux-area .actions button{font-size:14px;line-height:1.4}
+
+main .ux-area .hint{line-height:1.58}
+
+}
+
+
+
+</style>
+
+<style>header .lab-topic{font-size:14px;color:#435f71;text-align:right;line-height:1.5;font-weight:500}footer.book-note{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid #cbdedc;padding:16px 0 24px;margin-top:24px;color:#476070;font-size:14px;line-height:1.8;text-align:left}footer.book-note>div{min-width:0;overflow-wrap:anywhere}footer.book-note a{color:#006d95;text-underline-offset:3px}footer.book-note>a{white-space:nowrap}</style>
+<style>
+.wc-extra{margin:20px auto;padding:22px;background:#fff8e8;border-radius:14px;border:1px solid #e7d7b8}
+.wc-extra p{margin:9px 0}.wc-extra button{color:white;background:#00678a;border:0;border-radius:9px;padding:10px 18px;font:inherit;font-weight:bold;cursor:pointer}
+.wc-extra #trialFeedback:not(:empty){background:#e2f4ec;color:#0b5143;padding:12px 15px}
+.wc-reading{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 18px;margin:10px 0 17px;padding:0 0 0 12px;border-left:3px solid #72aa99;color:#3c5967;font:400 15px/1.75 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;text-align:left}
+.wc-reading a{color:#006486;text-underline-offset:3px;text-decoration:underline;font-weight:600}
+.wc-reading a:focus-visible,.wc-more a:focus-visible{outline:3px solid #b96709;outline-offset:2px}
+.wc-more{display:block;max-width:1180px;width:92%;margin:24px auto;padding:14px 0;border-top:1px solid #cbdedc;font:16px/1.7 system-ui,sans-serif}
+.wc-more a{color:#006486;text-decoration:underline;text-underline-offset:4px}
+</style>
+</head><body><header><strong><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#006d95"/><path d="M6 10q7-2 12 2 5-4 12-2v16q-7-2-12 2-5-4-12-2Z" fill="#f7fcff"/><path d="M18 12v16" stroke="#006d95" stroke-width="2"/><path d="M23 6v12l3-2 3 2V6" fill="#ffc060"/></svg>武辰</strong><span class="lab-topic">几何概型 · 咖啡店碰面</span><a style="font-size:16px;color:#006683;white-space:nowrap" href="../index.html">实验目录</a></header><main><h1 id="start">两个人各等 15 分钟，能碰上的机会有多大？</h1><div class="wc-reading"><span>建议先读《大白话概率论》第 2.3 节，再来做这个实验。</span></div><p class="lead">甲和乙约好中午 12 点到 1 点之间去咖啡店。两人各自随便挑个时刻到，谁也不看对方的安排。对每个人来说，长度相同的两段时间，赶到的机会一样大。先到的人最多等 15 分钟，刚好赶上也算。</p><section class="panel ux-area ux-active"><div class="topline ux-line"><span class="ux-do">你可以操作</span><h2 class="ux-in">点「乙再晚 1 分钟」，看看两人还碰得上吗。</h2><button class="reset" id="reset">重来</button></div>
+
+<div class="split"><div class="part ux-zone">
+
+<p>横着拖圆点，改甲的到店时间。竖着拖，改乙的。点图上任意位置也行。看圆点正中的白点。白点落在绿带里或边界上，两人就能见面，超出边界圆点会变红。</p>
+
+<svg class="play ux-tap" id="plot" tabindex="0" aria-label="方向键改变甲乙的到达时刻，单位为12点后的分钟数" viewBox="0 0 360 350"></svg>
+
+<div class="actions"><button id="later">乙再晚 1 分钟</button><button id="swap">两人交换时刻</button></div>
+
+
+
+<div class="ux-out"><div class="ux-line"><span class="ux-see">结果</span><strong class="ux-in">按这两个到店时间，能碰上吗？</strong></div><div class="ux-reading math" id="when" aria-live="polite"></div><div id="result" class="feedback"></div></div></div>
+
+<div class="part"><h3>如果两个人都肯多等一会儿呢？</h3>
+
+<div class="actionBox"><span class="ux-do">你可以操作</span><p>点「等 30 分」，或者拖动滑块，改变先到的人肯等多久。</p>
+
+<label for="wait" class="math" id="waitLabel"></label><input type="range" min="0" max="60" id="wait">
+
+<div class="actions"><button id="w0">不等</button><button id="w15">等 15 分</button><button id="w30">等 30 分</button></div></div>
+
+
+
+<div class="ux-out"><div class="ux-line"><span class="ux-see">结果</span><strong class="ux-in">随机挑两个到店时刻，碰上的概率是多少？</strong></div><div aria-live="polite" id="odds" class="ux-reading math"></div></div>
+
+<p>每一对到店时刻，在图里都有一个位置。两人独立、均匀地挑时刻，所以图里两块面积一样大的地方，圆点落进去的机会一样大。</p>
+
+<p id="tri"></p><div class="feedback" id="area"></div></div></div></section>
+
+<details class="expl"><summary>等 15 分钟，怎么会有两个白三角？</summary><p>假如甲 12 点整到，乙只要晚于 12 点 15 分就会错过。甲每晚到一分钟，乙会错过的时间就短一分钟。等甲到了 12 点 45 分才进店，乙再晚也赶得上了。这就画出了左上角那个三角形。换成乙先到，右下角还有一个一模一样的。</p>
+
+<p>把等待时间拉到零。两人同时到当然能见面，图里那条对角线还在。可线没有宽度，面积是零。在这道题里，时间可以细到任意一瞬，图上按整分钟挪点只是为了方便你试。</p></details></main><footer class="book-note"><div><div>《大白话概率论》 · 第 2 章　2.3 古典与几何概型 · 纸书第 27 页起</div><span>本节暂未提供公开样章。</span></div><a href="#start">回到开头 ↑</a></footer><script>
+
+const $=id=>document.getElementById(id),clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),pct=x=>+(100*x).toFixed(2)+'%',put=(id,s)=>$(id).innerHTML=s,press=(id,v)=>$(id).setAttribute('aria-pressed',v),click=(id,f)=>$(id).onclick=f;
+
+const blue='#006d95',green='#086954',gold='#a35112',ink='#17354a',grey='#bacdd6';
+
+function line(x,y,u,v,c=ink,w=1){return '<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'"/>'}
+
+function dot(x,y,r,c=blue){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'}
+
+function tx(x,y,t,c=ink,z=15){return '<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+z+'" text-anchor="middle">'+t+'</text>'}
+
+function drag(id,f,key){const g=$(id);function at(e){let r=g.getBoundingClientRect();f((e.clientX-r.left)*360/r.width,(e.clientY-r.top)*360/r.width,e.type)}
+
+g.onpointerdown=e=>{g.setPointerCapture(e.pointerId);at(e)};g.onpointermove=e=>{if(g.hasPointerCapture(e.pointerId))at(e)};
+
+g.onkeydown=e=>{if(key&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();key(e.key==='ArrowUp'||e.key==='ArrowRight'?1:-1,e.key==='ArrowUp'||e.key==='ArrowDown')}}}
+
+function axes(xname,yname,max){let s=line(44,15,44,300)+line(44,300,344,300);
+
+for(let i=0;i<=max;i+=max/5){let d=i*285/max;s+=line(44+d,15,44+d,300,'#dae4e9')+line(44,300-d,329,300-d,'#dae4e9')+tx(44+d,319,i)+tx(26,305-d,i)}
+
+return s+tx(187,342,xname)+tx(70,12,yname)}
+
+
+
+let a,b,w;
+
+const clock=v=>v===60?'13:00':'12:'+String(v).padStart(2,'0');
+
+function draw(){
+
+ let d=w*4.75,x=44+a*4.75,y=300-b*4.75;
+
+ let s='<polygon fill="#cceee0" points="44,300 44,'+(300-d)+' '+(329-d)+',15 329,15 329,'+(15+d)+' '+(44+d)+',300"/>';
+
+ s+=axes('甲到店 · 12 点后几分钟','乙（分）',60)+line(44,300-d,329-d,15,green,2)+line(44+d,300,329,15+d,green,2);
+
+ if(w<28)s+=tx(102,68,'甲先走',gold)+tx(275,264,'乙先走',gold);
+
+ put('plot',s+line(44,y,x,y,blue,1.5)+line(x,300,x,y,blue,1.5)+dot(x,y,11,'white')+dot(x,y,8,Math.abs(a-b)>w?'#bc3b2f':blue)+dot(x,y,2,'white'));
+
+ put('when','甲 '+clock(a)+'　乙 '+clock(b)+'　相差 '+Math.abs(a-b)+' 分钟');
+
+ let dt=Math.abs(a-b);
+
+ put('result',dt===0?'两人同时到，碰上了。':(a<b?'甲':'乙')+'先到，最多等到 '+(Math.min(a,b)+w>60?'13:'+String(Math.min(a,b)+w-60).padStart(2,'0'):clock(Math.min(a,b)+w))+'。'+(dt>w?'错过了 '+(dt-w)+' 分钟，白点出了绿带。':dt===w?'刚好赶上，白点正好压在绿带的边界上。':'碰上了，离约定的等待上限还差 '+(w-dt)+' 分钟。'));
+
+ $('later').disabled=b===60;$('wait').value=w;put('waitLabel','先到的人等 '+w+' 分钟');
+
+ for(let v of [0,15,30])press('w'+v,v===w);
+
+ const leg=60-w,f=leg*leg;
+
+ const chance=(3600-f)/3600,change=(chance-0.4375)*100;
+
+ put('odds',pct(chance)+(w===15?'。挪动圆点只换到店时刻，绿带的面积不变。':'，比等 15 分钟'+(w>15?'多':'少')+'约 '+Number(Math.abs(change).toFixed(2))+' 个百分点。'));
+
+ put('tri',w===60?'这回谁都等得起整整一小时，白三角消失了。':'绿带两边各有一个白三角，白点落进去，两人就碰不上。两个白三角的直角边都是 60 − '+w+' ＝ '+leg+'。把它们拼起来，正好是边长 '+leg+' 的正方形。');
+
+ put('area','整个正方形的面积是 60 × 60 ＝ 3600。<br>错过的面积是 '+leg+' × '+leg+' ＝ '+f+'。<br>碰面的面积占比为（3600 − '+f+'）÷ 3600 '+((3600-f)*10000%3600?'≈':'＝')+' '+pct((3600-f)/3600)+'。');
+
+}
+
+drag('plot',(x,y)=>{a=clamp(Math.round((x-44)/4.75),0,60);b=clamp(Math.round((300-y)/4.75),0,60);draw()},(d,v)=>{if(v)b=clamp(b+d,0,60);else a=clamp(a+d,0,60);draw()});
+
+click('later',()=>{b=Math.min(b+1,60);draw()});click('swap',()=>{[a,b]=[b,a];draw()});
+
+$('wait').oninput=e=>{w=+e.target.value;draw()};for(let v of [0,15,30])click('w'+v,()=>{w=v;draw()});
+
+function reset(){a=10;b=25;w=15;draw()}
+
+click("reset",reset);reset();
+
+</script>
+
+<!-- wc-feedback:begin --><script data-wc-feedback-bootstrap>(function(){if(location.protocol!=="https:"||!["https://wuchen2018.github.io","https://wuchen2018.pages.dev"].includes(location.origin))return;var s=document.createElement("script");s.src="https://wuchen2018.pages.dev/feedback/widget.js?v=5546016625b88ba4";s.dataset.feedback="{\"origins\":[\"https://wuchen2018.github.io\",\"https://wuchen2018.pages.dev\"],\"api\":\"https://wuchen2018.pages.dev/api/feedback\",\"targets\":[{\"content_id\":\"probability:geometric-probability\",\"version\":\"c9ca88ba933020c1\",\"title\":\"大白话概率论｜2.3 几何概型 · 咖啡店碰面\",\"kind\":\"interactive\",\"source_url\":\"https://wuchen2018.pages.dev/readers/probability/geometric-probability/\"}]}";document.body.appendChild(s);})();</script><!-- wc-feedback:end --></body></html>
+

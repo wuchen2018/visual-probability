@@ -1,110 +1,543 @@
 <!doctype html>
-<html lang="zh-CN"><head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="改变两种方案接收的病例构成，观察辛普森悖论怎样出现、怎样消失。配套《大白话概率论》第3.5.3节。">
-  <title>分着比都赢，合起来反而输了？｜辛普森悖论交互实验</title>
-  <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="styles.css">
-  <script src="model.js" defer></script>
-  <script src="../batch/_probability/story.js" defer></script><script src="app.js" defer></script>
-<link rel="stylesheet" href="../batch/_probability/story.css"><link rel="stylesheet" href="../batch/_probability/workspace.css"><script src="../batch/_probability/workspace.js" defer></script><link rel="stylesheet" href="../batch/_probability/scroll-controls.css"><script src="../batch/_probability/scroll-controls.js" defer></script></head>
-<body data-workspace-page="simpson">
-  <header class="shell masthead"><span class="brand"><span class="stamp" aria-hidden="true">武</span>武辰的概率论交互实验</span></header>
-  <main class="shell">
-    <section class="intro" aria-labelledby="title">
-      <div class="book-reference">
-        <div><p>《大白话概率论》 · 第3章 条件概率与贝叶斯公式</p><p>第3.5节 条件独立、伯克森悖论和辛普森悖论 · <strong>3.5.3 辛普森悖论，纸书第92—94页</strong></p></div>
-        <a href="https://wuchen2018.github.io/probability-book/samples/conditional-independence-and-paradoxes.pdf#page=5">阅读公开样章（PDF）</a>
-      </div>
-      <h1 id="title">分着比都赢，合起来反而输了？</h1>
-      <p class="lead">假设你要比较两种治疗肾结石的方案：A是传统开放手术，B是新型微创手术。两种方案各治疗了350名患者。我们按结石大小，把患者分成小结石和大结石两类。</p>
-      <p>成功率就是“成功人数÷治疗人数”。两种方案的治疗记录如下：</p>
-      <p class="fixed-reference">固定对照：原书原始治疗记录，不随下方操作改变</p><table class="original-records">
-        <caption>最初的治疗记录 · 两种方案各350人</caption>
-        <colgroup><col class="category-column"><col><col></colgroup>
-        <thead><tr><th scope="col">患者</th><th scope="col">A · 传统开放手术</th><th scope="col">B · 新型微创手术</th></tr></thead>
-        <tbody>
-          <tr class="small-record">
-            <th scope="row">小结石</th>
-            <td><span class="record-count">治疗 <strong>87</strong> 人</span><span class="record-count">成功 <strong>81</strong> 人</span><span class="record-calculation">81÷87 <strong>≈93.10%</strong></span></td>
-            <td><span class="record-count">治疗 <strong>270</strong> 人</span><span class="record-count">成功 <strong>234</strong> 人</span><span class="record-calculation">234÷270 <strong>≈86.67%</strong></span></td>
-          </tr>
-          <tr class="large-record">
-            <th scope="row">大结石</th>
-            <td><span class="record-count">治疗 <strong>263</strong> 人</span><span class="record-count">成功 <strong>192</strong> 人</span><span class="record-calculation">192÷263 <strong>≈73.00%</strong></span></td>
-            <td><span class="record-count">治疗 <strong>80</strong> 人</span><span class="record-count">成功 <strong>55</strong> 人</span><span class="record-calculation">55÷80 <strong>＝68.75%</strong></span></td>
-          </tr>
-          <tr class="total-record">
-            <th scope="row">合起来看（共350人）</th>
-            <td><span class="record-count">治疗 <strong>350</strong> 人</span><span class="record-count">成功 <strong>273</strong> 人</span><span class="record-calculation">81＋192＝273<br>273÷350 <strong>＝78.00%</strong></span></td>
-            <td><span class="record-count">治疗 <strong>350</strong> 人</span><span class="record-count">成功 <strong>289</strong> 人</span><span class="record-calculation">234＋55＝289<br>289÷350 <strong>≈82.57%</strong></span></td>
-          </tr>
-        </tbody>
-      </table>
-      <p>只看小结石，方案A的成功率更高，93.10%对86.67%；只看大结石，还是方案A更高，73.00%对68.75%。合起来算总账，方案B却以<strong>82.57%</strong>超过了方案A的<strong>78.00%</strong>。</p><p><strong>这怎么可能？这也太奇怪了吧！只看小结石A更高，只看大结石也是A更高，合起来怎么反而比B低了？</strong></p><p>看看两边各自接收了什么病人：传统手术A接了263名大结石患者，新型微创B却接了270名小结石患者。大结石本来就更难治好，在两种方案里的成功率都更低。两边面对的病人轻重差了这么多，是怎么把整体成功率给反过来的？你可以自己改改下面两边接收的人数，看看结果怎样变化。</p>
-    </section>
 
-    <section class="lab-workspace" data-feedback="#live-summary"><div class="lab-workspace-controls"><section class="controls-region operate-panel" aria-labelledby="controls-title"><span class="operate-badge">你可以操作</span>
-      <h2 id="controls-title">改变两种方案各接收多少小结石患者</h2>
-      <p class="section-intro">每种方案都固定350人。你改小结石人数，大结石人数就用350减出来。这次先让四个分组成功率保持上表的比例，只改变两类患者的人数。这样就能单独看清：病例构成怎样影响整体成功率。上表保留原记录，下面显示你当前设置的结果。</p>
-      
-      <div class="control-grid">
-        <section class="parameter-card operate-widget" aria-labelledby="control-a-title">
-          <h3 id="control-a-title">操作一：调整方案A（传统开放手术，共350人）里小结石有多少人</h3>
-          <div class="input-heading"><label for="small-a">小结石有多少人？</label><span><input type="number" id="small-a-number" min="0" max="350" step="1" value="87" aria-label="方案A的小结石人数" aria-describedby="input-error-a"><span class="unit">人</span></span></div>
-          <input type="range" id="small-a" min="0" max="350" step="1" value="87" aria-describedby="mix-a-description">
-          <p id="mix-a-description" class="mix-description"></p>
-          <div class="mix-bar" id="mix-a-bar" role="img"><span class="small-part" id="mix-a-small"></span><span class="large-part" id="mix-a-large"></span></div>
-          <p class="legend"><span class="small-key">小结石</span><span class="large-key">大结石</span></p>
-          <p id="mix-a-equation" class="local-explanation"></p>
-          <p class="affects">对应影响下方：所有标亮区块里方案A的预计人数与整体成功率。</p><p id="input-error-a" class="input-error" role="status"></p>
-        </section>
-        <section class="parameter-card operate-widget" aria-labelledby="control-b-title">
-          <h3 id="control-b-title">操作二：调整方案B（新型微创手术，共350人）里小结石有多少人</h3>
-          <div class="input-heading"><label for="small-b">小结石有多少人？</label><span><input type="number" id="small-b-number" min="0" max="350" step="1" value="270" aria-label="方案B的小结石人数" aria-describedby="input-error-b"><span class="unit">人</span></span></div>
-          <input type="range" id="small-b" min="0" max="350" step="1" value="270" aria-describedby="mix-b-description">
-          <p id="mix-b-description" class="mix-description"></p>
-          <div class="mix-bar" id="mix-b-bar" role="img"><span class="small-part" id="mix-b-small"></span><span class="large-part" id="mix-b-large"></span></div>
-          <p class="legend"><span class="small-key">小结石</span><span class="large-key">大结石</span></p>
-          <p id="mix-b-equation" class="local-explanation"></p>
-          <p class="affects">对应影响下方：所有标亮区块里方案B的预计人数与整体成功率。</p><p id="input-error-b" class="input-error" role="status"></p>
-        </section>
-      </div>
-      <p class="preset-hint">下面按钮中的A、B人数都指小结石患者：</p>
-      <section class="operate-widget"><h3>操作三：一键试三种典型人数分配</h3><div class="presets"><button type="button" data-preset="book" class="btn-secondary">恢复原记录（A87人／B270人）</button><button type="button" data-preset="equal">拉平两种方案比例（各175小／175大）</button><button type="button" data-preset="swap">对调两种方案比例（A270人／B87人）</button></div><p class="affects">对应影响下方：两种方案的全部人数推算和整体成功率。</p></section>
-    </section><div class="try-again operate-panel"><span class="operate-badge">你可以操作</span><h3>操作四（快捷对照）：把两边人数全拉平到各175人</h3><p>把两种方案都设成175名小结石患者、175名大结石患者。四个分组成功率保持原样，看看整体成功率还会不会反转。</p><button type="button" data-preset="equal">各一半（小175／大175）</button></div></div><div class="lab-workspace-stage"><output class="live-summary result" id="live-summary" aria-live="polite" aria-atomic="true" data-linked-label="随上方人数实时变化">
-        <span class="summary-result"><span class="summary-label">合并成功率</span><span>A <strong id="summary-a"></strong></span><span>B <strong id="summary-b"></strong></span></span>
-        <span id="summary-verdict"></span>
-      </output>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>辛普森悖论 · 武辰</title>
 
-    <div class="overall-grid"><section class="overall-card" id="overall-a" aria-label="方案A合并计算" data-linked-label="随上方人数实时变化"></section><section class="overall-card" id="overall-b" aria-label="方案B合并计算" data-linked-label="随上方人数实时变化"></section></div>
-      </div></section><section class="lab-followup"><div class="finding" id="finding" aria-live="polite" aria-atomic="true" data-linked-label="随上方人数实时变化"></div>
-    </section><section class="lesson-section" aria-labelledby="group-title">
-      <h2 id="group-title">先分开算：同样大小的结石，哪种方案成功率更高？</h2>
-      <p class="section-intro">比如A治疗小结石的成功比例是81÷87。换一批人数，只要沿用这个比例，就用“当前人数×81÷87”推算预计成功人数。算出的小数表示平均预计人数；后面的合并计算都用未四舍五入的数值。</p>
-      <div class="case-grid" id="case-grid" data-linked-label="随上方人数实时变化">
-        <section class="case-card small-case" aria-labelledby="small-title"><h3 id="small-title">小结石患者</h3><div id="small-calculations"></div><p class="case-conclusion" id="small-conclusion"></p></section>
-        <section class="case-card large-case" aria-labelledby="large-title"><h3 id="large-title">大结石患者</h3><div id="large-calculations"></div><p class="case-conclusion" id="large-conclusion"></p></section>
-      </div>
-    </section>
+<style>*{box-sizing:border-box}
 
-    <section class="lesson-section" aria-labelledby="overall-title">
-      <h2 id="overall-title">再合起来算：成功人数相加，除以总人数</h2>
-      <p class="section-intro">每种方案都把自己的两类患者合并。下面整条仍是350人，绿色、棕色只画两类患者中预计成功的人，灰色合并两类中未成功的人。参数区的色条画的是全部小结石、大结石患者。</p>
-      </section>
+:root{--ink:#17354a;--muted:#486477;--line:#d7e2e7;--blue:#006d95;--sky:#e4f3fa;--green:#086954;--mint:#dff4e9;--gold:#a35112;--cream:#fff5d8;--paper:#fffefa}
 
-    <section class="lesson-section explanation-section" aria-labelledby="weight-title">
-      <h2 id="weight-title">同一类患者里A都更高，为什么合并后可能反过来？</h2>
-      <p id="mix-explanation" class="section-intro" data-linked-label="随上方人数实时变化"></p>
-      <div class="weight-bridge"><p>刚才先把两类成功人数加起来，再除以350。也可以让两类成功人数各除以350，再相加，结果相同。</p><p>每一类的成功人数都是“这一类的人数×成功率”。再除以总人数350，就得到“成功率×这一类的人数占比”。</p><p id="bridge-example" class="formula-line" data-linked-label="随上方人数实时变化"></p><p>左边是小结石成功人数除以总人数；右边是小结石成功率乘以小结石人数占比。大结石也这样算，两类相加就得到：</p><p class="bridge-equation">小结石成功率×小结石人数占比<br>＋大结石成功率×大结石人数占比</p><p>这个人数占比，就叫作“权重”。病例越多的那一类，对整体结果的影响越大。</p></div>
-      <div class="weight-grid"><section class="weight-card" id="weight-a" aria-label="方案A的加权计算" data-linked-label="随上方人数实时变化"></section><section class="weight-card" id="weight-b" aria-label="方案B的加权计算" data-linked-label="随上方人数实时变化"></section></div>
-      <p class="explanation">先分组算成功率，再按各组人数占比相加，这就是全概率公式在这个例子里的用法。</p>
-      <p class="takeaway">比较整体成功率时，先看看两边小结石、大结石各占多少。让病例构成相同以后，才能看清这组数据里两种方案的成功率差别。</p><p id="equal-mix-result" role="status" aria-atomic="true" class="result" data-linked-label="随上方人数实时变化"></p>
-    </section>
-    <noscript><p>请启用JavaScript，才能调整病例人数并更新计算。</p></noscript>
-  </main>
-  <footer class="shell footer">《大白话概率论》第3.5.3节 · 武辰</footer>
+body{margin:0;background:#f6f8f8;color:var(--ink);font:17px/1.75 "Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+
+main,header,footer{width:min(1180px,92%);margin:auto}
+
+header,footer,.row,.topline{display:flex;align-items:center;justify-content:space-between;gap:12px}
+
+header{padding:24px 0 17px;border-bottom:1px solid #cddae0}header strong{display:flex;align-items:center;gap:9px;color:#0d405b;white-space:nowrap;font-size:20px}header strong svg{width:34px;height:34px}
+
+.source{color:var(--muted);font-size:14px;text-align:right;line-height:1.7}.source b{color:var(--ink)}
+
+a{color:var(--blue);text-underline-offset:4px}h1,h2,h3,p{margin:0;text-wrap:pretty}
+
+h1{font-size:clamp(27px,3.1vw,40px);line-height:1.35;margin:28px 0 12px;letter-spacing:-.025em}
+
+h2{font-size:23px;line-height:1.45}h3{font-size:18px;line-height:1.55}
+
+p+p{margin-top:.55em}
+
+.lead{max-width:62em;font-size:18px}.minor,small{font-size:14px;line-height:1.65;color:var(--muted)}
+
+.lab,.panel{background:white;border:1px solid var(--line);border-radius:20px;overflow:hidden;margin:24px 0;box-shadow:0 5px 16px #17354a04}
+
+.lab{display:grid;grid-template-columns:minmax(310px,32%) minmax(0,1fr)}
+
+aside{background:#fff7df;padding:24px;border-right:1px solid #ecdfbc;display:flex;flex-direction:column;gap:16px}
+
+aside h2{font-size:20px}aside .topline{margin-bottom:-6px}aside p{font-size:16px;line-height:1.68}
+
+button{cursor:pointer;min-height:44px;border:1px solid #b7ccd5;border-radius:10px;font:inherit;font-size:16px;font-weight:600;line-height:1.45;background:white;color:var(--ink);padding:10px 14px;touch-action:manipulation;transition:background-color .13s,color .13s,border-color .13s}
+
+button[aria-pressed=true],button.primary{background:var(--blue);border-color:var(--blue);color:white}
+
+button:focus-visible,a:focus-visible{outline:3px solid #f68e2d;outline-offset:3px}
+
+@media(hover:hover){button:hover{border-color:var(--blue);box-shadow:0 2px 6px #006d951c}}
+
+button.reset{font-size:15px;min-height:40px;color:var(--blue);background:none;border:0;padding:5px 2px 5px 10px}
+
+button.reset:before{content:"↺";font:21px Arial;vertical-align:-1px;margin-right:5px}
+
+.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+
+.stack{display:grid;gap:8px}.label{font-weight:700;display:block;margin-bottom:8px;font-size:16px}
+
+.view{padding:22px 27px;min-width:0;align-self:center}
+
+.panel{padding:26px 30px}
+
+.panel h2+p{margin:9px 0 16px}
+
+.feedback{background:#eff7fa;border-radius:12px;padding:14px 18px;font-size:16px;line-height:1.7}
+
+strong.accent,.accent{color:var(--blue)}
+
+footer{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding:18px 0 32px;margin-top:28px}
+
+[hidden]{display:none!important}
+
+@media(max-width:930px){.lab{grid-template-columns:294px minmax(0,1fr)}.view,aside{padding:18px}.source{font-size:13px}}
+
+@media(max-width:790px){
+
+main,header,footer{width:min(94%,650px)}header{align-items:flex-start;padding:15px 0 12px;gap:9px}header strong{font-size:17px;gap:5px}header strong svg{width:26px;height:26px}.source{font-size:12px}
+
+body,.lead{font-size:16px}h1{margin:18px 0 10px}h2{font-size:20px}
+
+.lab,.panel{margin:16px 0;border-radius:15px}.lab{display:flex;flex-direction:column}.view{order:-1;width:100%}aside{border-right:0;border-top:1px solid #ecdfbc;gap:12px}
+
+.view,.panel,aside{padding:16px}.feedback{padding:11px 13px;font-size:15px}aside h2{font-size:18px}button{font-size:15px;padding:9px}
+
+}
+
+@media(max-width:420px){header{display:block}.source{text-align:left;margin-top:7px}.panel,.view,aside{padding:13px}h1{font-size:25px}footer{font-size:12px}.minor,small{font-size:13px}}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+main,header,footer{width:min(1060px,92%)}
+
+header{padding:16px 0}
+
+h1{font-size:clamp(26px,3vw,36px);margin-top:23px}
+
+.lead{font-size:18px;line-height:1.8}
+
+button{-webkit-tap-highlight-color:transparent;transition:none}
+
+.panel{padding:22px 28px;border-radius:17px;margin:20px 0}
+
+.panel .topline{align-items:center}
+
+h2{font-size:22px}
+
+aside{display:block}
+
+.reset{white-space:nowrap}
 
 
-</body></html>
+
+.topline{background:#fff7df;padding:10px 22px;border-bottom:1px solid #ecdfbc}
+
+.panel{padding:0}.part{padding:20px 24px;min-width:0}
+
+.split{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+
+.split>.part+ .part{border-left:1px solid var(--line)}
+
+.actions{display:flex;gap:8px;margin:12px 0}.actions button{flex:1;padding:9px 5px}
+
+svg{display:block;width:100%;font-family:inherit}
+
+.note{margin:12px 0;color:var(--muted);font-size:16px}
+
+.math{font-weight:700;color:var(--blue);font-size:19px;line-height:1.55}
+
+[role=slider]{touch-action:pan-y;cursor:ew-resize;user-select:none;outline-offset:2px}
+
+[role=slider]:focus-visible{outline:3px solid #f68e2d}
+
+@media(max-width:790px){.split{display:block}.split>.part+.part{border:0;border-top:1px solid var(--line)}.part{padding:16px}.topline{padding:8px 16px}h2{font-size:19px}.lead{font-size:16px}.note{font-size:15px}}
+
+@media(max-width:420px){.part{padding:12px}.topline{padding:6px 12px}.math{font-size:17px}.actions{gap:5px}.actions button{font-size:14px}}
+
+
+
+svg.play{touch-action:none;cursor:crosshair;user-select:none;max-width:430px;margin:auto;outline-offset:2px}
+
+svg.play:focus-visible{outline:3px solid #f68e2d}
+
+.feedback{margin-top:10px}.math{margin:9px 0}
+
+h2+p,h3+p{margin-top:9px}p+h2,p+h3{margin-top:20px}
+
+input[type=range]{width:100%;accent-color:var(--blue);height:30px;margin:0;cursor:pointer}
+
+.warm{color:var(--gold)}.cool{color:var(--green)}
+
+.panel .part h2+p{margin-bottom:8px}
+
+@media(max-width:420px){main,header,footer{width:94%}.topline h2{font-size:17px}h1{font-size:24px}.part{padding:11px}}
+
+
+
+table{width:100%;border-collapse:collapse;text-align:center;margin:0 auto 14px;table-layout:fixed}
+
+caption{text-align:left;font-weight:bold;margin-bottom:10px}
+
+th,td{padding:9px 4px;border-bottom:1px solid var(--line)}th:first-child{width:16%}td b{color:#006452}tr:last-child td{background:#f1f7fa}
+
+.bill{margin:14px 0;padding:12px;background:#f0f7fa;border-radius:10px;font-size:16px}.bill strong{color:var(--blue)}
+
+#bars svg{touch-action:pan-y;cursor:ew-resize}
+
+@media(max-width:540px){table{font-size:14px}td{padding:8px 3px}th:first-child{width:14%}}</style><style>
+
+/* 黄底给操作，绿边给结果。图中的颜色仍表示题目里的对象。 */
+
+main{--paper-op:#fff8e8;--op-line:#dfb368;--op-text:#784607;--answer:#115a49;--answer-bg:#f0f8f4}
+
+main .ux-do,main .ux-see{display:inline-flex;align-items:center;gap:7px;vertical-align:middle;font-size:14px;line-height:1.55;font-weight:700;letter-spacing:.01em;border-radius:5px;padding:3px 9px;flex-shrink:0}
+
+main .ux-do{color:#754109;background:#ffedc0;border:1px solid #e5be74}
+
+main .ux-see{color:#fff;background:#16634f;border:1px solid #16634f}
+
+main .ux-line{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
+
+main .ux-line .reset{margin-left:auto;align-self:center}
+
+main .ux-in{font-size:17px;font-weight:650;line-height:1.6;margin:0;flex:1 1 230px}
+
+main .ux-box{background:var(--paper-op);border:1px solid var(--op-line);border-radius:12px;padding:16px;min-width:0}
+
+main .ux-box .ux-line{margin:0 0 10px}
+
+main .ux-box>p:first-child{margin-top:0}
+
+main .ux-out{background:var(--answer-bg);border-left:4px solid #227259;border-radius:0 10px 10px 0;margin:16px 0 0;padding:13px 16px;color:#143e36;min-width:0;line-height:1.7}
+
+main .ux-out .ux-line{margin-bottom:6px}
+
+main .ux-out .ux-in{color:#104d3f;font-size:16px}
+
+main .ux-out>:is(p,div):not(.ux-line){color:#143e36;background:transparent;border:0;padding:0;margin:5px 0 0}
+
+main .ux-out .ux-reading{font-size:clamp(16px,1.6vw,20px);font-weight:700;line-height:1.6;color:var(--answer)!important;font-variant-numeric:tabular-nums}
+
+main .ux-out:has(.ux-reading:empty:only-of-type){display:none}
+
+main .ux-cap{color:var(--op-text);font-size:16px;font-weight:700;margin:0;line-height:1.6}
+
+main .ux-next{margin:15px 0 9px;padding:7px 10px;border-left:3px solid #ba7b20;background:var(--paper-op);color:var(--op-text);font-size:15px;line-height:1.65;font-weight:650}
+
+main .ux-small{color:#475b68;font-size:15px;line-height:1.65}
+
+main .ux-ops{display:flex;flex-direction:column;gap:12px}
+
+main .ux-ops>p{margin:0}
+
+main button:not(.reset):not(:disabled){cursor:pointer}
+
+main :is(button,input,[tabindex="0"]):focus-visible{outline:3px solid #865003;outline-offset:2px}
+
+main .ux-tap,main .ux-area :where(button:enabled:not(.reset):not([aria-pressed="true"]):not(.primary)){
+
+ outline:1.5px solid #be862f;outline-offset:-1.5px
+
+}
+
+main .ux-area button.ux-tap{background-color:#fffdf6;border-radius:10px;outline-width:2px}
+
+main .ux-tap:focus-visible,main .ux-area button:hover:not(:disabled){outline:2px solid #8b5608;outline-offset:-2px}
+
+main .ux-area button:disabled{outline:none}
+
+main .ux-area input[type=range]{accent-color:#975d0a}
+
+main .ux-area .cta,main .ux-area .ux-verb{display:block;background:#ffedbf;color:#6b4005;padding:7px 10px;border-radius:6px;font-weight:700;text-align:center;margin:9px auto 0;line-height:1.5}
+
+main .ux-area button.scene{padding:10px}
+
+main .ux-step{display:flex;flex-wrap:wrap;gap:7px}
+
+main .ux-step>button{flex:1;min-width:42px;padding:8px 5px}
+
+main .ux-step>button[aria-pressed="true"]{background:#86520e;color:white;border-color:#86520e}
+
+main .ux-grid{display:grid;grid-template-columns:minmax(305px,33%) minmax(0,1fr);align-items:start;gap:24px;margin:22px 0}
+
+main .ux-grid .ux-out:first-child{margin-top:0}
+
+main .ux-grid .ux-plot{background:white;border:1px solid #d4e3de;border-radius:12px;padding:20px;min-width:0}
+
+main .ux-grid .ux-plot .ux-out:first-child{margin:-20px -20px 18px;border-radius:10px 10px 0 0}
+
+main .ux-grid .ux-plot h3{font-size:18px}
+
+main .ux-grid .ux-plot .ux-out:first-child .ux-reading{font-size:clamp(17px,1.65vw,22px)}
+
+main .ux-active>.topline{background:var(--paper-op);border-bottom:1px solid #ebcc90}
+
+main .ux-active .ux-zone{background-color:#fffbf1}
+
+main .ux-active>.topline .reset{margin-left:auto}
+
+main .ux-active>.topline .ux-in{font-size:18px;margin:0}
+
+main .ux-active aside{background:var(--paper-op);gap:12px;align-self:stretch}
+
+main .ux-active aside .topline{margin-bottom:0}
+
+main .ux-active aside .ux-in{flex:auto}
+
+main .ux-active aside p{margin:0}
+
+main .ux-active .view{order:0}
+
+main .ux-active .view .ux-out p{font-size:16px}
+
+main .ux-active .ux-note{margin-top:15px;line-height:1.75;font-size:16px}
+
+main .ux-wide{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+
+main .ux-wide .view{align-self:start}
+
+main .ux-wide .view>.ux-out:first-child{margin-top:0}
+
+main .ux-wide .ux-diagram{padding:10px 0 0}
+
+main .ux-wide .ux-diagram>h2{font-size:17px;margin-bottom:8px}
+
+main .ux-wide aside{display:block}
+
+main .ux-wide .ux-diagram>*{min-width:0}
+
+main .ux-wide .ux-diagram button.scene{margin:0}
+
+main .ux-wide .ux-diagram>p{margin-top:10px}
+
+main .ux-wide aside>.ux-in{margin:10px 0}
+
+main .ux-wide aside>.topline{margin:0}
+
+@media(max-width:820px){
+
+main .ux-grid,main .lab.ux-active{display:block}
+
+main .ux-grid .ux-plot{margin-top:12px}
+
+main .ux-active aside{border-right:0;border-bottom:1px solid #e6cf99}
+
+main .ux-grid{margin:16px 0}
+
+}
+
+@media(max-width:560px){
+
+main .ux-do,main .ux-see{font-size:13px;padding:2px 7px}
+
+main .ux-active>.topline .ux-in,main .ux-in,main .ux-out .ux-in{font-size:16px}
+
+main .ux-out{padding:10px 12px}
+
+main .ux-line{gap:6px 9px}
+
+main .ux-line .ux-in{flex-basis:100%;order:3}
+
+main .ux-box,main .ux-grid .ux-plot{padding:13px}
+
+main .ux-grid .ux-plot .ux-out:first-child{margin:-13px -13px 12px}
+
+main .ux-area button.scene{padding:6px}
+
+main .ux-wide .ux-diagram{padding-top:0}
+
+main .ux-wide .view .ux-out p{font-size:15px}
+
+}
+
+main .ux-active aside>.ux-in{flex:0 0 auto}
+
+main .ux-active .ux-keys{margin:14px 0}
+
+main .ux-keys>.topline{border:0;background:none;padding:0}
+
+main .ux-keys>.tray{margin:12px 0 0}
+
+main .ux-out:has(>#answer[hidden]){display:none}
+
+main .ux-out .ux-reading:is(.note,.feedback){font-size:17px;font-weight:550}
+
+main .ux-active .view .ux-out + .strip{margin-top:14px}
+
+main .ux-reading#center .math{font-size:17px}
+
+main .ux-active .scale{margin-inline:15%}
+
+main .ux-area .ux-now{padding:9px 12px;line-height:1.6;border-left:3px solid #16634f;color:#104d3f;background:#edf7f0;font-weight:700;font-size:16px}
+
+main .ux-now{display:none}
+
+main .ux-grid .ux-step button[aria-pressed=true],main .ux-grid #base[aria-pressed=true]{background:#87510b;color:white;border-color:#87510b}
+
+@media(max-width:820px){main .ux-now{display:block}main .ux-box.ux-ops{gap:9px}main .ux-box.ux-ops h2{margin-top:0}}
+
+main .ux-active .ux-keys .ux-in{margin:0}
+
+main .ux-active .ux-keys button:not(#reset){min-height:42px}
+
+
+
+
+
+</style>
+
+<style>
+
+main details.expl{margin:14px 0 12px;padding:11px 4px;border-top:1px solid #cadbdc}
+
+main details.expl summary{font-size:17px;line-height:1.65;font-weight:700;color:#006d95;cursor:pointer}
+
+main details.expl[open] summary{margin-bottom:9px}
+
+main details.expl summary:focus-visible{outline:3px solid #865003}
+
+main .ux-out .ux-in{min-width:0}
+
+main .ux-out .ux-reading{overflow-wrap:anywhere}
+
+main .ux-out .ux-reading:empty{display:none}
+
+main .ux-zone .minor{line-height:1.55}
+
+main .ux-area .actions{margin-block:10px}
+
+main .ux-area .actions button{min-height:43px}
+
+main .ux-area .actionBox{background:#fff8e8;padding:11px 12px;border-radius:10px;border:1px solid #e7cb92}
+
+main .ux-area .actionBox input[type=range]{display:block;width:100%;margin:4px 0;min-height:32px}
+
+@media(max-width:790px){
+
+main .part.ux-zone{padding-block:11px}
+
+main .ux-out{margin-top:10px;line-height:1.55}
+
+main .ux-out .ux-reading{line-height:1.55}
+
+main .ux-area .ux-in{font-size:15px;line-height:1.55}
+
+main .ux-active>.topline{padding-block:7px}
+
+main .ux-area .actions button{font-size:14px;line-height:1.4}
+
+main .ux-area .hint{line-height:1.58}
+
+}
+
+
+
+</style>
+
+<style>header .lab-topic{font-size:14px;color:#435f71;text-align:right;line-height:1.5;font-weight:500}footer.book-note{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid #cbdedc;padding:16px 0 24px;margin-top:24px;color:#476070;font-size:14px;line-height:1.8;text-align:left}footer.book-note>div{min-width:0;overflow-wrap:anywhere}footer.book-note a{color:#006d95;text-underline-offset:3px}footer.book-note>a{white-space:nowrap}</style>
+<style>
+.wc-extra{margin:20px auto;padding:22px;background:#fff8e8;border-radius:14px;border:1px solid #e7d7b8}
+.wc-extra p{margin:9px 0}.wc-extra button{color:white;background:#00678a;border:0;border-radius:9px;padding:10px 18px;font:inherit;font-weight:bold;cursor:pointer}
+.wc-extra #trialFeedback:not(:empty){background:#e2f4ec;color:#0b5143;padding:12px 15px}
+.wc-reading{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 18px;margin:10px 0 17px;padding:0 0 0 12px;border-left:3px solid #72aa99;color:#3c5967;font:400 15px/1.75 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;text-align:left}
+.wc-reading a{color:#006486;text-underline-offset:3px;text-decoration:underline;font-weight:600}
+.wc-reading a:focus-visible,.wc-more a:focus-visible{outline:3px solid #b96709;outline-offset:2px}
+.wc-more{display:block;max-width:1180px;width:92%;margin:24px auto;padding:14px 0;border-top:1px solid #cbdedc;font:16px/1.7 system-ui,sans-serif}
+.wc-more a{color:#006486;text-decoration:underline;text-underline-offset:4px}
+</style>
+</head><body><header><strong><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#006d95"/><path d="M6 10q7-2 12 2 5-4 12-2v16q-7-2-12 2-5-4-12-2Z" fill="#f7fcff"/><path d="M18 12v16" stroke="#006d95" stroke-width="2"/><path d="M23 6v12l3-2 3 2V6" fill="#ffc060"/></svg>武辰</strong><span class="lab-topic">辛普森悖论</span><a style="font-size:16px;color:#006683;white-space:nowrap" href="../index.html">实验目录</a></header><main><h1 id="start">小结石和大结石分开看，手术 A 都更成功，合起来怎么输了？</h1><div class="wc-reading"><span>建议先读《大白话概率论》第 3.5.3 节，再来做这个实验。</span><a target="_blank" rel="noopener" href="https://wuchen2018.github.io/probability-book/samples/conditional-independence-and-paradoxes.pdf#page=5">读本节样章（PDF）↗</a></div><p class="lead">咱们用一份手术记录做个比较。两种手术各做了 350 例。A 是传统开放手术，B 是新型微创手术。咱们把肾结石病人按结石大小分开，看看每组里手术成功的人占多少。</p><section class="panel ux-area ux-active">
+
+<div class="part"><table><caption>原始记录 · 成功人数 ÷ 治疗人数</caption><thead><tr><th>结石</th><th>A 方案</th><th>B 方案</th></tr></thead>
+
+<tbody><tr><th>小</th><td><b>81 / 87 ≈ 93.1%</b></td><td>234 / 270 ≈ 86.7%</td></tr>
+
+<tr><th>大</th><td><b>192 / 263 ≈ 73.0%</b></td><td>55 / 80 ≈ 68.8%</td></tr>
+
+<tr><th>合计</th><td>273 / 350 ＝ 78%</td><td><b>289 / 350 ≈ 82.6%</b></td></tr></tbody></table>
+
+<p>你看看大结石那一行。A 接了 <b class="warm">263 人</b>，B 只接了 <b class="warm">80 人</b>。两种手术遇到大结石，成功率都低一些。</p></div>
+
+<div class="topline ux-line"><span class="ux-do">你可以操作</span><h2 class="ux-in">点「两边都接 80 个大结石」。如果 A 也只接 80 个大结石病人，谁的总成功率高？</h2><button class="reset" id="reset">重来</button></div><div class="split"><div class="part ux-zone">
+
+<p>把 A 图里的分界线往左拖。棕色是大结石，蓝色是小结石。每减一个大结石病人，就补一个小结石病人。两条线都能拖，也可以用方向键微调。各组成功率照原表算。</p>
+
+<div id="bars"></div>
+
+<div class="actions"><button id="same">两边都接 80 个大结石</button><button id="half">大小各半</button></div>
+
+
+
+<div class="ux-out"><div class="ux-line"><span class="ux-see">结果</span><strong class="ux-in">两种手术的总成功率谁高？</strong></div><div class="ux-reading feedback" id="winner" aria-live="polite"></div></div></div>
+
+<div class="part"><h3 id="title"></h3><p>先拿两组各自的人数，乘上各自的成功率。两笔成功人数加起来，再除以 350。</p>
+
+<div id="bills"></div>
+
+<p class="minor" id="note"></p></div></div></section>
+
+<details class="expl"><summary>为什么不能把两个成功率加起来除以 2？</summary>
+
+<p>A 的 350 位患者里，263 位是大结石，约占四分之三。你要是把 93.1% 和 73.0% 各取一半，就等于把两组当成各 175 人。点一下「大小各半」，你会发现，那算出来的是另一批病人的成功率。</p>
+
+<p>在原来的记录里，A 的总成功率更靠近大结石那组的 73.0%，B 却更靠近小结石那组的 86.7%。两边病人的构成差得这么多，才出现了分开比 A 赢，合起来 B 赢的辛普森悖论。</p>
+
+<p>咱们换的是算总数时两组各占的分量。要判断哪种手术本身更有效，还得弄清当初哪些病人接受了哪种手术，医生是怎么选的。</p></details></main><footer class="book-note"><div><div>《大白话概率论》 · 第 3 章　3.5.3 辛普森悖论 · 纸书第 92—94 页</div><a href="https://wuchen2018.github.io/probability-book/samples/conditional-independence-and-paradoxes.pdf#page=5">阅读公开样章（PDF）</a></div><a href="#start">回到开头 ↑</a></footer><script>
+
+const $=id=>document.getElementById(id),clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),pct=x=>+(100*x).toFixed(2)+'%',put=(id,s)=>$(id).innerHTML=s,press=(id,v)=>$(id).setAttribute('aria-pressed',v),click=(id,f)=>$(id).onclick=f;
+
+const blue='#006d95',green='#086954',gold='#a35112',ink='#17354a',grey='#bacdd6';
+
+function line(x,y,u,v,c=ink,w=1){return '<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'"/>'}
+
+function dot(x,y,r,c=blue){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'}
+
+function tx(x,y,t,c=ink,z=15){return '<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+z+'" text-anchor="middle">'+t+'</text>'}
+
+function drag(id,f,key){const g=$(id);function at(e){let r=g.getBoundingClientRect();f((e.clientX-r.left)*360/r.width,(e.clientY-r.top)*360/r.width,e.type)}
+
+g.onpointerdown=e=>{g.setPointerCapture(e.pointerId);at(e)};g.onpointermove=e=>{if(g.hasPointerCapture(e.pointerId))at(e)};
+
+g.onkeydown=e=>{if(key&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();key(e.key==='ArrowUp'||e.key==='ArrowRight'?1:-1,e.key==='ArrowUp'||e.key==='ArrowDown')}}}
+
+function axes(xname,yname,max){let s=line(44,15,44,300)+line(44,300,344,300);
+
+for(let i=0;i<=max;i+=max/5){let d=i*285/max;s+=line(44+d,15,44+d,300,'#dae4e9')+line(44,300-d,329,300-d,'#dae4e9')+tx(44+d,319,i)+tx(26,305-d,i)}
+
+return s+tx(187,342,xname)+tx(70,12,yname)}
+
+
+
+const data=[{name:'A',s:81,n:87,l:192,m:263},{name:'B',s:234,n:270,l:55,m:80}];
+
+let large;
+
+function calc(i){
+
+ const {s,n,l,m}=data[i],b=large[i],a=350-b,small=a*s/n,big=b*l/m;
+
+ return {a,b,small,big,total:small+big,rate:(small+big)/350}
+
+}
+
+function draw(){
+
+ let bills='',orig=large[0]===263&&large[1]===80;
+
+ data.forEach(({name,s,n,l,m},i)=>{
+
+ const {a,b,small,big,total,rate}=calc(i),x=15+330*b/350;
+
+ put('g'+i,tx(83,20,'大结石 '+b+' 人',gold,17)+tx(274,20,'小结石 '+a+' 人',blue,17)+line(15,50,345,50,'#8fc8df',29)+line(15,50,x,50,'#e5a868',29)+line(x,30,x,70,ink,3)+dot(x,50,14,ink)+tx(x,55,'‹ ›','white',16));
+
+ $('g'+i).setAttribute('aria-valuenow',b);
+
+ put('label'+i,name+' 方案　'+(b===m?'原成功率':'推算成功率')+' '+pct(rate));
+
+ const fmt=v=>Number(v.toFixed(2));
+
+ bills+='<div class="bill"><b>'+name+' 方案'+(b===m?' · 原记录':' · 按新人数推算')+'</b><br>大结石 '+b+' × '+l+'/'+m+(b*l%m?' ≈ ':' ＝ ')+fmt(big)+' 人<br>小结石 '+a+' × '+s+'/'+n+(a*s%n?' ≈ ':' ＝ ')+fmt(small)+' 人<br><strong>合计'+(Number.isInteger(total)?' ':'约 ')+fmt(total)+' 人，除以 350 得 '+pct(rate)+'</strong></div>'
+
+ });
+
+ put('title',orig?'原表里的总成功率从哪儿来？':'按现在这批人，能成功多少例？');put('bills',bills);
+
+ put('note',orig?'上表的百分比最多留一位小数，图中最多留两位。':'带小数的人数表示照原成功率推算的平均数。计算时用原分数，最后再四舍五入。');
+
+ const delta=calc(0).rate-calc(1).rate;
+
+ put('winner','A '+pct(calc(0).rate)+'，B '+pct(calc(1).rate)+'。<br>'+(Math.abs(delta)<1e-10?'两种方案打平。':Math.abs(delta)<0.0001?(pct(calc(0).rate)===pct(calc(1).rate)?'四舍五入后，两边都是 '+pct(calc(0).rate)+'。':'')+'用原分数算，'+(delta>0?'A':'B')+' 略高，差不到 0.01 个百分点。':(delta>0?'A':'B')+' 的总成功率高约 '+Number((Math.abs(delta)*100).toFixed(2))+' 个百分点。')+(large[0]===large[1]?'两组病人的比例一样。大、小结石都是 A 成功率高，合起来还是 A 高。':large[0]>large[1]?'A 多接了 '+(large[0]-large[1])+' 个难治的大结石病人。':'B 多接了 '+(large[1]-large[0])+' 个难治的大结石病人。'));
+
+}
+
+for(let i=0;i<2;i++){
+
+ $('bars').insertAdjacentHTML('beforeend','<div class="math" id="label'+i+'"></div><svg class="play ux-tap" id="g'+i+'" viewBox="0 0 360 78" tabindex="0" role="slider" aria-label="'+data[i].name+'的大结石人数" aria-valuemin="0" aria-valuemax="350"></svg>');
+
+ function set(v){large[i]=clamp(Math.round(v),0,350);draw()}
+
+ drag('g'+i,x=>set((x-15)*350/330),d=>set(large[i]+d))
+
+}
+
+click('same',()=>{large=[80,80];draw()});click('half',()=>{large=[175,175];draw()});function reset(){large=[263,80];draw()}
+
+click("reset",reset);reset();
+
+</script>
+
+<!-- wc-feedback:begin --><script data-wc-feedback-bootstrap>(function(){if(location.protocol!=="https:"||!["https://wuchen2018.github.io","https://wuchen2018.pages.dev"].includes(location.origin))return;var s=document.createElement("script");s.src="https://wuchen2018.pages.dev/feedback/widget.js?v=5546016625b88ba4";s.dataset.feedback="{\"origins\":[\"https://wuchen2018.github.io\",\"https://wuchen2018.pages.dev\"],\"api\":\"https://wuchen2018.pages.dev/api/feedback\",\"targets\":[{\"content_id\":\"probability:simpson\",\"version\":\"d0e84e3d0aa84772\",\"title\":\"大白话概率论｜3.5.3 辛普森悖论\",\"kind\":\"interactive\",\"source_url\":\"https://wuchen2018.pages.dev/readers/probability/simpson/\"}]}";document.body.appendChild(s);})();</script><!-- wc-feedback:end --></body></html>
+

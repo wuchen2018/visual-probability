@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>只剩两扇门，为什么换门赢车的概率是 2/3？ · 武辰</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#153348;--blue:#00678e;--line:#d1dedc;--pale:#fff6df;--gold:#904100;--teal:#075f4a;--green:#e5f5ed}
+body{margin:0;background:#f8faf8;color:var(--ink);font:17px/1.7 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:0 22px}header,footer,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:18px 0 14px;border-bottom:1px solid var(--line);font-size:14px;color:#425d6f}
+header strong{display:flex;align-items:center;gap:7px;font-size:20px;color:var(--blue)}header svg{width:29px;height:29px}
+h1{font-size:clamp(24px,3.3vw,36px);line-height:1.38;margin:24px 0 14px;letter-spacing:-.02em}
+p{margin:8px 0}h2,h3{font-size:18px;line-height:1.55;margin:0}
+.lab{display:grid;grid-template-columns: 4fr 6fr;margin:20px 0;border:1px solid var(--line);background:white;border-radius:15px;overflow:hidden}
+aside,.view{padding:22px;min-width:0}
+aside{background:var(--pale);border-right:1px solid #eed8aa}
+aside h2,.bar{color:var(--gold)}
+.bar{margin-bottom:10px}
+button{font:inherit;font-weight:650;cursor:pointer;color:var(--blue);background:white;border:1px solid #c38742;border-radius:8px;min-height:43px;padding:7px 12px;line-height:1.45}
+button:focus-visible{outline:3px solid #a45a05;outline-offset:2px}
+button:hover:enabled{box-shadow:0 0 0 2px #e2ad64}
+button:disabled{cursor:default;opacity:.68}
+button[aria-pressed=true],.primary{background:var(--blue);color:white;border-color:var(--blue)}
+#reset{color:var(--gold);background:none;font-size:15px;min-height:36px;border:0;padding:0 5px}
+.small,small{font-size:15px;color:#435f71;line-height:1.6}
+.result{background:var(--green);color:var(--teal);border-left:4px solid #147550;padding:13px 16px;margin-top:16px;border-radius:0 9px 9px 0}
+.result h2{font-size:17px}.result p{margin:4px 0 0}
+footer{padding:18px 0 28px;border-top:1px solid var(--line);color:#466173;font-size:14px;flex-wrap:wrap}
+a{color:var(--blue);text-underline-offset:4px}
+@media(max-width:790px){.lab{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid #eed8aa}main{max-width:660px;padding:0 12px}aside,.view{padding:14px}body{font-size:16px;line-height:1.62}h1{margin:17px 0 10px}header{padding:12px 0}button{font-size:15px}.lab{margin:14px 0}.bar{margin-bottom:5px}.result{padding:10px 12px}.small,small{font-size:14px}}
+.rates{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.rate{display:flex;align-items:center;justify-content:space-between;gap:4px;background:#e7f0f6;border-radius:9px;padding:8px 16px;color:#195379;font-weight:700}.rate b{font-size:26px}.win{color:var(--teal);background:#dff3ea}
+.board,#menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.board{margin:10px 0 14px}
+.door{display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:7px 2px;border:1px solid #cc9049;background:white;font-size:15px}
+.door:disabled{opacity:1;color:var(--ink);border-color:#c6d5dc;background:#f3f6f7}
+.drawing{display:block;width:100%;max-width:122px}.drawing svg{display:block;width:100%;height:auto}
+.door .cta{margin-top:5px;color:white;background:var(--blue);padding:4px 0;border-radius:6px;width:94%}
+.door:disabled .cta{background:none;color:var(--ink)}
+.door.opened .drawing{opacity:.5}.door.opened{background:#efeeea}
+.door.winner{background:#e0f4ed;border-color:#258776}
+.door.wrong{border-color:#c36327;box-shadow:inset 0 0 0 1px #c36327}
+#menu button{padding:7px 2px;font-size:15px}
+table{border-collapse:collapse;text-align:center;width:100%;margin:10px 0;font-size:16px}td,th{padding:9px 4px;border-bottom:1px solid #d9e4e7}th{font-size:15px}
+td.won{color:var(--teal);font-weight:bold}
+tr.here td{background:#fff2cd}tr.here td:first-child{box-shadow:inset 3px 0 #bd620c}
+#answer{font-size:16px;line-height:1.6;color:#663c0c;margin:8px 0}
+#answer.bad{color:#9f350b;font-weight:650}
+#ask{font-weight:bold;margin-top:0}
+.lab{grid-template-columns:46fr 54fr}
+@media(max-width:790px){.lab{grid-template-columns:1fr}.door,#menu button{font-size:14px}table,th{font-size:14px}.rate{padding:5px 9px;font-size:15px}.rate b{font-size:21px}.door .cta{font-size:13px}.board,#menu{gap:5px}}
+@media(max-width:390px){.rate{display:block;text-align:center}.rate b{display:block}.door,#menu button{font-size:13px}td,th{padding:7px 2px;font-size:13px}}#answer:empty{display:none}#menu{margin-top:8px}
+</style>
+<style>
+.wc-extra{margin:20px auto;padding:22px;background:#fff8e8;border-radius:14px;border:1px solid #e7d7b8}
+.wc-extra p{margin:9px 0}.wc-extra button{color:white;background:#00678a;border:0;border-radius:9px;padding:10px 18px;font:inherit;font-weight:bold;cursor:pointer}
+.wc-extra #trialFeedback:not(:empty){background:#e2f4ec;color:#0b5143;padding:12px 15px}
+.wc-reading{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 18px;margin:10px 0 17px;padding:0 0 0 12px;border-left:3px solid #72aa99;color:#3c5967;font:400 15px/1.75 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;text-align:left}
+.wc-reading a{color:#006486;text-underline-offset:3px;text-decoration:underline;font-weight:600}
+.wc-reading a:focus-visible,.wc-more a:focus-visible{outline:3px solid #b96709;outline-offset:2px}
+.wc-more{display:block;max-width:1180px;width:92%;margin:24px auto;padding:14px 0;border-top:1px solid #cbdedc;font:16px/1.7 system-ui,sans-serif}
+.wc-more a{color:#006486;text-decoration:underline;text-underline-offset:4px}
+</style>
+</head>
+<body><main id="top">
+<header><strong><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#006d95"/><path d="M6 10q7-2 12 2 5-4 12-2v16q-7-2-12 2-5-4-12-2Z" fill="#f7fcff"/><path d="M18 12v16" stroke="#006d95" stroke-width="2"/><path d="M23 6v12l3-2 3 2V6" fill="#ffc060"/></svg>武辰</strong><span class="lab-topic">三门问题</span><a style="font-size:16px;color:#006683;white-space:nowrap" href="../index.html">实验目录</a></header>
+<h1 id="start">只剩两扇门，为什么换门赢车的概率是 2/3？</h1><div class="wc-reading"><span>建议先读《大白话概率论》第 3.7 节，再来做这个实验。</span></div>
+<p>三扇门后有一辆车、两只羊。车藏在每扇门后的概率都是 1/3。选手选了 A 门。主持人知道车在哪儿，每次都会从另外两扇门里打开一扇有羊的门，让选手决定换不换。</p>
+<p>现在只剩两扇门没开了。你是不是觉得，换不换都一样，赢车的概率都是 <b>1/2</b>？</p>
+<div class="rates"><div class="rate">每次都不换<b>1/3</b></div><div class="rate win">每次都换<b>2/3</b></div></div>
+<p>以往我们讨论三门问题，都是站在观众的角度去想。那么，今天我们这个交互实验能不能一反常态，站在主持人的角度来想？</p>
+<section class="lab">
+<aside><div class="bar"><h2>你可以操作</h2><button id="reset">↻ 重来</button></div>
+<p class="small">你是主持人。你知道门后有什么，选手不知道。</p><p id="ask"></p>
+<div id="board" class="board" aria-label="主持人能看到三扇门后有什么"><button class="door" id="A"><span class="name"></span><span class="drawing"></span><span class="cta"></span></button><button class="door" id="B"><span class="name"></span><span class="drawing"></span><span class="cta"></span></button><button class="door" id="C"><span class="name"></span><span class="drawing"></span><span class="cta"></span></button></div>
+<p id="answer" aria-live="polite"></p>
+<h3>把车换个位置，再当一次主持人</h3>
+<div id="menu"><button id="carA">车在 A 门</button><button id="carB">车在 B 门</button><button id="carC">车在 C 门</button></div>
+</aside>
+<div class="view">
+<h2>车藏在哪里，决定了选手换门能不能赢</h2>
+<p class="small">选手始终先选 A 门。三行各占 1/3，浅黄色是你正在试的那一种。</p>
+<table><thead><tr><th>车在</th><th>主持人打开</th><th>不换门</th><th>换门</th></tr></thead>
+<tbody><tr id="rowA"><td>A 门</td><td id="both">B 或 C</td><td class="won">赢车</td><td>得羊</td></tr>
+<tr id="rowB"><td>B 门</td><td>只能开 C</td><td>得羊</td><td class="won">赢车</td></tr>
+<tr id="rowC"><td>C 门</td><td>只能开 B</td><td>得羊</td><td class="won">赢车</td></tr></tbody></table>
+<div class="result"><h2>结果　为什么不是 1/2？</h2>
+<p>主持人每次都得避开车，挑一扇有羊的门打开。选手不换门，只有车一开始就在 A 门后才能赢，概率仍然是 <b>1/3</b>。</p>
+<p>另外两种情况，车在 B 或 C 门后。选手已经选了一只羊，你又必须把另一只羊给他看。<b>剩下那扇门后面就只能是车。</b></p>
+<p>所以，选手只要第一次选错，换门就赢。三种藏车位置里有两种换门能赢，概率是 <b>2/3</b>。</p></div>
+</div></section>
+<p class="small">这里比较的是每局都换和每局都不换这两种做法。<a href="player.html">如果只看主持人打开 B 门的那些局，答案还一样吗？ →</a></p>
+<footer class="book-note"><div><div>《大白话概率论》 · 第 3 章　3.7 三门问题 · 纸书第 103 页起</div><span>本节暂未提供公开样章。</span></div><a href="#start">回到开头 ↑</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const art=["<svg viewBox=\"0 0 188 212\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\">\n<defs><linearGradient id=\"gITEM\" x2=\"1\" y2=\"1\"><stop stop-color=\"#388fb2\"/><stop offset=\"1\" stop-color=\"#145974\"/></linearGradient></defs>\n<ellipse cx=\"94\" cy=\"199\" rx=\"88\" ry=\"8\" fill=\"#16384d\" opacity=\".1\"/>\n<path d=\"M24 197V27Q24 11 40 11H148Q164 11 164 27V197\" fill=\"#fbf4dc\" stroke=\"#365361\" stroke-width=\"3\"/>\n<rect x=\"33\" y=\"20\" width=\"122\" height=\"177\" rx=\"5\" fill=\"#193b4e\" stroke=\"#13364e\" stroke-width=\"3\"/>\n<path d=\"M35 178h118v18H35\" fill=\"#8fb8b9\"/><path d=\"M45 35v125M144 63v97\" stroke=\"#2a4d61\" stroke-width=\"5\"/>\n<g stroke=\"#472f27\" stroke-width=\"2.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\n<path d=\"M52 180q-16-48 11-58 42-19 60 10l6 45\" fill=\"#f2c689\"/>\n<path d=\"M52 144q-22-1-23-20 18-3 27 11\" fill=\"#f1c288\"/>\n<path d=\"M55 165v23h13l6-23m36 0 2 23h13l-1-29\" fill=\"#f5d5a6\"/>\n<path d=\"M56 187h12m44 0h12\" stroke-width=\"7\"/>\n<path d=\"M76 94Q44 82 63 51q-2 25 23 28m31 15q29-15 8-43 6 26-19 29\" fill=\"#d39650\"/>\n<path d=\"M77 94Q58 80 35 93q9 25 38 16m37-15q23-15 45-2-10 25-40 17\" fill=\"#ffd9ab\"/>\n<path d=\"M51 98l14 3m75-4-13 5\" stroke=\"#cb8167\" stroke-width=\"5\"/>\n<path d=\"M79 136l4 16 6-4 8 11 8-20\" fill=\"#fffcf1\"/>\n<path d=\"M64 103C56 65 133 60 127 103l-10 29q-19 26-43 0Z\" fill=\"#fff9df\"/>\n<path d=\"M80 84q8-21 20-15l-2 7q11-6 14 1\" fill=\"#fff9df\"/>\n<ellipse cx=\"95\" cy=\"128\" rx=\"21\" ry=\"14\" fill=\"#ffddc3\"/>\n<path d=\"M89 125l6 4 6-4m-6 4v4m-6 1q3 2 6-1 3 3 6 1\" fill=\"none\"/>\n<path d=\"M76 104h5m28 0h5\" stroke-width=\"6\"/>\n<path d=\"M71 116h8m32 0h8\" stroke=\"#efb495\" stroke-width=\"4\"/>\n<path d=\"M77 151l-6 13 13 4 3-15Z\" fill=\"#ffc84c\"/></g>\n<rect x=\"72\" y=\"25\" width=\"44\" height=\"36\" rx=\"9\" fill=\"#fff4cf\" stroke=\"#675133\" stroke-width=\"2\"/><text x=\"94\" y=\"51\" text-anchor=\"middle\" fill=\"#1b4055\" font-family=\"Georgia,serif\" font-size=\"26\" font-weight=\"bold\">LETTER</text>\n<path d=\"M19 198H169\" stroke=\"#365361\" stroke-linecap=\"round\" stroke-width=\"4\"/></svg>","<svg viewBox=\"0 0 188 212\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\">\n<defs><linearGradient id=\"gITEM\" x2=\"1\" y2=\"1\"><stop stop-color=\"#388fb2\"/><stop offset=\"1\" stop-color=\"#145974\"/></linearGradient></defs>\n<ellipse cx=\"94\" cy=\"199\" rx=\"88\" ry=\"8\" fill=\"#16384d\" opacity=\".1\"/>\n<path d=\"M24 197V27Q24 11 40 11H148Q164 11 164 27V197\" fill=\"#fbf4dc\" stroke=\"#365361\" stroke-width=\"3\"/>\n<rect x=\"33\" y=\"20\" width=\"122\" height=\"177\" rx=\"5\" fill=\"#193b4e\" stroke=\"#13364e\" stroke-width=\"3\"/>\n<path d=\"M35 178h118v18H35\" fill=\"#8fb8b9\"/><path d=\"M45 35v125M144 63v97\" stroke=\"#2a4d61\" stroke-width=\"5\"/>\n<g stroke=\"#512f21\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<path d=\"M37 152v27q0 9 7 9h14q5 0 5-9v-15m62 0v15q0 9 7 9h14q5 0 5-9v-27\" fill=\"#122939\"/>\n<path d=\"M50 120 61 88q4-9 16-9h35q12 0 16 9l11 32 13 11v32q-2 10-10 10H46q-8 0-10-10v-32Z\" fill=\"#f6ac26\"/>\n<path d=\"M58 118 69 92q2-5 9-5h32q7 0 9 5l11 26Z\" fill=\"#a9def0\"/>\n<path d=\"m76 110 14-18m4 15 11-14\" stroke=\"#effcfc\" stroke-width=\"6\"/>\n<path d=\"M36 136q58-10 116 0\" stroke=\"#ffda70\" fill=\"none\"/>\n<rect x=\"68\" y=\"144\" width=\"52\" height=\"18\" fill=\"#234358\" rx=\"7\"/>\n<path d=\"M74 150h40m-40 5h40\" stroke=\"#9fbece\" stroke-width=\"2\"/>\n<circle cx=\"51\" cy=\"149\" r=\"10\" fill=\"#fff6ca\"/><circle cx=\"137\" cy=\"149\" r=\"10\" fill=\"#fff6ca\"/>\n<path d=\"M35 122h17l-5-9H34q-7 6 1 9m118 0h-17l5-9h13q7 6-1 9\" fill=\"#f6ac26\"/>\n<rect x=\"75\" y=\"164\" width=\"38\" height=\"11\" rx=\"3\" fill=\"#fffbee\"/>\n</g>\n<rect x=\"72\" y=\"25\" width=\"44\" height=\"36\" rx=\"9\" fill=\"#fff4cf\" stroke=\"#675133\" stroke-width=\"2\"/><text x=\"94\" y=\"51\" text-anchor=\"middle\" fill=\"#1b4055\" font-family=\"Georgia,serif\" font-size=\"26\" font-weight=\"bold\">LETTER</text>\n<path d=\"M19 198H169\" stroke=\"#365361\" stroke-linecap=\"round\" stroke-width=\"4\"/></svg>"];
+
+
+
+
+const names=['A','B','C'];
+let car,opened,bad;
+function draw(){
+ const other=names.find(l=>l!=='A'&&l!==opened);
+ for(const l of names){
+  const node=$(l),win=l===car;
+  node.disabled=!!opened;
+  node.className='door'+(bad===l?' wrong':opened===l?' opened':opened&&win?' winner':'');
+  node.querySelector('.name').textContent=l==='A'?'选手选了 A':win?'车在这里':'羊在这里';
+  node.querySelector('.drawing').innerHTML=art[+win].replaceAll('ITEM',l).replace('LETTER',l);
+  node.querySelector('.cta').textContent=!opened?'开 '+l+' 门':opened===l?'已打开':(l==='A'?'不换得':'换门得')+(win?'车':'羊');
+  node.setAttribute('aria-label',l+' 门后是'+(win?'车':'羊')+'，'+node.querySelector('.cta').textContent);
+  $('car'+l).setAttribute('aria-pressed',l===car);
+  $('row'+l).classList.toggle('here',l===car);
+ }
+ $('both').textContent=car==='A'&&opened?'这次开 '+opened:'B 或 C';
+ $('ask').textContent=opened?'你开了 '+opened+' 门。选手可以留在 A 门，也可以换到 '+other+' 门。':'车在 '+car+' 门后。选手选了 A 门，你能打开哪扇门给他看羊？点一扇门试试。';
+ $('answer').className=bad?'bad':'';
+ $('answer').textContent=bad?(bad==='A'?'A 门是选手选的，你不能开。请在 B、C 两扇门里选一扇。':'你打开这扇门就会露出车。主持人必须开一扇有羊的门。'):opened?(car==='A'?'选手一开始就选对了。不管你开 B 还是 C，换门都会让他失去车。':'选手一开始选错了。你又替他排除了另一只羊，他只要换到 '+other+' 门就赢车。'):'';
+}
+function place(l){car=l;opened=bad='';draw()}
+for(const l of names){
+ $('car'+l).onclick=()=>place(l);
+ $(l).onclick=()=>{if(l==='A'||car===l)bad=l;else{bad='';opened=l}draw()}
+}
+$('reset').onclick=()=>place('B');place('B');
+</script><!-- wc-feedback:begin --><script data-wc-feedback-bootstrap>(function(){if(location.protocol!=="https:"||!["https://wuchen2018.github.io","https://wuchen2018.pages.dev"].includes(location.origin))return;var s=document.createElement("script");s.src="https://wuchen2018.pages.dev/feedback/widget.js?v=5546016625b88ba4";s.dataset.feedback="{\"origins\":[\"https://wuchen2018.github.io\",\"https://wuchen2018.pages.dev\"],\"api\":\"https://wuchen2018.pages.dev/api/feedback\",\"targets\":[{\"content_id\":\"probability:monty-hall\",\"version\":\"8586e2acb68f003f\",\"title\":\"大白话概率论｜3.7 三门问题\",\"kind\":\"interactive\",\"source_url\":\"https://wuchen2018.pages.dev/readers/probability/monty-hall/\"}]}";document.body.appendChild(s);})();</script><!-- wc-feedback:end --></body></html>

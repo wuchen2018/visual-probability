@@ -1,0 +1,328 @@
+<!doctype html>
+
+<html lang="zh-CN">
+
+<head>
+
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>正面占的比例更接近一半，正反面出现的次数也更接近吗？ · 武辰</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+:root{--paper:#f8f9f6;--ink:#18343b;--muted:#4a656d;--edge:#d1dfdc;--blue:#006d95;--gold:#a84c14;--green:#0d6d57;--soft:#edf6f3}
+
+body{margin:0;background:var(--paper);font:17px/1.6 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+
+main{max-width:1120px;margin:0 auto;padding:24px 36px 30px}
+
+header,footer,.row,.btns,.reading,.nudge{display:flex;align-items:center;justify-content:space-between;gap:10px}
+
+header,footer{font-size:14px;color:var(--muted);border-bottom:1px solid var(--edge);padding-bottom:14px}
+
+header>span:last-child{text-align:right}
+
+.brand{display:inline-flex;align-items:center;gap:8px;color:var(--blue);font-weight:700;white-space:nowrap;font-size:18px}
+
+.brand svg{width:27px;height:27px}
+
+h1{text-wrap:balance;font:700 clamp(26px,3vw,39px)/1.35 "Songti SC",SimSun,serif;letter-spacing:.02em;margin:20px 0 10px}
+
+p,h2{margin:0}
+
+h2{font-size:19px;color:#825017}
+
+a,button{color:var(--blue)}
+
+.lab{display:grid;grid-template-columns:minmax(308px,37fr) minmax(0,55fr);align-items:start;gap:26px;margin:24px 0}
+
+aside,.figure{background:white;border:1px solid var(--edge);border-radius:15px;min-width:0}
+
+aside{background:#fff6e1;border-color:#e7cd96;padding:21px}
+
+.board{min-width:0}
+
+.graph{padding:20px 25px}
+
+button{font:inherit;font-weight:650;cursor:pointer;border:1px solid #bed1d6;background:white;min-height:40px;padding:5px 12px;border-radius:8px;touch-action:manipulation}
+
+button:hover{border-color:var(--blue)}
+
+input:focus-visible,button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #bd651d;outline-offset:3px}
+
+button:disabled{opacity:.4;cursor:default}
+
+#reset{border:0;background:none;color:#794914;padding:0 4px;font-size:15px;min-height:32px}
+
+aside p{margin:10px 0 18px}
+
+.control{border-top:1px solid #e8d6ad;padding-top:16px}
+
+label{font-size:16px;font-weight:bold}
+
+.nudge{gap:0;border-radius:9px;border:1px solid #c7d4d5;background:white}
+
+.nudge button{border:0;min-width:39px;padding:3px 6px;font-size:22px;font-weight:400;line-height:1}
+
+output{font-size:20px;min-width:58px;text-align:center;color:var(--blue);font-weight:750}
+
+input[type=range]{display:block;width:100%;margin:7px 0 0;height:35px;accent-color:var(--blue);cursor:pointer;touch-action:pan-y}
+
+.scale{font-size:14px;line-height:1.25;color:#7e551b}
+
+.control small{color:#634822;margin-top:14px;display:block;font-size:15px}
+
+details{margin-top:16px;border-top:1px solid #e8d6ad;padding-top:12px}
+
+details p{font-size:15px;margin:8px 0}
+
+summary{cursor:pointer;color:var(--blue);font-size:16px;font-weight:650}
+
+.reading{padding:11px 20px;border-radius:0 0 15px 15px;background:var(--soft);border-top:1px solid var(--edge);color:#0b5548;font-weight:650}
+
+.reading b{font-size:28px;white-space:nowrap}
+
+.reading span{font-size:16px}
+
+#feedback{margin:12px 4px 0;min-height:3.2em}
+
+#feedback b{color:var(--green)}
+
+#why{margin:12px 4px 0;border-color:var(--edge)}
+
+#why p{font-size:16px}
+
+footer{border:0;border-top:1px solid var(--edge);padding:14px 0;flex-wrap:wrap;gap:5px 16px}
+
+footer a{text-underline-offset:4px}
+
+strong{color:var(--blue)}
+
+@media(max-width:840px){
+
+ main{padding:16px 18px}
+
+ .lab{display:flex;flex-direction:column;gap:12px;margin:15px 0}
+
+ .board,aside{width:100%}
+
+ .board{display:contents}
+
+ .figure{order:-3;width:100%}
+
+ p#feedback{order:-2;margin:0}
+
+ #why{order:1;width:100%;margin:0}
+
+ aside{padding:12px 15px}
+
+ .graph{padding:14px 17px}
+
+ #feedback{margin:8px 0 0}
+
+ .reading{padding:8px 15px}
+
+ .reading b{font-size:23px}
+
+ .control{padding-top:10px}
+
+ aside p{margin:6px 0 10px}
+
+ details{margin-top:10px;padding-top:9px}
+
+ .control small{margin-top:8px}
+
+ header{font-size:13px;padding-bottom:10px}
+
+ h1{margin:12px 0 6px}
+
+ body{font-size:16px}
+
+}
+
+@media(max-width:475px){
+
+ body{font-size:15px;line-height:1.53}
+
+ main{padding:12px}
+
+ h1{font-size:24px}
+
+ h2{font-size:17px}
+
+ .brand{font-size:16px}
+
+ .brand svg{width:22px;height:22px}
+
+ .graph{padding:12px 13px}
+
+ .reading span,label{font-size:15px}
+
+ .nudge button{min-width:33px}
+
+ .nudge output{font-size:18px;min-width:49px}
+
+ .reading{padding:8px 12px}
+
+ .reading b{font-size:21px}
+
+ .control .row{flex-wrap:wrap;gap:5px}
+
+ .lab{margin-top:12px;gap:8px}
+
+ aside{padding:10px 12px}
+
+}
+
+.btns{margin-top:8px;gap:6px}.btns button{flex:1;padding:5px 2px;font-size:16px}button[aria-pressed=true]{color:white;background:var(--blue);border-color:var(--blue)}.reading b{white-space:normal;text-align:right;font-size:20px}.reading span{white-space:nowrap}.nudge output{min-width:87px}#answer{font-size:clamp(16px,2vw,21px)}@media(max-width:840px){.lab aside{order:-4}.btns button{font-size:14px}.row{flex-wrap:wrap}.reading{gap:5px}}#again{width:100%;margin-top:10px}#later{margin-top:17px;border-top:1px solid var(--edge);padding-top:15px}.bar{position:relative;height:18px;background:#d3dfe2;border-radius:4px;margin:10px 0}.bar div{height:100%;background:var(--blue);border-radius:4px 0 0 4px}.bar:after{content:'';position:absolute;left:50%;top:-4px;bottom:-4px;border-left:2px dashed #b04810}.numbers{display:flex;justify-content:space-between;font-size:15px;gap:6px;flex-wrap:wrap}.abbr{color:var(--gold);font-size:14px}.pct{color:var(--blue);font-size:20px}.graph .row{flex-wrap:wrap;gap:4px}.graph .row span{font-size:15px} @media(max-width:475px){.numbers{font-size:14px}#later{margin-top:10px;padding-top:9px}.bar{margin:6px 0;height:14px}.pct{font-size:17px}#round{font-size:14px}#again{min-height:32px;margin-top:6px}}
+
+</style>
+
+
+<style>
+.wc-extra{margin:20px auto;padding:22px;background:#fff8e8;border-radius:14px;border:1px solid #e7d7b8}
+.wc-extra p{margin:9px 0}.wc-extra button{color:white;background:#00678a;border:0;border-radius:9px;padding:10px 18px;font:inherit;font-weight:bold;cursor:pointer}
+.wc-extra #trialFeedback:not(:empty){background:#e2f4ec;color:#0b5143;padding:12px 15px}
+.wc-reading{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 18px;margin:10px 0 17px;padding:0 0 0 12px;border-left:3px solid #72aa99;color:#3c5967;font:400 15px/1.75 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;text-align:left}
+.wc-reading a{color:#006486;text-underline-offset:3px;text-decoration:underline;font-weight:600}
+.wc-reading a:focus-visible,.wc-more a:focus-visible{outline:3px solid #b96709;outline-offset:2px}
+.wc-more{display:block;max-width:1180px;width:92%;margin:24px auto;padding:14px 0;border-top:1px solid #cbdedc;font:16px/1.7 system-ui,sans-serif}
+.wc-more a{color:#006486;text-decoration:underline;text-underline-offset:4px}
+</style>
+</head>
+
+<body>
+
+<main>
+
+<header><span class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#006d95"/><path d="M6 10q7-2 12 2 5-4 12-2v16q-7-2-12 2-5-4-12-2Z" fill="#f7fcff"/><path d="M18 12v16" stroke="#006d95" stroke-width="2"/><path d="M23 6v12l3-2 3 2V6" fill="#ffc060"/></svg> 武辰</span><span class="lab-topic">大数定律</span><a style="font-size:16px;color:#006683;white-space:nowrap" href="../index.html">实验目录</a></header>
+
+<h1>正面占的比例更接近一半，正反面出现的次数也更接近吗？</h1><div class="wc-reading"><span>建议先读《大白话概率论》第 12.1 节，再来做这个实验。</span><a target="_blank" rel="noopener" href="https://wuchen2018.github.io/probability-book/samples/law-of-large-numbers.pdf">读本节样章（PDF）↗</a></div>
+
+<p>电脑模拟抛了 1000 次硬币。每次抛出正面的概率都是 50%，各次互不影响。我们先看前 10 次，再把后面的记录也算进来。</p>
+
+<section class="lab">
+
+<aside>
+
+<div class="row"><h2>你可以操作</h2><button id="reset">↻ 重来</button></div>
+
+<p>点「1000 次」和「200 次」，分别和前 10 次比一比。你也可以拖动滑块，看看中途的情况。</p>
+
+<div class="control">
+
+<div class="row"><label for="value">看到第几次？</label><div class="nudge"><button id="minus" aria-label="少看一次">−</button><output for="value" id="num"></output><button id="plus" aria-label="多看一次">+</button></div></div>
+
+<input type="range" id="value" min="20" max="1000" value="100" step="1">
+
+<div class="btns"><button data-n="100" id="n100">100 次</button><button data-n="200" id="n200">200 次</button><button data-n="1000" id="n1000">1000 次</button></div>
+
+<small id="round"></small><button id="again">重新模拟 1000 次</button>
+
+</div>
+
+</aside>
+
+<div class="board">
+
+<div class="figure"><div class="graph"><div class="abbr">橙色虚线标出一半的位置</div><div id="early"></div><div id="later"></div></div>
+
+<div class="reading" role="status"><span>结果</span><b id="answer"></b></div></div>
+
+<p id="feedback" aria-live="polite"></p>
+
+<details id="why"><summary>大数定律说的“接近”，指的是什么？</summary><p id="explain">抛的次数足够多时，正面所占的比例很可能接近 50%。比如我们希望正面占 49% 到 51%，只要抛的次数足够多，落在这个范围内的概率就可以非常接近 1。中途多抛几次，比例也可能暂时离 50% 更远。</p></details>
+
+</div>
+
+</section>
+
+<footer><span>《大白话概率论》 · 第 12.1 节 · 第 513 页起</span><a href="https://wuchen2018.github.io/probability-book/samples/law-of-large-numbers.pdf">阅读公开样章（PDF）</a></footer>
+
+</main>
+
+<script>
+
+const $=id=>document.getElementById(id),slider=$('value'),max=+slider.max,min=+slider.min,initial=+slider.defaultValue;
+
+const percent=x=>+(100*x).toFixed(2)+'%';
+
+const steps=document.querySelectorAll('button[data-n]');
+
+function set(v){
+
+ const n=Math.max(min,Math.min(Math.round(v),max));slider.value=n;
+
+ $('minus').disabled=n===min;$('plus').disabled=n===max;
+
+ steps.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===n));
+
+ render(n);slider.setAttribute('aria-valuetext',$('num').textContent);
+
+}
+
+steps.forEach(b=>b.onclick=()=>set(+b.dataset.n));
+
+slider.oninput=()=>set(+slider.value);
+
+$('minus').onclick=()=>set(+slider.value-1);
+
+$('plus').onclick=()=>set(+slider.value+1);
+
+$('reset').onclick=()=>{$('why').open=false;round=0;simulate(); set(initial)};
+
+let round=0;
+
+const H=[0];
+
+function simulate(){
+
+ let seed=15;
+
+ for(let i=1;i<=1000;i++){
+
+  seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+
+  H[i]=H[i-1]+Number(round?Math.random()<0.5:seed<2147483648);
+
+ }
+
+}
+
+function row(id,n){
+
+ const h=H[n],t=n-h,d=Math.abs(h-t);
+
+ $(id).innerHTML='<div class="row"><b>前 '+n+' 次</b><span>正面占 <b class="pct">'+percent(h/n)+'</b></span></div><div class="bar" aria-hidden="true"><div style="width:'+100*h/n+'%"></div></div><div class="numbers"><strong>正面 '+h+' 次</strong><span>反面 '+t+' 次</span><b>相差 '+d+' 次</b></div>';
+
+ return d
+
+}
+
+function render(n){
+
+ $('num').textContent=n+' 次';
+
+ $('round').textContent=(round?'第 '+(round+1)+' 轮。':'第 1 轮是特意挑的例子。')+'拖动滑块时，电脑不会重新抛硬币。';
+
+ const a=row('early',10),b=row('later',n);
+
+ $('answer').textContent='前 10 次相差 '+a+' 次，前 '+n+' 次相差 '+b+' 次';
+
+ const dir=(b*10===a*n)?'正面占的比例和 50% 的距离没变。':(b*10<a*n?'正面比例更接近 50% 了。':'正面比例反倒离 50% 更远了。');
+
+ $('feedback').innerHTML='<b>'+dir+'</b> 前 10 次，正面占 '+H[10]+' ÷ 10 = '+percent(H[10]/10)+'。前 '+n+' 次，正面占 '+H[n]+' ÷ '+n+(H[n]*10000%n?' ≈ ':' = ')+percent(H[n]/n)+'。'+(a>0&&b>a&&b*10<a*n?'正反面相差的次数虽然更多了，抛硬币的总次数却增加得更快。':'');
+
+}
+
+simulate();$('again').onclick=()=>{round++;simulate();set(+slider.value)};
+
+set(initial);
+
+</script>
+
+<!-- wc-feedback:begin --><script data-wc-feedback-bootstrap>(function(){if(location.protocol!=="https:"||!["https://wuchen2018.github.io","https://wuchen2018.pages.dev"].includes(location.origin))return;var s=document.createElement("script");s.src="https://wuchen2018.pages.dev/feedback/widget.js?v=5546016625b88ba4";s.dataset.feedback="{\"origins\":[\"https://wuchen2018.github.io\",\"https://wuchen2018.pages.dev\"],\"api\":\"https://wuchen2018.pages.dev/api/feedback\",\"targets\":[{\"content_id\":\"probability:large-numbers\",\"version\":\"41e4d6c7c4ae18b8\",\"title\":\"大白话概率论｜12.1 大数定律\",\"kind\":\"interactive\",\"source_url\":\"https://wuchen2018.pages.dev/readers/probability/large-numbers/\"}]}";document.body.appendChild(s);})();</script><!-- wc-feedback:end --></body></html>

@@ -12,13 +12,13 @@
     },
     {
       "id": "features",
-      "title": "数字特征与大模型",
-      "chapters": "第5章"
+      "title": "分布函数与数字特征",
+      "chapters": "第4、5章"
     },
     {
       "id": "distributions",
-      "title": "常见分布与多维分布",
-      "chapters": "第6、7、9章"
+      "title": "常见分布与随机变量的运算",
+      "chapters": "第6—9、11章"
     },
     {
       "id": "limits",
@@ -44,315 +44,390 @@
   "entries": [
     {
       "slug": "geometric-probability",
-      "group": "geometry",
       "section": "2.3",
-      "title": "咖啡店碰面问题",
-      "question": "先到的人最多等15分钟，两人能碰面的机会有多大？",
-      "source": "probability/batch/geometric-probability"
+      "title": "几何概型 · 咖啡店碰面",
+      "question": "两个人各等 15 分钟，能碰上的机会有多大？",
+      "rel": "geometric-probability/index.html",
+      "group": "geometry",
+      "source": "probability/geometric-probability/index.html"
     },
     {
       "slug": "bertrand-chord",
-      "group": "geometry",
       "section": "2.4",
-      "title": "贝特朗随机弦悖论",
-      "question": "在圆里随机画一条弦，为什么会有三个答案？",
-      "source": "probability/batch/bertrand-chord"
+      "title": "贝特朗悖论",
+      "question": "同一个圆，随机画一条弦，怎么会有三个答案？",
+      "rel": "bertrand-chord/index.html",
+      "group": "geometry",
+      "source": "probability/bertrand-chord/index.html"
     },
     {
       "slug": "bayes",
-      "group": "conditions",
       "section": "3.4",
       "title": "贝叶斯公式",
-      "question": "检测阳性，患病概率是多少？",
-      "source": "probability/bayes"
+      "question": "检测阳性，患病的概率就是 99% 吗？",
+      "rel": "bayes/index.html",
+      "group": "conditions",
+      "source": "probability/bayes/index.html"
     },
     {
       "slug": "conditional-independence",
-      "group": "conditions",
       "section": "3.5.1",
-      "title": "从独立到条件独立",
-      "question": "用同一枚硬币连抛两次，先看清是哪种硬币，会改变判断吗？",
-      "source": "probability/batch/conditional-independence"
+      "title": "条件独立",
+      "question": "第一回抛出了字，第二回出字的机会会变大吗？",
+      "rel": "conditional-independence/index.html",
+      "group": "conditions",
+      "source": "probability/conditional-independence/index.html"
     },
     {
       "slug": "berkson",
-      "group": "conditions",
       "section": "3.5.2",
-      "title": "伯克森悖论",
-      "question": "筛选怎样改变散点图？",
-      "source": "probability/berkson"
+      "title": "伯克森悖论 · 演员",
+      "question": "只看入选的演员，为什么长相和演技会有关系？",
+      "rel": "berkson/index.html",
+      "group": "conditions",
+      "source": "probability/berkson/index.html"
+    },
+    {
+      "slug": "berkson-hospital",
+      "section": "3.5.2",
+      "title": "伯克森悖论 · 病历",
+      "question": "只看住院的人，怎么骨折的人反倒少得肺炎？",
+      "rel": "berkson/hospital.html",
+      "group": "conditions",
+      "source": "probability/berkson/hospital.html"
     },
     {
       "slug": "simpson",
-      "group": "conditions",
       "section": "3.5.3",
       "title": "辛普森悖论",
-      "question": "分组和合并比较为什么会反转？",
-      "source": "probability/simpson"
+      "question": "小结石和大结石分开看，手术 A 都更成功，合起来怎么输了？",
+      "rel": "simpson/index.html",
+      "group": "conditions",
+      "source": "probability/simpson/index.html"
     },
     {
       "slug": "tuesday-boy",
-      "group": "conditions",
       "section": "3.6",
-      "title": "星期二男孩问题",
-      "question": "从至少一个男孩到星期二男孩，概率为什么从1/3变成13/27？",
-      "source": "probability/batch/tuesday-boy"
+      "title": "星期二男孩",
+      "question": "多知道一个“星期二”，两个都是男孩的机会为什么会变？",
+      "rel": "tuesday-boy/index.html",
+      "group": "conditions",
+      "source": "probability/tuesday-boy/index.html"
     },
     {
       "slug": "monty-hall",
-      "group": "conditions",
       "section": "3.7",
       "title": "三门问题",
-      "question": "只剩两扇关着的门，为什么换门更容易赢？",
-      "source": "probability/batch/monty-hall"
+      "question": "只剩两扇门，为什么换门赢车的概率是 2/3？",
+      "rel": "monty-hall/index.html",
+      "group": "conditions",
+      "source": "probability/monty-hall/index.html"
+    },
+    {
+      "slug": "dice-cdf",
+      "section": "4.2",
+      "title": "分布函数 CDF",
+      "question": "从 2.9 改到 3，多了哪一种赢法？",
+      "rel": "dice-cdf/index.html",
+      "group": "features",
+      "source": "probability/dice-cdf/index.html"
     },
     {
       "slug": "variance-squared",
-      "group": "features",
       "section": "5.2",
-      "title": "方差为什么先平方",
-      "question": "取绝对值与平方，会选同一个最优中心吗？",
-      "source": "probability/batch/variance-squared"
+      "title": "方差为什么要平方",
+      "question": "都能消掉负号，为什么方差偏要用平方？",
+      "rel": "variance-squared/index.html",
+      "group": "features",
+      "source": "probability/variance-squared/index.html"
     },
     {
       "slug": "correlation",
-      "group": "features",
       "section": "5.3",
-      "title": "协方差与相关系数",
-      "question": "两组数怎样一起变化？拖动散点看一看",
-      "source": "probability/batch/correlation"
+      "title": "相关系数",
+      "question": "只改一个同学的成绩，相关系数能从正数变成负数吗？",
+      "rel": "correlation/index.html",
+      "group": "features",
+      "source": "probability/correlation/index.html"
     },
     {
       "slug": "cosine",
-      "group": "features",
       "section": "5.4",
-      "title": "余弦相似度与大模型的底层逻辑",
-      "question": "两个方向有多接近？拖动向量试试",
-      "source": "probability/batch/cosine"
+      "title": "余弦相似度",
+      "question": "把一本书的两项评分都减半，它还像原来那本书吗？",
+      "rel": "cosine/index.html",
+      "group": "features",
+      "source": "probability/cosine/index.html"
     },
     {
       "slug": "outliers-and-cv",
-      "group": "features",
       "section": "5.5",
-      "title": "极端值与变异系数",
-      "question": "缺考0分会改变什么？大象和蚂蚁谁更分散？",
-      "source": "probability/batch/outliers-and-cv"
+      "title": "平均数与中位数",
+      "question": "一个人缺考，能把全组的分数拉低多少？",
+      "rel": "outliers-and-cv/index.html",
+      "group": "features",
+      "source": "probability/outliers-and-cv/index.html"
     },
     {
       "slug": "correlation-causation",
-      "group": "features",
       "section": "5.6",
-      "title": "相关、独立与因果",
-      "question": "相关系数是0，两个数就互不相干吗？",
-      "source": "probability/batch/correlation-causation"
-    },
-    {
-      "slug": "binomial-hypergeometric",
-      "group": "distributions",
-      "section": "6.2、6.4",
-      "title": "二项与超几何分布",
-      "question": "抽完放回与不放回，中奖概率差在哪儿？",
-      "source": "probability/batch/binomial-hypergeometric"
+      "title": "相关与因果",
+      "question": "冰激凌卖得越多，去游泳的人就越多，是冰激凌带来的吗？",
+      "rel": "correlation-causation/index.html",
+      "group": "features",
+      "source": "probability/correlation-causation/index.html"
     },
     {
       "slug": "poisson-distribution",
-      "group": "distributions",
       "section": "6.3",
       "title": "泊松分布",
-      "question": "平均每小时3通电话，实际会来几通？",
-      "source": "probability/batch/poisson-distribution"
+      "question": "平均每小时来 3 通电话，恰好来 2 通的机会有多大？",
+      "rel": "poisson-distribution/index.html",
+      "group": "distributions",
+      "source": "probability/poisson-distribution/index.html"
     },
     {
       "slug": "geometric-distribution",
-      "group": "distributions",
       "section": "6.5",
       "title": "几何分布",
-      "question": "平均20抽出金，前20抽就一定能出吗？",
-      "source": "probability/batch/geometric-distribution"
+      "question": "平均 20 抽出金，怎么抽完 20 次还没中？",
+      "rel": "geometric-distribution/index.html",
+      "group": "distributions",
+      "source": "probability/geometric-distribution/index.html"
     },
     {
       "slug": "exponential",
-      "group": "distributions",
       "section": "7.2",
-      "title": "指数分布",
-      "question": "已经等了一小时，再等一小时的概率会变吗？",
-      "source": "probability/batch/exponential"
+      "title": "指数分布的无记忆性",
+      "question": "已经等了半小时，接下来十分钟还等不到电话的机会有多大？",
+      "rel": "exponential/index.html",
+      "group": "distributions",
+      "source": "probability/exponential/index.html"
     },
     {
       "slug": "normal-distribution",
-      "group": "distributions",
       "section": "7.3",
-      "title": "正态分布",
-      "question": "两门考试都考85分，表现一样好吗？",
-      "source": "probability/batch/normal-distribution"
+      "title": "正态分布 · 身高",
+      "question": "平均身高上下各取一个标准差，能圈住多少人？",
+      "rel": "normal-distribution/index.html",
+      "group": "distributions",
+      "source": "probability/normal-distribution/index.html"
     },
     {
       "slug": "beta",
-      "group": "distributions",
       "section": "7.5",
       "title": "贝塔分布",
-      "question": "看到正反面结果后，对未知概率的猜测怎样改变？",
-      "source": "probability/batch/beta"
+      "question": "同一枚硬币，抛得越多，两个人的估计会越接近吗？",
+      "rel": "beta/index.html",
+      "group": "distributions",
+      "source": "probability/beta/index.html"
     },
     {
       "slug": "power-law",
-      "group": "distributions",
       "section": "7.7",
       "title": "幂律分布",
-      "question": "长尾到底有多长？把两种尾部放在一起看",
-      "source": "probability/batch/power-law"
+      "question": "只学会最常见的几个词，能认出一半的词吗？",
+      "rel": "power-law/index.html",
+      "group": "distributions",
+      "source": "probability/power-law/index.html"
+    },
+    {
+      "slug": "square-normal",
+      "section": "8.2",
+      "title": "正态随机变量的平方",
+      "question": "平方以后不超过 4，原来的数能有多小？",
+      "rel": "square-normal/index.html",
+      "group": "distributions",
+      "source": "probability/square-normal/index.html"
     },
     {
       "slug": "joint-distributions",
+      "section": "9.1",
+      "title": "联合分布",
+      "question": "硬币正面朝上，骰子点数又不超过 3，概率有多大？",
+      "rel": "joint-distributions/index.html",
       "group": "distributions",
-      "section": "9.1—9.4",
-      "title": "联合、边际与条件分布",
-      "question": "知道两件事在一起，怎样只看其中一件？",
-      "source": "probability/batch/joint-distributions"
+      "source": "probability/joint-distributions/index.html"
+    },
+    {
+      "slug": "disk-projection",
+      "section": "9.2",
+      "title": "边际分布",
+      "question": "在圆盘上均匀撒点，横坐标也一样均匀吗？",
+      "rel": "disk-projection/index.html",
+      "group": "distributions",
+      "source": "probability/disk-projection/index.html"
+    },
+    {
+      "slug": "sum-uniform",
+      "section": "11.2",
+      "title": "两个均匀分布相加",
+      "question": "两个数相加，和落在哪一段的机会更大？",
+      "rel": "sum-uniform/index.html",
+      "group": "distributions",
+      "source": "probability/sum-uniform/index.html"
     },
     {
       "slug": "large-numbers",
-      "group": "limits",
       "section": "12.1",
       "title": "大数定律",
-      "question": "抛的次数多了，正面频率会怎样变化？",
-      "source": "probability/batch/large-numbers"
+      "question": "正面占的比例更接近一半，正反面出现的次数也更接近吗？",
+      "rel": "large-numbers/index.html",
+      "group": "limits",
+      "source": "probability/large-numbers/index.html"
     },
     {
       "slug": "central-limit",
-      "group": "limits",
       "section": "12.4",
       "title": "中心极限定理",
-      "question": "一组数取平均，重复很多组后会长什么样？",
-      "source": "probability/batch/central-limit"
+      "question": "抛硬币只有 0 分和 1 分，钟形曲线是怎么来的？",
+      "rel": "central-limit/index.html",
+      "group": "limits",
+      "source": "probability/central-limit/index.html"
     },
     {
       "slug": "clustering-illusion",
-      "group": "limits",
       "section": "14.1",
       "title": "小数定律与聚类错觉",
-      "question": "完全随机的结果，为什么也会有偏差和扎堆？",
-      "source": "probability/batch/clustering-illusion"
+      "question": "每格平均两颗豆，怎么还会有空格？",
+      "rel": "clustering-illusion/index.html",
+      "group": "limits",
+      "source": "probability/clustering-illusion/index.html"
     },
     {
       "slug": "gamblers-ruin",
-      "group": "limits",
       "section": "14.2",
       "title": "赌徒谬误与赌徒输光定理",
-      "question": "本金有限，反复玩下去会怎样？",
-      "source": "probability/batch/gamblers-ruin"
+      "question": "加倍下注，本金多 500 倍能多撑几局？",
+      "rel": "gamblers-ruin/index.html",
+      "group": "limits",
+      "source": "probability/gamblers-ruin/index.html"
     },
     {
       "slug": "entropy",
-      "group": "information",
       "section": "15.1",
       "title": "信息熵",
-      "question": "四种结果，什么时候最难猜？",
-      "source": "probability/batch/entropy"
+      "question": "越难抽到的金签，为什么反而让开奖没那么悬？",
+      "rel": "entropy/index.html",
+      "group": "information",
+      "source": "probability/entropy/index.html"
     },
     {
       "slug": "mutual-information",
-      "group": "information",
       "section": "15.2",
-      "title": "联合熵、条件熵与互信息",
-      "question": "知道硬币结果，消息还剩多少不确定性？",
-      "source": "probability/batch/mutual-information"
+      "title": "互信息",
+      "question": "一个人每次都把正反说颠倒，他的消息还有用吗？",
+      "rel": "mutual-information/index.html",
+      "group": "information",
+      "source": "probability/mutual-information/index.html"
     },
     {
       "slug": "kl-divergence",
-      "group": "information",
       "section": "15.3",
-      "title": "交叉熵与KL散度",
-      "question": "换一个方向算，信息代价为什么会不同？",
-      "source": "probability/batch/kl-divergence"
+      "title": "交叉熵与 KL 散度",
+      "question": "同样两枚硬币，为什么换个方向算就不同？",
+      "rel": "kl-divergence/index.html",
+      "group": "information",
+      "source": "probability/kl-divergence/index.html"
     },
     {
       "slug": "sample-variance-n-minus-1",
-      "group": "inference",
       "section": "16.2",
-      "title": "样本方差为什么除以n−1",
-      "question": "用这几个人的平均数算方差，为什么会偏小？",
-      "source": "probability/batch/sample-variance-n-minus-1"
+      "title": "样本方差",
+      "question": "用样本估计总体方差，为什么要除以 n − 1？",
+      "rel": "sample-variance-n-minus-1/index.html",
+      "group": "inference",
+      "source": "probability/sample-variance-n-minus-1/index.html"
     },
     {
       "slug": "maximum-likelihood",
-      "group": "inference",
       "section": "17.2",
-      "title": "最大似然估计",
-      "question": "已经看到几次正面，怎样反过来猜硬币？",
-      "source": "probability/batch/maximum-likelihood"
+      "title": "最大似然估计法",
+      "question": "已经抛出了 7 个正面，还能改什么？",
+      "rel": "maximum-likelihood/index.html",
+      "group": "inference",
+      "source": "probability/maximum-likelihood/index.html"
     },
     {
       "slug": "estimator-criteria-tank",
-      "group": "inference",
       "section": "17.3",
-      "title": "估计评价与猜上限",
-      "question": "只看到几个数，怎样猜出原来的上限？",
-      "source": "probability/batch/estimator-criteria-tank"
+      "title": "估计总体上限",
+      "question": "量了五根棒子，最长的那根离机器上限还差多少？",
+      "rel": "estimator-criteria-tank/index.html",
+      "group": "inference",
+      "source": "probability/estimator-criteria-tank/index.html"
     },
     {
       "slug": "confidence-interval",
-      "group": "inference",
       "section": "17.4",
       "title": "置信区间",
-      "question": "95%置信区间里的95%，指的是什么？",
-      "source": "probability/batch/confidence-interval"
+      "question": "95% 置信区间，这个 95% 到底在数谁？",
+      "rel": "confidence-interval/index.html",
+      "group": "inference",
+      "source": "probability/confidence-interval/index.html"
     },
     {
       "slug": "hypothesis-testing",
-      "group": "inference",
       "section": "18.1",
-      "title": "假设检验与p-hacking",
-      "question": "一轮显著和反复测试后挑一轮，有什么区别？",
-      "source": "probability/batch/hypothesis-testing"
+      "title": "双侧检验",
+      "question": "抛出 9 次正面，为什么连 1 次正面也要算？",
+      "rel": "hypothesis-testing/index.html",
+      "group": "inference",
+      "source": "probability/hypothesis-testing/index.html"
     },
     {
       "slug": "chi-square-independence",
-      "group": "inference",
       "section": "18.2",
       "title": "卡方独立性检验",
-      "question": "喝咖啡和加班，在这张调查表里有没有关联？",
-      "source": "probability/batch/chi-square-independence"
+      "question": "如果两件事独立，四格都该填一样多的人吗？",
+      "rel": "chi-square-independence/index.html",
+      "group": "inference",
+      "source": "probability/chi-square-independence/index.html"
     },
     {
       "slug": "one-way-anova",
-      "group": "inference",
       "section": "19.1",
-      "title": "方差分析ANOVA",
-      "question": "三个班的平均分不同，能认定教学方法有差别吗？",
-      "source": "probability/batch/one-way-anova"
+      "title": "方差分析",
+      "question": "三种肥料的效果真有差别，还是恰好有几块田收成好？",
+      "rel": "one-way-anova/index.html",
+      "group": "inference",
+      "source": "probability/one-way-anova/index.html"
     },
     {
       "slug": "linear-regression",
-      "group": "inference",
       "section": "19.2",
-      "title": "最小二乘法与线性回归",
-      "question": "自己调直线，能把六个误差的平方和压到多少？",
-      "source": "probability/batch/linear-regression"
-    },
-    {
-      "slug": "puzzle-broken-stick",
-      "group": "puzzles",
-      "section": "20.4A",
-      "title": "折木棍成三角形",
-      "question": "随机切两刀，三段能围成三角形的机会是多少？",
-      "source": "probability/batch/puzzle-broken-stick"
-    },
-    {
-      "slug": "puzzle-coupon-collector",
-      "group": "puzzles",
-      "section": "20.4B",
-      "title": "集齐盲盒卡片",
-      "question": "集齐5种等概率卡片，为什么平均要11盒多？",
-      "source": "probability/batch/puzzle-coupon-collector"
+      "title": "一元线性回归",
+      "question": "都穿过平均点，哪条直线猜得更准？",
+      "rel": "linear-regression/index.html",
+      "group": "inference",
+      "source": "probability/linear-regression/index.html"
     },
     {
       "slug": "puzzle-acute-triangle",
+      "section": "20.4",
+      "title": "圆周上的锐角三角形",
+      "question": "在圆周上随机选三个点，连成锐角三角形的概率是多少？",
+      "rel": "puzzle-acute-triangle/index.html",
       "group": "puzzles",
-      "section": "20.4C",
-      "title": "圆周三点成锐角",
-      "question": "圆周随机三点，连成锐角三角形的机会是多少？",
-      "source": "probability/batch/puzzle-acute-triangle"
+      "source": "probability/puzzle-acute-triangle/index.html"
+    },
+    {
+      "slug": "puzzle-broken-stick",
+      "section": "20.4",
+      "title": "折木棍",
+      "question": "最长一段正好 50 厘米，能围成三角形吗？",
+      "rel": "puzzle-broken-stick/index.html",
+      "group": "puzzles",
+      "source": "probability/puzzle-broken-stick/index.html"
+    },
+    {
+      "slug": "puzzle-coupon-collector",
+      "section": "20.4",
+      "title": "集齐卡片",
+      "question": "明明只差最后一种卡，怎么还得平均买 5 盒？",
+      "rel": "puzzle-coupon-collector/index.html",
+      "group": "puzzles",
+      "source": "probability/puzzle-coupon-collector/index.html"
     }
   ]
 }

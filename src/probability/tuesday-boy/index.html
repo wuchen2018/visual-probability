@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>多知道一个“星期二”，两个都是男孩的机会为什么会变？ — 概率论 3.6 星期二男孩</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#17354a;--muted:#486477;--line:#d7e2e7;--blue:#006d95;--green:#086954;--orange:#e05a00}
+body{margin:0;background:#f6f8f8;color:var(--ink);font:17px/1.75 "Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{width:min(1080px,93%);margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px 0 16px;border-bottom:1px solid #cddae0}
+header strong{display:flex;align-items:center;gap:9px;color:#0d405b;font-size:20px;white-space:nowrap}
+header strong svg{width:34px;height:34px}
+header span{font-size:14px;color:#435f71}
+h1,h2,h3,p{margin:0;text-wrap:pretty}
+h1{font-size:clamp(25px,2.9vw,36px);line-height:1.4;margin:26px 0 12px;letter-spacing:-.02em}
+.lead{font-size:18px;max-width:62em}
+.lab{display:grid;grid-template-columns:minmax(290px,33%) minmax(0,1fr);background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:22px 0}
+aside{background:#fff8e8;border-right:1px solid #ebcc90;padding:20px;display:flex;flex-direction:column;gap:14px}
+.tag{display:inline-block;white-space:nowrap;flex-shrink:0;font-size:14px;font-weight:700;border-radius:5px;padding:2px 9px;line-height:1.55}
+.tag.do{color:#754109;background:#ffedc0;border:1px solid #e5be74}
+.tag.see{color:white;background:#16634f;border:1px solid #16634f}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.btns{display:grid;gap:8px}
+.btns.row2{grid-template-columns:repeat(2,1fr)}
+.btns.row3{grid-template-columns:repeat(3,1fr)}
+.day-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+button{font:inherit;cursor:pointer;min-height:44px;border:1.5px solid #be862f;border-radius:10px;background:#fffdf6;color:var(--ink);font-size:15px;font-weight:600;padding:6px 8px;text-align:center;touch-action:manipulation}
+button[aria-pressed=true]{background:#86520e;border-color:#86520e;color:white}
+button:focus-visible{outline:3px solid #865003;outline-offset:2px}
+.day-grid button{min-height:42px;padding:4px 0;font-size:15px;border-radius:8px}
+.reset{min-height:36px;border:0;background:none;color:var(--blue);font-size:15px;padding:4px 2px}
+.reset:before{content:"↺ "}
+.ctrl-block{background:#fffdf6;border:1px solid #ebd7ac;border-radius:12px;padding:12px 13px;display:flex;flex-direction:column;gap:9px}
+.ctrl-title{font-size:15px;font-weight:700;line-height:1.55;color:#4f3108}
+.ctrl-sub{font-size:13.5px;color:#5d4a2a;line-height:1.55}
+.guess-hint{font-size:14px;color:#7a4a0c;background:#fff3d4;border-radius:8px;padding:7px 10px;line-height:1.6}
+.day-warn{font-size:13.5px;color:#8a3f00;background:#ffeed9;border-radius:8px;padding:6px 9px;line-height:1.5}
+.challenges{display:flex;flex-direction:column;gap:8px}
+.ch-card{background:#fffdf6;border:1px solid #e7d3a5;border-left:4px solid #c9923b;border-radius:8px;padding:9px 11px;font-size:14px;line-height:1.6}
+.ch-card.done{background:#eef8f4;border-color:#b8dfd0;border-left-color:#16634f}
+.ch-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:3px;flex-wrap:wrap}
+.ch-title{font-weight:700;color:#4f3108}
+.ch-card.done .ch-title{color:#104d3f}
+.ch-status{font-size:12px;font-weight:700;color:#8a5d1c;white-space:nowrap}
+.ch-card.done .ch-status{color:#16634f}
+.ch-feedback{margin-top:6px;padding-top:6px;border-top:1px dashed #b8dfd0;color:#143e36;font-size:13.5px;line-height:1.6}
+.view{padding:22px 26px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.out{background:#f0f8f4;border-left:4px solid #227259;border-radius:0 10px 10px 0;padding:13px 16px;line-height:1.75}
+.out .topline{justify-content:flex-start;gap:10px;margin-bottom:4px;flex-wrap:wrap}
+.out .q{font-weight:700;color:#104d3f}
+.reading{font-size:19px;font-weight:700;color:#115a49}
+.why{margin-top:6px;font-size:15.5px;color:#143e36;display:flex;flex-direction:column;gap:6px}
+.viz-box{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:#fbfdfd;display:flex;flex-direction:column;gap:12px}
+.count{font-size:16px;line-height:1.65;background:#eef6f4;border-radius:10px;padding:10px 13px;color:var(--ink)}
+.count b{color:#0d5b48;font-size:17px}
+.grid-key{font-size:14px;color:var(--muted);line-height:1.65}
+.board{display:grid;grid-template-columns:36px repeat(14,minmax(0,1fr));gap:2px;max-width:620px;width:100%}
+.board .hdr{font-size:11.5px;font-weight:600;color:var(--muted);text-align:center;line-height:1.15;align-self:center;user-select:none}
+.board .hdr.lb{color:#006d95}
+.board .hdr.lg{color:#a35112}
+.board .cell{min-height:0;padding:0;border:0;border-radius:3px;aspect-ratio:1;width:100%;display:block;position:relative}
+.board .cell.bb{background:#3d8fb5}
+.board .cell.bg{background:#ffd58b}
+.board .cell.gg{background:#e7ecee;box-shadow:inset 0 0 0 1px #cfd8dc}
+.board .cell.no{background:#ffffff;box-shadow:inset 0 0 0 1px #cfd8dc}
+.board .cell:hover{box-shadow:inset 0 0 0 2px #17354a}
+.board .cell.sel{outline:3px solid var(--orange);outline-offset:0;box-shadow:inset 0 0 0 2px #ffffff;z-index:3}
+.board .cell:focus-visible{outline:3px solid var(--orange);outline-offset:0;box-shadow:inset 0 0 0 2px #ffffff;z-index:4}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:14px;color:var(--muted);line-height:1.5}
+.legend-item{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:3px;flex-shrink:0}
+.cell-info{background:#fffaf0;border:1px solid #ead4a6;border-left:4px solid var(--orange);border-radius:0 10px 10px 0;padding:11px 14px;font-size:15px;line-height:1.65;color:#2c3e4c}
+.cell-info strong{color:#6e3a00}
+.cell-info p+p{margin-top:4px}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid #cbdedc;padding:16px 0 26px;margin-top:22px;color:#476070;font-size:14px;line-height:1.8}
+footer a{color:var(--blue)}
+@media(max-width:860px){
+  .lab{display:block}
+  aside{border-right:0;border-bottom:1px solid #ebcc90;padding:16px}
+  .view{padding:16px}
+  .lead{font-size:16px}
+  body{font-size:16px}
+}
+@media(max-width:520px){
+  header{display:block}
+  header span{display:block;margin-top:4px}
+  .view{padding:12px}
+  .viz-box{padding:12px 10px}
+  .reading{font-size:17px}
+  .kb-tip{display:none}
+  .board{grid-template-columns:24px repeat(14,minmax(0,1fr));gap:1px}
+  .board .hdr{font-size:10px;line-height:1.08;padding:1px 0}
+  .board .cell{border-radius:2px}
+  .board .cell.sel{outline-width:2px;box-shadow:inset 0 0 0 1.5px #ffffff}
+  .day-grid{gap:4px}
+  .day-grid button{min-height:40px;font-size:14px}
+}
+</style>
+
+<style>
+.wc-extra{margin:20px auto;padding:22px;background:#fff8e8;border-radius:14px;border:1px solid #e7d7b8}
+.wc-extra p{margin:9px 0}.wc-extra button{color:white;background:#00678a;border:0;border-radius:9px;padding:10px 18px;font:inherit;font-weight:bold;cursor:pointer}
+.wc-extra #trialFeedback:not(:empty){background:#e2f4ec;color:#0b5143;padding:12px 15px}
+.wc-reading{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 18px;margin:10px 0 17px;padding:0 0 0 12px;border-left:3px solid #72aa99;color:#3c5967;font:400 15px/1.75 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;text-align:left}
+.wc-reading a{color:#006486;text-underline-offset:3px;text-decoration:underline;font-weight:600}
+.wc-reading a:focus-visible,.wc-more a:focus-visible{outline:3px solid #b96709;outline-offset:2px}
+.wc-more{display:block;max-width:1180px;width:92%;margin:24px auto;padding:14px 0;border-top:1px solid #cbdedc;font:16px/1.7 system-ui,sans-serif}
+.wc-more a{color:#006486;text-decoration:underline;text-underline-offset:4px}
+</style>
+</head>
+<body>
+<header>
+  <strong>
+    <svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#006d95"/><path d="M6 10q7-2 12 2 5-4 12-2v16q-7-2-12 2-5-4-12-2Z" fill="#f7fcff"/><path d="M18 12v16" stroke="#006d95" stroke-width="2"/><path d="M23 6v12l3-2 3 2V6" fill="#ffc060"/></svg>
+    武辰
+  </strong>
+  <span>概率论 · 3.6 星期二男孩</span>
+<a style="font-size:16px;color:#006683;white-space:nowrap" href="../index.html">实验目录</a></header>
+<main>
+  <h1 id="start">多知道一个“星期二”，两个都是男孩的机会为什么会变？</h1><div class="wc-reading"><span>建议先读《大白话概率论》第 3.6 节，再来做这个实验。</span></div>
+  <p class="lead">一家有两个孩子。你去问居委会大妈，大妈翻了翻户口本，说这家至少有一个男孩。书里算过，这时两个孩子都是男孩的机会是 1/3。可要是大妈说的是“这家至少有一个星期二出生的男孩”，书里算出来是 13/27，约 48%。多知道一个看起来没用的“星期二”，机会怎么就变了？这里的算法有个前提：先把所有有两个孩子的家庭都列出来，大妈那句话对哪些家庭成立，就只留下哪些家庭，再看留下的家庭里两个都是男孩的占几成。要是换一种说法，比如大妈随手挑一个孩子，告诉你这个孩子是男孩，答案就会变成 1/2。下面每个格子是一种家庭，你来点点看、调调看。</p>
+
+  <section class="lab" aria-label="星期二男孩互动实验">
+    <aside>
+      <div class="topline">
+        <span class="tag do">你可以操作</span>
+        <button class="reset" id="reset" type="button">重来</button>
+      </div>
+
+      <div class="guess-hint" id="guess-hint" hidden></div>
+
+      <div class="ctrl-block">
+        <div class="ctrl-title">大妈说“至少有一个男孩生在选中的这几天里”</div>
+        <p class="ctrl-sub" id="day-summary">可以多选，至少留一天。现在选了：星期二（共 1 天）。</p>
+        <div class="day-grid" id="day-grid" role="group" aria-label="选择星期"></div>
+        <div class="btns row2">
+          <button type="button" id="select-all">七天全选</button>
+          <button type="button" id="select-tue">只选星期二</button>
+        </div>
+        <div class="day-warn" id="day-warn" hidden>至少要留一天。如果想去掉当前这一天，请先多选一天再取消它。</div>
+      </div>
+
+      <div class="challenges" aria-label="动手挑战">
+        <div class="ch-card" id="ch1">
+          <div class="ch-head">
+            <span class="ch-title">挑战一：找出被数了两次的那一格</span>
+            <span class="ch-status" id="ch1-status">待完成</span>
+          </div>
+          <p>只选星期二时，符合的格子是一个十字（“男二”那一行加那一列）：横行有 14 格，竖列也有 14 格，加起来是 28 格，可这个十字只有 27 格。</p>
+          <p style="margin-top:4px">点一点格子，找出那个横着数时数了一次、竖着数时又数了一次的格子。</p>
+          <div class="ch-feedback" id="ch1-fb" hidden></div>
+        </div>
+
+        <div class="ch-card" id="ch2">
+          <div class="ch-head">
+            <span class="ch-title">挑战二：让机会正好变回 1/3</span>
+            <span class="ch-status" id="ch2-status">待完成</span>
+          </div>
+          <p>调整上面选中的星期，让“两个都是男孩”的机会正好变回 1/3。</p>
+          <div class="ch-feedback" id="ch2-fb" hidden></div>
+        </div>
+
+        <div class="ch-card" id="ch3">
+          <div class="ch-head">
+            <span class="ch-title">挑战三：让机会尽量接近 1/2</span>
+            <span class="ch-status" id="ch3-status">待完成</span>
+          </div>
+          <p>多试几种选中的天数，看看怎么选能让“两个都是男孩”的机会尽量接近 1/2。</p>
+          <div class="ch-feedback" id="ch3-fb" hidden></div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="view">
+      <div class="out" aria-live="polite">
+        <div class="topline">
+          <span class="tag see">结果</span>
+          <span class="q">符合大妈的话时，两个孩子都是男孩的机会是多少？</span>
+        </div>
+        <div class="reading" id="reading"></div>
+        <div class="why" id="why"></div>
+      </div>
+
+      <div class="viz-box">
+        <p class="count" id="count"></p>
+        <p class="grid-key">每一行是老大，每一列是老二。一个孩子有男、女 2 种性别和一周 7 天，合起来是 2 × 7 = 14 种情况（比如“男二”是星期二出生的男孩，“女五”是星期五出生的女孩），所以一共有 14 × 14 = 196 格，每格代表一种同样可能的家庭。点任意一格可以看详情<span class="kb-tip">，也可以用键盘方向键移动</span>。</p>
+        <div class="board" id="board" role="grid" aria-label="14乘14家庭格子图"></div>
+        <div class="legend" aria-label="图例">
+          <span class="legend-item"><i style="background:#3d8fb5"></i>两个都是男孩</span>
+          <span class="legend-item"><i style="background:#ffd58b"></i>一男一女</span>
+          <span class="legend-item"><i style="background:#e7ecee;border:1px solid #cfd8dc"></i>两个女孩</span>
+          <span class="legend-item"><i style="background:#ffffff;border:1px solid #cfd8dc"></i>不符合大妈的话</span>
+          <span class="legend-item"><i style="background:#fffaf0;border:2px solid #e05a00"></i>当前选中格</span>
+        </div>
+        <div class="cell-info" id="cell-info" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div>《大白话概率论》 · 第 3 章　3.6 星期二男孩问题 · 纸书第 95 页起<br>本节暂未提供公开样章。</div>
+  <a href="#start">回到开头 ↑</a>
+</footer>
+
+<script>
+(() => {
+  'use strict';
+  const DAYS = ['一', '二', '三', '四', '五', '六', '日'];
+  const $ = id => document.getElementById(id);
+
+  let selectedDays = new Set([1]); // 初始只选星期二 (索引 1)
+  let selectedCell = null; // { r, c } 或 null
+  let guess = null;
+  let hasChangedDays = false;
+  let ch1Done = false;
+  let ch2Done = false;
+  let ch3Done = false;
+  let warnTimer = null;
+
+  const shortLabel = idx => (idx < 7 ? '男' : '女') + DAYS[idx % 7];
+  const fullChild = idx => '星期' + DAYS[idx % 7] + '出生的' + (idx < 7 ? '男孩' : '女孩');
+  const isTueOnly = () => selectedDays.size === 1 && selectedDays.has(1);
+
+  function cellFits(r, c) {
+    const elderBoyHit = r < 7 && selectedDays.has(r);
+    const youngerBoyHit = c < 7 && selectedDays.has(c);
+    return elderBoyHit || youngerBoyHit;
+  }
+
+  function formatSelectedDays() {
+    const list = [];
+    for (let d = 0; d < 7; d++) {
+      if (selectedDays.has(d)) list.push('星期' + DAYS[d]);
+    }
+    if (list.length === 7) return '星期一到星期日（共 7 天）';
+    return list.join('、') + '（共 ' + list.length + ' 天）';
+  }
+
+  function buildDayButtons() {
+    const wrap = $('day-grid');
+    wrap.innerHTML = '';
+    for (let d = 0; d < 7; d++) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = DAYS[d];
+      btn.dataset.day = String(d);
+      btn.setAttribute('aria-label', '星期' + DAYS[d]);
+      btn.setAttribute('aria-pressed', String(selectedDays.has(d)));
+      btn.addEventListener('click', () => toggleDay(d));
+      wrap.appendChild(btn);
+    }
+  }
+
+  function buildBoard() {
+    const board = $('board');
+    board.innerHTML = '';
+    const corner = document.createElement('div');
+    corner.className = 'hdr';
+    corner.setAttribute('aria-hidden', 'true');
+    board.appendChild(corner);
+
+    for (let c = 0; c < 14; c++) {
+      const h = document.createElement('div');
+      h.className = 'hdr ' + (c < 7 ? 'lb' : 'lg');
+      h.textContent = shortLabel(c);
+      board.appendChild(h);
+    }
+
+    for (let r = 0; r < 14; r++) {
+      const rh = document.createElement('div');
+      rh.className = 'hdr ' + (r < 7 ? 'lb' : 'lg');
+      rh.textContent = shortLabel(r);
+      board.appendChild(rh);
+
+      for (let c = 0; c < 14; c++) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cell';
+        btn.dataset.r = String(r);
+        btn.dataset.c = String(c);
+        btn.title = '老大' + shortLabel(r) + '，老二' + shortLabel(c);
+        btn.setAttribute('aria-label', '老大' + fullChild(r) + '，老二' + fullChild(c));
+        btn.addEventListener('click', () => selectCell(r, c, false));
+        btn.addEventListener('keydown', e => handleCellKey(e, r, c));
+        board.appendChild(btn);
+      }
+    }
+  }
+
+  function handleCellKey(e, r, c) {
+    let nr = r, nc = c;
+    if (e.key === 'ArrowUp') nr = Math.max(0, r - 1);
+    else if (e.key === 'ArrowDown') nr = Math.min(13, r + 1);
+    else if (e.key === 'ArrowLeft') nc = Math.max(0, c - 1);
+    else if (e.key === 'ArrowRight') nc = Math.min(13, c + 1);
+    else return;
+    e.preventDefault();
+    selectCell(nr, nc, true);
+  }
+
+  function selectCell(r, c, focusBtn) {
+    selectedCell = { r, c };
+    if (isTueOnly() && r === 1 && c === 1) {
+      ch1Done = true;
+    }
+    render();
+    if (focusBtn) {
+      const btn = $('board').querySelector('button.cell[data-r="' + r + '"][data-c="' + c + '"]');
+      if (btn) btn.focus();
+    }
+  }
+
+  function showDayWarn() {
+    const el = $('day-warn');
+    el.hidden = false;
+    if (warnTimer) clearTimeout(warnTimer);
+    warnTimer = setTimeout(() => { el.hidden = true; }, 3500);
+  }
+
+  function toggleDay(d) {
+    if (selectedDays.has(d)) {
+      if (selectedDays.size === 1) {
+        showDayWarn();
+        return;
+      }
+      selectedDays.delete(d);
+    } else {
+      selectedDays.add(d);
+    }
+    $('day-warn').hidden = true;
+    hasChangedDays = true;
+    checkDayChallenges();
+    render();
+  }
+
+  function selectAllDays() {
+    for (let d = 0; d < 7; d++) selectedDays.add(d);
+    $('day-warn').hidden = true;
+    hasChangedDays = true;
+    checkDayChallenges();
+    render();
+  }
+
+  function selectTueOnly() {
+    const alreadyTue = isTueOnly();
+    selectedDays = new Set([1]);
+    $('day-warn').hidden = true;
+    if (!alreadyTue) hasChangedDays = true;
+    checkDayChallenges();
+    render();
+  }
+
+  function checkDayChallenges() {
+    if (selectedDays.size === 7) ch2Done = true;
+    if (hasChangedDays && selectedDays.size === 1) ch3Done = true;
+  }
+
+  function renderGuess() {
+    const btns = document.querySelectorAll('.guess-btn');
+    btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.guess === guess)));
+    const hint = $('guess-hint');
+    if (!guess) {
+      hint.hidden = true;
+      hint.textContent = '';
+      return;
+    }
+    hint.hidden = false;
+    if (selectedDays.size === 7) {
+      if (guess === '1/3') {
+        hint.textContent = '你刚才猜的是 1/3。现在七天都选上了，符合的 147 格里有 49 格是两个男孩，正好是 1/3，和你猜的一致。';
+      } else {
+        hint.textContent = '你刚才猜的是 ' + guess + '。现在七天都选上了，符合的 147 格里有 49 格是两个男孩，实际机会是 1/3（约 33.3%）。';
+      }
+    } else {
+      hint.textContent = '已记下你猜的 ' + guess + '。现在先不判对错，等你把下面七天都选上（直接点“七天全选”或逐个点亮都可以），再来对照结果。';
+    }
+  }
+
+  function renderCellInfo() {
+    const box = $('cell-info');
+    if (!selectedCell) {
+      box.innerHTML = '<p><strong>还没有选中格子。</strong>点上面任意一格，这里会告诉你这一家两个孩子是什么情况、符不符合大妈的话，以及它算进分子还是只算进分母。</p>';
+      return;
+    }
+    const { r, c } = selectedCell;
+    const elderBoy = r < 7;
+    const youngerBoy = c < 7;
+    const elderHit = elderBoy && selectedDays.has(r);
+    const youngerHit = youngerBoy && selectedDays.has(c);
+    const fits = elderHit || youngerHit;
+
+    let line1 = '<strong>当前选中格：</strong>老大是' + fullChild(r) + '，老二是' + fullChild(c) + '。';
+    let line2 = '';
+    let line3 = '';
+
+    if (!elderBoy && !youngerBoy) {
+      line2 = '这一家两个都是女孩，不符合大妈的话，所以分子和分母都不算这一格。';
+    } else if (!fits) {
+      line2 = '这一家虽然有男孩，但没有男孩生在选中的日子里，不符合大妈的话，所以分子和分母都不算这一格。';
+    } else {
+      let whoHit = '';
+      if (elderHit && youngerHit) whoHit = '老大和老二都生在选中的日子里';
+      else if (elderHit) whoHit = '老大是生在选中日子里的男孩';
+      else whoHit = '老二是生在选中日子里的男孩';
+
+      if (elderBoy && youngerBoy) {
+        line2 = '这一家符合大妈的话（' + whoHit + '），而且两个孩子都是男孩，所以它同时算进分子（两个都是男孩）和分母（符合大妈的话）。';
+      } else {
+        line2 = '这一家符合大妈的话（' + whoHit + '），但这一家是一男一女，所以它只算进分母（符合大妈的话），不算进分子。';
+      }
+    }
+
+    if (isTueOnly() && r === 1 && c === 1) {
+      line3 = '这一格同时在“男二”那一行和“男二”那一列上，横着数和竖着数都会数到它，所以被数了两次。';
+    } else if (isTueOnly() && fits && !ch1Done) {
+      line3 = '这一格在“男二”的十字里，但只在横行或只在竖列上，只被数了一次。可以继续找横竖交叉的那一格。';
+    }
+
+    box.innerHTML = '<p>' + line1 + '</p><p>' + line2 + '</p>' + (line3 ? '<p>' + line3 + '</p>' : '');
+  }
+
+  function renderChallenges() {
+    const c1 = $('ch1'), s1 = $('ch1-status'), f1 = $('ch1-fb');
+    c1.classList.toggle('done', ch1Done);
+    if (ch1Done) {
+      s1.textContent = '已完成 ✓';
+      f1.hidden = false;
+      f1.textContent = '就是这一格：老大和老二都是星期二出生的男孩。横着数那一行时数了它，竖着数那一列时又数了它，所以 14 + 14 要减 1，是 27 格。两个都是男孩的格子里也一样，7 + 7 − 1 = 13 格。';
+    } else if (!isTueOnly()) {
+      s1.textContent = '回到只选星期二再找';
+      f1.hidden = true;
+    } else {
+      s1.textContent = '待完成';
+      f1.hidden = true;
+    }
+
+    const c2 = $('ch2'), s2 = $('ch2-status'), f2 = $('ch2-fb');
+    c2.classList.toggle('done', ch2Done);
+    if (ch2Done) {
+      s2.textContent = '已完成 ✓';
+      f2.hidden = false;
+      f2.textContent = '七天全选，等于大妈不提星期几，只说至少一个男孩。机会回到 1/3。';
+    } else {
+      s2.textContent = '待完成';
+      f2.hidden = true;
+    }
+
+    const c3 = $('ch3'), s3 = $('ch3-status'), f3 = $('ch3-fb');
+    c3.classList.toggle('done', ch3Done);
+    if (ch3Done) {
+      s3.textContent = '已完成 ✓';
+      f3.hidden = false;
+      f3.textContent = '选的天越少，条件越稀有，机会越接近 1/2。书里说，条件稀有到几乎能指定是哪一个孩子时，另一个孩子是男是女就回到一半一半。';
+    } else {
+      s3.textContent = '待完成';
+      f3.hidden = true;
+    }
+  }
+
+  function render() {
+    const k = selectedDays.size;
+    const dayBtns = $('day-grid').querySelectorAll('button');
+    dayBtns.forEach(btn => {
+      const d = Number(btn.dataset.day);
+      btn.setAttribute('aria-pressed', String(selectedDays.has(d)));
+    });
+    $('select-all').setAttribute('aria-pressed', String(k === 7));
+    $('select-tue').setAttribute('aria-pressed', String(isTueOnly()));
+    $('day-summary').textContent = '可以多选，至少留一天。现在选了：' + formatSelectedDays() + '。';
+
+    let N = 0;
+    let BG = 0;
+    const cells = $('board').querySelectorAll('button.cell');
+    cells.forEach(btn => {
+      const r = Number(btn.dataset.r);
+      const c = Number(btn.dataset.c);
+      const fits = cellFits(r, c);
+      let cls = 'cell ';
+      if (r >= 7 && c >= 7) {
+        cls += 'gg';
+      } else if (!fits) {
+        cls += 'no';
+      } else if (r < 7 && c < 7) {
+        cls += 'bb';
+        N++;
+      } else {
+        cls += 'bg';
+        BG++;
+      }
+      if (selectedCell && selectedCell.r === r && selectedCell.c === c) {
+        cls += ' sel';
+      }
+      btn.className = cls;
+    });
+
+    const D = N + BG;
+    const pct = (N / D * 100).toFixed(1);
+
+    $('count').innerHTML =
+      '符合大妈的话的有 <b>' + D + '</b> 格：两个都是男孩 <b>' + N + '</b> 格，一男一女 <b>' + BG + '</b> 格。' +
+      '两个都是男孩的机会 = <b>' + N + '/' + D + ' ≈ ' + pct + '%</b>。';
+
+    if (k === 7) {
+      $('reading').textContent = '选了 7 天：符合的有 147 格，两个都是男孩 49 格，机会 49/147 = 1/3 ≈ 33.3%。';
+      $('why').innerHTML =
+        '<p>七天全选，等于大妈不提星期几，只说“至少有一个男孩”。全部 196 格里去掉两个女孩的 49 格，剩下的 147 格里，一男一女有 98 格，正好是两个男孩 49 格的 2 倍，所以机会回到 1/3。</p>';
+    } else {
+      $('reading').textContent = '选了 ' + k + ' 天：符合的有 ' + D + ' 格，两个都是男孩 ' + N + ' 格，机会 ' + N + '/' + D + ' ≈ ' + pct + '%。';
+      let extra = '';
+      if (k === 2 || k === 3) {
+        extra = '<p>现在选了 ' + k + ' 天，机会是 ' + pct + '%。如果你想把机会拉得更接近 1/2，可以再少选几天试试。</p>';
+      } else if (k >= 4 && k <= 6) {
+        extra = '<p>现在选了 ' + k + ' 天，机会是 ' + pct + '%。再少选几天试试，看看机会会往哪边走。</p>';
+      }
+      $('why').innerHTML =
+        '<p>不看星期几时，全部 196 格里有两个男孩 49 格、一男一女 98 格，一男一女本来是两个男孩的 2 倍（所以机会是 1/3）。可是只保留有男孩生在选中这 ' + k + ' 天的家庭以后，两个男孩的家庭有两个孩子、各自都有机会碰上这 ' + k + ' 天，而一男一女的家庭只有那一个男孩能碰上；所以剩下的格子变成了 ' + BG + ' 格比 ' + N + ' 格，一男一女原本 2 倍的优势被拉近了，两个都是男孩的机会也就高于 1/3。</p>' +
+        extra;
+    }
+
+    renderGuess();
+    renderCellInfo();
+    renderChallenges();
+  }
+
+  function resetAll() {
+    selectedDays = new Set([1]);
+    selectedCell = null;
+    guess = null;
+    hasChangedDays = false;
+    ch1Done = false;
+    ch2Done = false;
+    ch3Done = false;
+    $('day-warn').hidden = true;
+    render();
+  }
+
+  document.querySelectorAll('.guess-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      guess = btn.dataset.guess;
+      renderGuess();
+    });
+  });
+
+  $('select-all').addEventListener('click', selectAllDays);
+  $('select-tue').addEventListener('click', selectTueOnly);
+  $('reset').addEventListener('click', resetAll);
+
+  buildDayButtons();
+  buildBoard();
+  render();
+})();
+</script>
+<!-- wc-feedback:begin --><script data-wc-feedback-bootstrap>(function(){if(location.protocol!=="https:"||!["https://wuchen2018.github.io","https://wuchen2018.pages.dev"].includes(location.origin))return;var s=document.createElement("script");s.src="https://wuchen2018.pages.dev/feedback/widget.js?v=5546016625b88ba4";s.dataset.feedback="{\"origins\":[\"https://wuchen2018.github.io\",\"https://wuchen2018.pages.dev\"],\"api\":\"https://wuchen2018.pages.dev/api/feedback\",\"targets\":[{\"content_id\":\"probability:tuesday-boy\",\"version\":\"77e262ff135ef0b2\",\"title\":\"大白话概率论｜3.6 星期二男孩\",\"kind\":\"interactive\",\"source_url\":\"https://wuchen2018.pages.dev/readers/probability/tuesday-boy/\"}]}";document.body.appendChild(s);})();</script><!-- wc-feedback:end --></body>
+</html>
