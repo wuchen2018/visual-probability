@@ -1,0 +1,75 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>23 个人里，至少有两个人生日相同的概率怎么就过半了？ · 武辰</title>
+<style>
+
+*{box-sizing:border-box}body{margin:0;color:#173949;background:#f7f9f7;font:18px/1.72 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1210px;padding:0 26px 46px;margin:auto}header,.between{display:flex;justify-content:space-between;align-items:center;gap:10px}header{border-bottom:1px solid #c9dbd9;padding:18px 0;color:#365462;font-size:16px}a{color:#07688a;text-underline-offset:4px}header a{white-space:nowrap}.mark,h2{display:inline-block;border-radius:5px;padding:2px 9px;background:#116857;color:white;font-size:17px}h2{margin:0}.mark{margin-right:10px}h1{font-size:clamp(26px,3vw,38px);line-height:1.35;margin:25px 0 8px;letter-spacing:-.02em}p{margin:.65em 0}p:last-child{margin-bottom:0}.lead{max-width:58em;font-size:19px;margin:15px 0 22px}.ref,small,.small{color:#486270;font-size:16px;line-height:1.6}.grid{display:grid;grid-template-columns:46% 54%;border:1px solid #ccdcdb;border-radius:15px;overflow:hidden;background:white}section{padding:23px;min-width:0}.ops{background:#fff6df;border-right:1px solid #eed9ad}.ops h2{background:#ffebba;color:#854100;border:1px solid #eabe6a}button,input{font:inherit;cursor:pointer;accent-color:#006c90}button{padding:8px 13px;line-height:1.45;min-height:44px;border-radius:8px;border:1.5px solid #b7771b;background:white;color:#065b78;font-weight:bold;transition:background .12s}button:hover{box-shadow:inset 0 0 0 1px #057091}button[aria-pressed=true],button.primary{background:#006b8c;color:white;border-color:#006b8c}button:focus-visible,input:focus-visible{outline:3px solid #115ea2;outline-offset:3px}button.reset{border:0;background:none;padding:0 5px;font-size:16px}.options{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.options button{flex:1}input[type=range]{width:100%;margin:6px 0 0;height:32px}label{font-weight:bold}h3{font-size:18px;margin:15px 0 6px}.answer{background:#e6f5ef;color:#0b5948;padding:13px 16px;border-left:4px solid #178467;font-weight:700;font-size:20px;line-height:1.55;margin:12px 0}.readout{background:#fff;border:1px solid #e2cdac;border-radius:8px;padding:12px 14px;margin:12px 0}.card{background:#f1f6f7;padding:12px 15px;border-radius:9px;margin:13px 0}.card p:first-child,.readout p:first-child{margin-top:0}table{width:100%;border-collapse:collapse;text-align:center;font-size:17px}th,td{border-bottom:1px solid #cededc;padding:7px 4px}th{font-weight:600}tr.now{background:#e4f6f0;color:#115b48}details{font-size:16px;margin-top:14px;color:#375766}summary{color:#086788;cursor:pointer;font-weight:bold}details[open] summary{margin-bottom:8px}
+@media(max-width:850px){main{padding:0 14px 30px}header{font-size:14px}body,.lead{font-size:17px}.grid{display:block}section{padding:16px}.ops{border-right:none;border-bottom:1px solid #eed9ad}.answer{font-size:18px}button{font-size:16px;padding:7px 9px}.mark{display:none}table{font-size:15px}h1{margin-top:18px}}
+
+.track{position:relative;height:15px;margin:9px 0 3px;background:#e1e9e8;border-radius:3px}.track:after{content:'';position:absolute;left:50%;top:-3px;bottom:-3px;border-left:2px dashed #566570}.track div{height:100%;min-width:1px;background:var(--c)}#pairs{width:100%;height:236px;display:block;margin:6px 0}#quick button{white-space:nowrap;padding:7px 3px}.between b{white-space:nowrap}#answer{margin:12px 0 3px}.row{border-left:4px solid transparent;border-radius:5px;padding:10px 12px 12px;margin:4px 0}.row b{font-size:22px;color:var(--c)}.row.chosen{border-color:var(--c);background:#eff6f6;font-weight:700}.ops #hint{min-height:1.72em}#count{font-weight:600}#count b{color:#006b8c}.lead strong{color:#104e64}#why{font-size:18px;font-weight:500}#mode button{padding:7px 3px}#mode button:nth-child(2)[aria-pressed=true]{background:#126953;border-color:#126953}#sim{margin:5px 0}#freq b{color:#0b5948}
+</style><body><main><header><b><span class="mark">武</span>武辰　·　概率论　14.1 生日问题</b><a href="../index.html">实验目录</a></header>
+<h1>23 个人里，至少有两个人生日相同的概率怎么就过半了？</h1>
+<div class="ref">建议先读《大白话概率论》第 14.1 节，再来做这个实验。</div>
+<div class="lead"><p>假如你们班一共 23 个人，你会不会想，<strong>“一年有 365 天，另外 22 个人里，有人跟我同一天过生日的概率，怎么可能有一半？”</strong></p>
+<p>你的直觉没错。有人跟你同一天过生日的概率只有 5.86%。为什么我们会觉得“超过一半”很反直觉？因为我们很容易把自己代入这道题，无意中多加了一个条件——<strong>生日相同的两个人里，得有一个是我。</strong></p>
+<p>原题可没这个要求。假如小李和小王都在 5 月 1 日过生日，哪怕全班没人跟你同一天过生日，班里也已经有两个人生日相同了。</p></div>
+<div class="grid"><section class="ops"><div class="between"><h2>你可以操作</h2><button type="button" class="reset" id="reset">↻ 重来</button></div><p id="hint"></p>
+<div class="options" id="mode" role="group" aria-label="比较谁的生日"><button>只和我比</button><button>全班两两比较</button></div>
+<div class="readout">
+<div id="count"></div>
+<svg id="pairs" viewBox="0 0 360 254" role="img"></svg>
+<div class="small">每个点代表一个人。我们每比较两个人的生日，就在他俩之间画一条线，无论他俩的生日是否相同。</div></div>
+<label for="n">全班人数（包括你）　<span id="num"></span></label>
+<input type="range" id="n" min="2" max="60" value="23">
+<div class="options" id="quick"><button>2 人</button><button>3 人</button><button>23 人</button><button>30 人</button><button>50 人</button></div>
+<p class="small">假设一年有 365 天，每个人的生日相互独立，落在每一天的可能性都一样。我们只看月和日。</p></section>
+<section class="output"><h2>结果</h2><span id="current" class="small"></span><div id="answer" aria-live="polite"></div><div class="small" style="text-align:center">虚线表示 50%</div>
+<div id="why" class="answer"></div>
+<details><summary>这两个概率是怎么算的？</summary><div id="math"></div></details>
+<div class="card"><b>模拟 1,000 个班，看看两种问法差多少</b><p>程序给每个班的每个人随机安排一个生日，再把每个班的第一位同学当作你。程序先找出至少有两个人生日相同的班，再数一数，你能在其中多少个班里找到跟你同一天过生日的同学。</p><button class="primary" id="sim">模拟 1,000 个班</button><div id="freq" aria-live="polite"></div></div></section></div></main>
+<script>'use strict';
+const $=id=>document.getElementById(id);
+function pick(id,i){[...$(id).querySelectorAll('button')].forEach((b,j)=>b.setAttribute('aria-pressed',i===j))}
+const n=$('n'),presets=[2,3,23,30,50],pc=p=>(p*100).toFixed(2)+'%';
+let all=false;
+function draw(a){
+ const li=Math.round(a/3),wang=a-li,pts=Array.from({length:a},(_,i)=>[180+103*Math.sin(2*Math.PI*i/a),132-103*Math.cos(2*Math.PI*i/a)]);
+ const line=(i,j)=>'<line x1="'+pts[i][0]+'" y1="'+pts[i][1]+'" x2="'+pts[j][0]+'" y2="'+pts[j][1]+'"/>';
+ let extra='',mine='';
+ for(let j=1;j<a;j++){
+  mine+=line(0,j);
+  if(all)for(let i=1;i<j;i++)if(i!==li||j!==wang)extra+=line(i,j);
+ }
+ let svg='<g stroke="#178365" stroke-width="'+(a>35?0.55:1.2)+'" stroke-opacity="'+(a>35 ? .14 : a>12 ? .29 : .55)+'">'+extra+'</g><g stroke="#006b8c" stroke-width="'+(a>35 ? .9 : 1.6)+'" stroke-opacity=".79">'+mine+'</g>';
+ if(all&&a>2)svg+='<g stroke="#08724c" stroke-width="3.5">'+line(li,wang)+'</g>';
+ pts.forEach(([x,y],i)=>{
+  const label=i===0?'你':i===li?'小李':i===wang?'小王':'';
+  const color=i===0?'#006b8c':all?'#126953':'#425866';
+  svg+='<circle cx="'+x+'" cy="'+y+'" r="'+(label?6:a>35?3.6:5)+'" fill="'+color+'" stroke="white" stroke-width="1"/>';
+  if(label){
+   const mid=i===0||a===2;
+   svg+='<text x="'+(mid?x:x+(i===li?13:-13))+'" y="'+(i===0?16:a===2?253:y+6)+'" text-anchor="'+(mid?'middle':i===li?'start':'end')+'" font-weight="bold" fill="'+color+'">'+label+'</text>';
+  }
+ });
+ $('pairs').innerHTML=svg;
+ $('pairs').setAttribute('aria-label',$('count').innerText);
+}
+function render(){
+ const a=+n.value,b=a-1,t=a*b/2;
+ $('num').textContent=a+' 人';pick('quick',presets.indexOf(a));pick('mode',+all);
+ const you=1-(364/365)**b;let none=1;
+ for(let i=1;i<a;i++)none*=1-i/365;
+ const any=1-none;
+ $('hint').textContent=a===2?'换两种问法试试。班里只有你和小李，能比较的有几对？':all?'点“只和我比”，看看哪些线消失了。':'点“全班两两比较”，看看图上多了多少条线。';
+ $('count').innerHTML=a===2?'你和小李，一共只有 <b>1 对</b>。':all?'全班共 <b style="color:#126953">'+t+' 对</b>（'+b+' 条蓝线，'+(t-b)+' 条绿线）。':'你和其余 '+b+' 位同学一一比较，共 <b>'+b+' 对</b>。';
+ draw(a);
+ $('current').textContent=a===23?'　全班 23 人，带底色的是你选的问法。':'　现在全班有 '+a+' 人。点“23 人”回到原题。';
+ $('answer').innerHTML=[['至少有一位同学跟你同一天过生日',you,'#006b8c'],['全班至少有两个人同一天过生日',any,'#126953']].map(([s,p,color],i)=>'<div class="row'+(i===+all?' chosen':'')+'" style="--c:'+color+'"><div class="between"><span>'+s+'</span><b>'+pc(p)+'</b></div><div class="track"><div style="width:'+100*p+'%"></div></div></div>').join('');
+ $('why').innerHTML=a===2?'全班只有你和小李。两种问法问的都是你俩的生日是否相同，所以概率一样。':all?'小李和小王之间多了一条绿线。'+(a>3?'除了你，班里还有 '+b+' 位同学。他们两两比较，图上一共多了 <b>'+(t-b)+' 条绿线</b>。':'')+'这 '+t+' 对里，只要有一对生日相同，就满足了原题的要求。'+(a===23?'所以，即使有人跟你同一天过生日的概率只有 5.86%，全班至少两个人生日相同的概率也有 50.73%。':''):'你跟小李之间有一条蓝线，跟小王之间也有一条。小李和小王之间却没有连线，因为你只拿自己的生日跟同学比，漏掉了他俩这一对。';
+ $('math').innerHTML='<p>先看你。每位同学都有 364 天可以避开你的生日。'+b+' 位同学都和你生日不同的概率是 (364 ÷ 365) 的 '+b+' 次方。用 1 减去这个概率，就得到 '+pc(you)+'。</p><p>再看全班。第一个人的生日随便哪天都行。第二个人要避开一天，有 364 天可以选。'+(a>2?'如果前两个人的生日不同，第三个人就得避开两天。以此类推，最后一个人还剩 '+(366-a)+' 天可以选。':'')+'把每一步可选的天数除以 365，再把这些概率相乘，得到全班生日都不同的概率 '+pc(none)+'。用 1 减去它，得到 '+pc(any)+'。</p>';
+}
+n.oninput=()=>{$('freq').textContent='';render()};
+[...$('quick').children].forEach((btn,i)=>btn.onclick=()=>{n.value=presets[i];n.oninput()});
+[...$('mode').children].forEach((btn,i)=>btn.onclick=()=>{all=!!i;render()});
+$('reset').onclick=()=>{all=false;n.value=23;n.oninput();document.querySelector('details').open=false};
+$('sim').onclick=()=>{let a=0,y=0;for(let i=0;i<1000;i++){const dates=Array.from({length:+n.value},()=>Math.floor(Math.random()*365));if(new Set(dates).size<dates.length)a++;if(dates.slice(1).includes(dates[0]))y++}
+$('freq').innerHTML='<p>这次模拟了 1,000 个班，每班 '+n.value+' 人。</p><p>有 <b>'+a+' 个班</b>至少有两个人生日相同。</p>'+(a?'<p>在这 '+a+' 个班里，'+(y?'你能在 <b>'+y+' 个班</b>里找到跟你同一天过生日的同学。':'生日相同的都是其他同学。')+(a>y&&y?'其余 <b>'+(a-y)+' 个班</b>里，生日相同的都是其他同学。':'')+'</p>':'')};render();
+</script><!-- wc-feedback:begin --><script data-wc-feedback-bootstrap>(function(){if(location.protocol!=="https:"||!["https://wuchen2018.github.io","https://wuchen2018.pages.dev"].includes(location.origin))return;var s=document.createElement("script");s.src="https://wuchen2018.pages.dev/feedback/widget.js?v=5546016625b88ba4";s.dataset.feedback="{\"origins\":[\"https://wuchen2018.github.io\",\"https://wuchen2018.pages.dev\"],\"api\":\"https://wuchen2018.pages.dev/api/feedback\",\"targets\":[{\"content_id\":\"probability:birthdays\",\"version\":\"0ac4cc61fe1798cd\",\"title\":\"大白话概率论｜14.1 生日问题\",\"kind\":\"interactive\",\"source_url\":\"https://wuchen2018.pages.dev/readers/probability/birthdays/\"}]}";document.body.appendChild(s);})();</script><!-- wc-feedback:end --></body></html>

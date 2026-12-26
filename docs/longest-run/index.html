@@ -1,0 +1,84 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>连着抛出 20 次正面，到底有多难？ · 武辰</title>
+<style>
+
+*{box-sizing:border-box}body{margin:0;color:#173949;background:#f7f9f7;font:18px/1.72 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1210px;padding:0 26px 46px;margin:auto}header,.between{display:flex;justify-content:space-between;align-items:center;gap:10px}header{border-bottom:1px solid #c9dbd9;padding:18px 0;color:#365462;font-size:16px}a{color:#07688a;text-underline-offset:4px}header a{white-space:nowrap}.mark,h2{display:inline-block;border-radius:5px;padding:2px 9px;background:#116857;color:white;font-size:17px}h2{margin:0}.mark{margin-right:10px}h1{font-size:clamp(26px,3vw,38px);line-height:1.35;margin:25px 0 8px;letter-spacing:-.02em}p{margin:.65em 0}p:last-child{margin-bottom:0}.lead{max-width:58em;font-size:19px;margin:15px 0 22px}.ref,small,.small{color:#486270;font-size:16px;line-height:1.6}.grid{display:grid;grid-template-columns:46% 54%;border:1px solid #ccdcdb;border-radius:15px;overflow:hidden;background:white}section{padding:23px;min-width:0}.ops{background:#fff6df;border-right:1px solid #eed9ad}.ops h2{background:#ffebba;color:#854100;border:1px solid #eabe6a}button,input{font:inherit;cursor:pointer;accent-color:#006c90}button{padding:8px 13px;line-height:1.45;min-height:44px;border-radius:8px;border:1.5px solid #b7771b;background:white;color:#065b78;font-weight:bold;transition:background .12s}button:hover{box-shadow:inset 0 0 0 1px #057091}button[aria-pressed=true],button.primary{background:#006b8c;color:white;border-color:#006b8c}button:focus-visible,input:focus-visible{outline:3px solid #115ea2;outline-offset:3px}button.reset{border:0;background:none;padding:0 5px;font-size:16px}.options{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.options button{flex:1}input[type=range]{width:100%;margin:6px 0 0;height:32px}label{font-weight:bold}h3{font-size:18px;margin:15px 0 6px}.answer{background:#e6f5ef;color:#0b5948;padding:13px 16px;border-left:4px solid #178467;font-weight:700;font-size:20px;line-height:1.55;margin:12px 0}.readout{background:#fff;border:1px solid #e2cdac;border-radius:8px;padding:12px 14px;margin:12px 0}.card{background:#f1f6f7;padding:12px 15px;border-radius:9px;margin:13px 0}.card p:first-child,.readout p:first-child{margin-top:0}table{width:100%;border-collapse:collapse;text-align:center;font-size:17px}th,td{border-bottom:1px solid #cededc;padding:7px 4px}th{font-weight:600}tr.now{background:#e4f6f0;color:#115b48}details{font-size:16px;margin-top:14px;color:#375766}summary{color:#086788;cursor:pointer;font-weight:bold}details[open] summary{margin-bottom:8px}
+@media(max-width:850px){main{padding:0 14px 30px}header{font-size:14px}body,.lead{font-size:17px}.grid{display:block}section{padding:16px}.ops{border-right:none;border-bottom:1px solid #eed9ad}.answer{font-size:18px}button{font-size:16px;padding:7px 9px}.mark{display:none}table{font-size:15px}h1{margin-top:18px}}
+
+.lead{font-size:18px;max-width:none;margin:13px 0 20px}.lead p{margin:7px 0}.lead strong{color:#084d64}.ops p,.output p{font-size:17px}.options button{font-size:16px;padding:9px 6px}.options{gap:7px}.readout{margin:14px 0}.answer{font-size:19px}.metric{display:flex;align-items:center;justify-content:space-between;gap:8px;line-height:1.5}.metric b{color:#0b614e;font-size:25px;white-space:nowrap}.metric+.metric{margin-top:12px}.pc{font-variant-numeric:tabular-nums;white-space:nowrap}.coin{border-radius:50%;display:inline-grid;place-items:center;border:1.5px solid #a36b15;color:#704600;line-height:1;aspect-ratio:1;background:#ffe294;box-shadow:inset 0 0 0 2px #fffa;font-weight:700}.coin.r{color:#284e67;background:#ddecf8;border-color:#7494ab}.coin.u{background:#f1f5f5;color:#536979;border:1.5px dashed #91a4ae}.line{display:grid;align-items:center;gap:5px;margin:9px 0}.label{font-weight:bold;font-size:16px;line-height:1.55}.tip{color:#486270;font-size:15px;line-height:1.62}.more{display:block;margin-top:17px;font-size:16px}#reset{font-size:16px}.full{width:100%;font-size:17px}.chip{color:#07678a;font-weight:bold}.output .card{font-size:16px}.output h3{margin-top:14px}.output .answer p{font-weight:500}.output .card b{color:#0c536f}#explain{line-height:1.75}.ops .readout p{margin:6px 0 0}.small{font-size:15px}.ops h3{font-size:17px} @media(max-width:1000px){.metric b{font-size:20px}.options button{font-size:15px}}.entry{display:flex;gap:10px;margin-top:5px}.entry input{width:100%;min-width:0;min-height:44px;color:#173949;border:1px solid #b98f46;padding:7px 11px;border-radius:8px}.entry button{flex:none;width:22%}#sizes button{white-space:nowrap;font-size:16px;flex:auto;padding-inline:4px}#notice{font-size:14px;margin:5px 0 0}.error{color:#9c370c}.line{width:100%;max-width:415px;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;font-size:16px}#best{margin-top:11px}#runNote{font-size:15px;margin-top:4px}#theory .between+.between{border-top:1px solid #c7dbda;margin-top:10px;padding-top:10px}#theory b{font-size:18px}#answer>div:first-child{font-size:16px}#where{font-size:17px}#new+p{font-size:15px}.ops label{font-size:16px}#answer b{white-space:nowrap}
+</style><body><main><header><b><span class="mark">武</span>武辰　·　概率论　14.1 聚类错觉</b><a href="../index.html">实验目录</a></header>
+<h1>连着抛出 20 次正面，到底有多难？</h1>
+<div class="ref">建议先读《大白话概率论》第 14.1 节，再来做这个实验。　本节暂未提供公开样章。</div>
+<div class="lead"><p>如果我说，我用一枚均匀的硬币连着抛出了 20 次正面，你会不会怀疑我动了手脚？</p>
+<p>假如我再补充一句，<strong>我让电脑模拟了 1,000 万次抛硬币，从中找出了这么一段。</strong>你还会觉得奇怪吗？这里每次抛出正面的概率都是一半，各次抛掷相互独立。</p></div>
+<div class="grid"><section class="ops"><div class="between"><h2>你可以操作</h2><button type="button" class="reset" id="reset">↻ 重来</button></div><p>程序已经模拟了 1,000 万次抛掷。现在只看开头 20 次。点“1,000 万次”，在同一串记录里找一找，正面最多能连续出现多少次？</p>
+<div class="options" id="sizes"><button>20 次</button><button>1,000 次</button><button>10 万次</button><button>1,000 万次</button></div>
+<label for="length">你也可以自己填想看前多少次</label>
+<div class="entry"><input id="length" type="number" min="20" max="10000000" value="20" step="1" inputmode="numeric"><button id="apply">查看</button></div>
+<p id="notice" class="tip">可以填 20 到 10,000,000 之间的整数。</p>
+<div class="readout"><div class="label">这串记录的前 20 次</div><div id="start" class="line"></div><div class="tip">按先后顺序，每行 10 次。金色是正面，蓝色是反面。</div></div>
+<button class="full primary" id="new">重新模拟 1,000 万次</button>
+<p class="tip">只有点这个按钮，程序才会换一串记录。换了记录，最长的一段可能也会跟着变。</p></section>
+<section class="output"><h2>结果</h2><div class="answer" id="answer" aria-live="polite"></div>
+<div id="where"></div>
+<div id="best" class="line"></div>
+<p id="runNote" class="tip"></p>
+<h3>两种问法，理论概率各是多少？</h3>
+<div class="card" id="theory">
+<div class="between"><span>最开始的 20 次全是正面</span><b>约 0.000095%</b></div>
+<div class="between"><span id="scope"></span><b id="chance"></b></div>
+</div>
+<p id="explain"></p>
+<details><summary>相邻的两段会重叠，程序是怎么处理的？</summary>
+<p>比如只抛 21 次，有两段可以看。第 1 到第 20 次是一段，第 2 到第 21 次是另一段。要是 21 次全部是正面，两段都符合要求，整串记录只算成功一次。</p>
+<p>程序只计算第一次凑够连续 20 次正面的概率。要想在第 21 次才第一次凑够，开头那一次就必须是反面。往后也是一样，第一次凑够的那一段前面如果还有一次抛掷，那次一定是反面，而且更早的时候也不能已经凑够了。</p></details>
+<a class="more" href="../clustering-illusion/index.html">再试试书里往格子里撒豆子的例子 →</a></section></div></main>
+<script>'use strict';
+const $=id=>document.getElementById(id);
+function pick(id,i){[...$(id).querySelectorAll('button')].forEach((b,j)=>b.setAttribute('aria-pressed',i===j))}
+const limit=10000000,stops=[20,1000,100000,limit],tosses=new Uint8Array(limit);
+const fmt=n=>n.toLocaleString('en-US'),cache=new Map();
+let lengthNow=20,ends=[];
+function probability(n){
+ if(n<20)return 0;
+ if(cache.has(n))return cache.get(n);
+ // q[i] = P(no run of 20 heads in i tosses). First such run ending at i>20 needs: no earlier run in i-21 tosses, T, then 20 H.
+ const q=new Float64Array(21).fill(1);
+ let prev=1-2**-20;q[20]=prev;
+ for(let i=21;i<=n;i++){const j=i%21;prev-=q[j]/2097152;q[j]=prev}
+ cache.set(n,1-prev);return 1-prev;
+}
+function generate(){
+ ends=[];let span=0;
+ for(let i=0;i<limit;i++){
+  tosses[i]=Math.random()<0.5?1:0;
+  span=tosses[i]?span+1:0;
+  if(span>ends.length)ends.push(i+1);
+ }
+}
+function dots(start,n){
+ let out='';
+ for(let i=start;i<start+n;i++)out+='<span class="coin '+(tosses[i]?'':'r')+'">'+(tosses[i]?'正':'反')+'</span>';
+ return out;
+}
+function view(n){
+ if(!Number.isSafeInteger(n)||n<20||n>limit){$('notice').textContent='请输入 20 到 10,000,000 之间的整数，再点“查看”。结果仍显示前 '+fmt(lengthNow)+' 次。';$('notice').classList.add('error');return}
+ lengthNow=n;$('notice').textContent='可以填 20 到 10,000,000 之间的整数。';$('notice').classList.remove('error');
+ $('length').value=n;pick('sizes',stops.indexOf(n));
+ let longest=0;while(longest<ends.length&&ends[longest]<=n)longest++;
+ const end=longest?ends[longest-1]:0,start=end-longest+1;
+ $('answer').innerHTML='看前 '+fmt(n)+' 次，'+(longest?'正面最多连续出现了 <b>'+longest+' 次</b>。':'一次正面都没有。');
+ $('where').textContent=longest?(longest===1?'第 '+fmt(start)+' 次抛出了正面。':'从第 '+fmt(start)+' 次到第 '+fmt(end)+' 次，连续 '+longest+' 次都是正面。'):'这段记录里没有正面。';
+ $('start').innerHTML=dots(0,20);$('best').innerHTML=longest?dots(start-1,longest):'';
+ $('runNote').textContent=(longest>=20?'已经出现了连续 20 次正面。':'还没出现连续 20 次正面。')+(longest>0?'如果有几段并列最长，图里只画最早的一段。':'');
+ $('scope').textContent='前 '+fmt(n)+' 次里，至少出现一段连续 20 次正面';
+ const chance=100*probability(n);
+ $('chance').textContent='约 '+chance.toFixed(chance<.01?6:chance<1?4:2)+'%';
+ $('explain').innerHTML=n===20?'只抛 20 次，从头到尾都得是正面，概率是 <b>1/1,048,576</b>。总共只有这一段可看，所以两个概率相同。':'前 20 次要是不全是正面，你还可以看第 2 到第 21 次。'+(n>21?'再往后挪一次，还可以看第 3 到第 22 次。':'')+'一共能从 <b>'+fmt(n-19)+' 个位置</b>开始找。只要其中一段全是正面就行。相邻两段有 19 次抛掷是重叠的，直接把各段的概率加起来会重复计算。';
+}
+[...$('sizes').children].forEach((b,i)=>b.onclick=()=>view(stops[i]));
+$('apply').onclick=()=>view($('length').valueAsNumber);
+$('length').onkeydown=e=>{if(e.key==='Enter')$('apply').click()};
+$('new').onclick=()=>{generate();view(lengthNow)};
+$('reset').onclick=()=>{view(20);document.querySelector('details').open=false};
+generate();view(20);
+</script><!-- wc-feedback:begin --><script data-wc-feedback-bootstrap>(function(){if(location.protocol!=="https:"||!["https://wuchen2018.github.io","https://wuchen2018.pages.dev"].includes(location.origin))return;var s=document.createElement("script");s.src="https://wuchen2018.pages.dev/feedback/widget.js?v=5546016625b88ba4";s.dataset.feedback="{\"origins\":[\"https://wuchen2018.github.io\",\"https://wuchen2018.pages.dev\"],\"api\":\"https://wuchen2018.pages.dev/api/feedback\",\"targets\":[{\"content_id\":\"probability:longest-run\",\"version\":\"331c7a654ddd6493\",\"title\":\"大白话概率论｜14.1 聚类错觉\",\"kind\":\"interactive\",\"source_url\":\"https://wuchen2018.pages.dev/readers/probability/longest-run/\"}]}";document.body.appendChild(s);})();</script><!-- wc-feedback:end --></body></html>

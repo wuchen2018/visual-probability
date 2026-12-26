@@ -1,0 +1,40 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>两个人不可能同时中奖，就说明他们中奖这两件事相互独立吗？ · 武辰</title>
+<style>
+
+*{box-sizing:border-box}body{margin:0;color:#173949;background:#f7f9f7;font:18px/1.72 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1210px;padding:0 26px 46px;margin:auto}header,.between{display:flex;justify-content:space-between;align-items:center;gap:10px}header{border-bottom:1px solid #c9dbd9;padding:18px 0;color:#365462;font-size:16px}a{color:#07688a;text-underline-offset:4px}header a{white-space:nowrap}.mark,h2{display:inline-block;border-radius:5px;padding:2px 9px;background:#116857;color:white;font-size:17px}h2{margin:0}.mark{margin-right:10px}h1{font-size:clamp(26px,3vw,38px);line-height:1.35;margin:25px 0 8px;letter-spacing:-.02em}p{margin:.65em 0}p:last-child{margin-bottom:0}.lead{max-width:58em;font-size:19px;margin:15px 0 22px}.ref,small,.small{color:#486270;font-size:16px;line-height:1.6}.grid{display:grid;grid-template-columns:46% 54%;border:1px solid #ccdcdb;border-radius:15px;overflow:hidden;background:white}section{padding:23px;min-width:0}.ops{background:#fff6df;border-right:1px solid #eed9ad}.ops h2{background:#ffebba;color:#854100;border:1px solid #eabe6a}button,input{font:inherit;cursor:pointer;accent-color:#006c90}button{padding:8px 13px;line-height:1.45;min-height:44px;border-radius:8px;border:1.5px solid #b7771b;background:white;color:#065b78;font-weight:bold;transition:background .12s}button:hover{box-shadow:inset 0 0 0 1px #057091}button[aria-pressed=true],button.primary{background:#006b8c;color:white;border-color:#006b8c}button:focus-visible,input:focus-visible{outline:3px solid #115ea2;outline-offset:3px}button.reset{border:0;background:none;padding:0 5px;font-size:16px}.options{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.options button{flex:1}input[type=range]{width:100%;margin:6px 0 0;height:32px}label{font-weight:bold}h3{font-size:18px;margin:15px 0 6px}.answer{background:#e6f5ef;color:#0b5948;padding:13px 16px;border-left:4px solid #178467;font-weight:700;font-size:20px;line-height:1.55;margin:12px 0}.readout{background:#fff;border:1px solid #e2cdac;border-radius:8px;padding:12px 14px;margin:12px 0}.card{background:#f1f6f7;padding:12px 15px;border-radius:9px;margin:13px 0}.card p:first-child,.readout p:first-child{margin-top:0}table{width:100%;border-collapse:collapse;text-align:center;font-size:17px}th,td{border-bottom:1px solid #cededc;padding:7px 4px}th{font-weight:600}tr.now{background:#e4f6f0;color:#115b48}details{font-size:16px;margin-top:14px;color:#375766}summary{color:#086788;cursor:pointer;font-weight:bold}details[open] summary{margin-bottom:8px}
+@media(max-width:850px){main{padding:0 14px 30px}header{font-size:14px}body,.lead{font-size:17px}.grid{display:block}section{padding:16px}.ops{border-right:none;border-bottom:1px solid #eed9ad}.answer{font-size:18px}button{font-size:16px;padding:7px 9px}.mark{display:none}table{font-size:15px}h1{margin-top:18px}}
+
+#opts button{min-width:32px;padding:6px 2px}#preset button{white-space:nowrap}.win{background:#d8efe8;color:#095e4d;font-weight:bold}#hint{color:#854100;font-size:16px}#opts{gap:5px}
+</style><body><main><header><b><span class="mark">武</span>武辰　·　概率论　3.2.2 独立与互斥</b><a href="../index.html">实验目录</a></header>
+<h1>两个人不可能同时中奖，就说明他们中奖这两件事相互独立吗？</h1>
+<div class="ref">建议先读《大白话概率论》第 3.2.2 节，再来做这个实验。</div>
+<div class="lead"><p>你掷一次公平的骰子。你和小林能不能中奖，都看这一次的点数。掷出 2、4、6 中的任意一个，你就中奖。小林有两个中奖点数，由你来定。</p><p>小林事先知道你们各自的中奖点数。他原来有三分之一的机会中奖。假设你掷完骰子后一定会告诉小林自己有没有中奖，但不说点数。这次你中奖了。小林知道这一点后，他中奖的概率变了吗？</p></div>
+<div class="grid"><section class="ops"><div class="between"><h2>你可以操作</h2><button type="button" class="reset" id="reset">↻ 重来</button></div><p>分别试试下面三组点数。每换一组，都看两件事。你和小林能同时中奖吗？知道你中奖了，小林中奖的概率会变吗？</p>
+<div class="options" id="preset"><button>1 和 3</button><button>1 和 2</button><button>2 和 4</button></div>
+<h3>也可以自己选小林的两个中奖点数</h3>
+<p class="small">先点一个蓝色的点数取消，再点另一个点数选中。</p><div class="options" id="opts"></div>
+<div id="hint" role="status"></div>
+<div class="readout"><b>掷出哪个点数，谁会中奖？</b><div id="dice"></div></div></section>
+<section class="output"><h2>结果</h2><div id="answer" class="answer" aria-live="polite"></div>
+<div id="out"></div><p id="why"></p><div id="compare" class="card"></div></section></div></main>
+<script>'use strict';
+const $=id=>document.getElementById(id);
+function pick(id,i){[...$(id).querySelectorAll('button')].forEach((b,j)=>b.setAttribute('aria-pressed',i===j))}
+const presets=[[1,3],[1,2],[2,4]],nums=[1,2,3,4,5,6];
+let chosen=[1,3];$('opts').innerHTML=nums.map(i=>'<button aria-label="小林的中奖点数 '+i+'">'+i+'</button>').join('');
+function table(values){return '<table><thead><tr><th>点数</th>'+values.map(i=>'<th>'+i+'</th>').join('')+'</tr></thead><tbody>'+['你','小林'].map((who,j)=>'<tr><th>'+who+'</th>'+values.map(i=>(j?chosen.includes(i):i%2===0)?'<td class="win">中</td>':'<td>—</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+function show(){
+ pick('preset',presets.findIndex(a=>a.join()==chosen.join()));[...$('opts').children].forEach((b,i)=>b.setAttribute('aria-pressed',chosen.includes(i+1)));
+ const valid=chosen.length===2;
+ $('hint').textContent=valid?'掷出 '+chosen.join(' 或 ')+'，小林就中奖。':'还差一个中奖点数，请再点一个白色按钮。';
+ $('dice').innerHTML=table(nums)+'<small>“中”表示中奖，“—”表示没中。</small>';
+ if(!valid){$('answer').textContent='选满两个点数，再比较小林中奖的概率。';['out','why','compare'].forEach(id=>$(id).textContent='');return}
+ const hits=chosen.filter(i=>i%2===0),n=hits.length,prob=['0','1/3','2/3'][n];
+ $('answer').textContent=['不能同时中奖。小林中奖的概率从 1/3 降到 0。两个事件互斥，不独立。','可以同时中奖。小林中奖的概率仍是 1/3。两个事件独立，不互斥。','可以同时中奖。小林中奖的概率从 1/3 升到 2/3。两个事件既不互斥，也不独立。'][n];
+ $('out').innerHTML='<p>听到消息前，6 个点数中有 2 个能让小林中奖，概率是 2/6，也就是 1/3。</p><h3>知道你中奖后，只剩三个等可能的点数</h3>'+table([2,4,6]);
+ $('why').textContent=(n?'在这三个点数里，掷出 '+hits.join(' 或 ')+'，小林也能中奖。':'小林选的 '+chosen.join(' 和 ')+' 都不在里面。')+'所以他中奖的概率是 '+n+' ÷ 3，也就是 '+prob+'。';
+ $('compare').innerHTML='<p><b>互斥</b>看两个人能不能同时中奖。'+(n?'掷出 '+hits[0]+'，两人就同时中奖。':'两人没有共同的中奖点数。')+'</p><p><b>独立</b>看知道你中奖以后，小林中奖的概率变不变。'+(n===1?'原来 6 个点数里有 2 个能让小林中奖。现在 3 个点数里只剩 '+hits[0]+' 能让他中奖，概率仍是 1/3。':'这条消息改变了小林对自己中奖机会的判断。')+'</p>';
+}
+[...$('opts').children].forEach((b,j)=>b.onclick=()=>{let i=j+1;if(chosen.includes(i)){if(chosen.length===1){$('hint').textContent='请再选一个点数，或者点上面的组合。';return}chosen=chosen.filter(x=>x!==i)}else if(chosen.length===2){$('hint').textContent='已经选了两个点数。先点一个蓝色点数取消。';return}else chosen.push(i);chosen.sort((x,y)=>x-y);show()});
+[...$('preset').children].forEach((b,i)=>b.onclick=()=>{chosen=[...presets[i]];show()});$('reset').onclick=()=>{chosen=[1,3];show()};show();
+</script><!-- wc-feedback:begin --><script data-wc-feedback-bootstrap>(function(){if(location.protocol!=="https:"||!["https://wuchen2018.github.io","https://wuchen2018.pages.dev"].includes(location.origin))return;var s=document.createElement("script");s.src="https://wuchen2018.pages.dev/feedback/widget.js?v=5546016625b88ba4";s.dataset.feedback="{\"origins\":[\"https://wuchen2018.github.io\",\"https://wuchen2018.pages.dev\"],\"api\":\"https://wuchen2018.pages.dev/api/feedback\",\"targets\":[{\"content_id\":\"probability:independent-or-exclusive\",\"version\":\"727bb1ddd2a56a02\",\"title\":\"大白话概率论｜3.2.2 独立与互斥\",\"kind\":\"interactive\",\"source_url\":\"https://wuchen2018.pages.dev/readers/probability/independent-or-exclusive/\"}]}";document.body.appendChild(s);})();</script><!-- wc-feedback:end --></body></html>

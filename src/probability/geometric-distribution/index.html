@@ -1,6 +1,6 @@
 <!doctype html>
 
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>平均二十抽 · 武辰</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>前 19 次都没抽到金卡，第 20 次更容易抽中吗？ · 武辰</title>
 
 <style>*{box-sizing:border-box}
 
@@ -407,37 +407,45 @@ main .ux-area .hint{line-height:1.58}
 .wc-more{display:block;max-width:1180px;width:92%;margin:24px auto;padding:14px 0;border-top:1px solid #cbdedc;font:16px/1.7 system-ui,sans-serif}
 .wc-more a{color:#006486;text-decoration:underline;text-underline-offset:4px}
 </style>
-</head><body><header><strong><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#006d95"/><path d="M6 10q7-2 12 2 5-4 12-2v16q-7-2-12 2-5-4-12-2Z" fill="#f7fcff"/><path d="M18 12v16" stroke="#006d95" stroke-width="2"/><path d="M23 6v12l3-2 3 2V6" fill="#ffc060"/></svg>武辰</strong><span class="lab-topic">几何分布</span><a style="font-size:16px;color:#006683;white-space:nowrap" href="../index.html">实验目录</a></header><main><h1 id="start">平均 20 抽出金，怎么抽完 20 次还没中？</h1><div class="wc-reading"><span>建议先读《大白话概率论》第 6.5 节，再来做这个实验。</span></div><p class="lead">每次抽到金卡的机会都是 5%，各次抽卡互不影响，也没有保底。咱们让一大群人同时开抽，谁先抽到金卡，谁就离开。到了第 20 抽，还有多少人得接着抽？</p><section class="panel ux-area ux-active"><div class="topline ux-line"><span class="ux-do">你可以操作</span><h2 class="ux-in">点几次「再抽一次」，再点最右边标着 20 的柱子。</h2><button class="reset" id="reset">重来</button></div>
-
+<style id="cardstyle">
+#deck{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin:14px 0}
+#deck i{display:grid;place-items:center;aspect-ratio:4/5;border-radius:5px;border:1px solid #7caccc;background:repeating-linear-gradient(45deg,#eff7fd 0 5px,#dfeff7 5px 9px);box-shadow:inset 0 0 0 3px white;color:#734802;font:700 16px system-ui}
+#deck i:first-child{background:#ffe19a;border-color:#bd841e;box-shadow:inset 0 0 0 3px #fff2cb}
+#nextDraw>div{display:flex;justify-content:space-between;align-items:center;gap:6px;color:#115a49;font-weight:600;margin:6px 0 0;font-size:17px}
+#nextDraw b{font-size:22px;white-space:nowrap}.split>.part .ux-out{margin:0 0 14px}.split .part h3{margin:10px 0 6px}
+#jump button[aria-pressed=true],#simulate{background:#006687;color:white;border-color:#006687}#jump button:not([aria-pressed=true]){background:white;color:#085977;border-color:#ac792b}
+#stepper button:disabled{opacity:.45;cursor:default}.split .part .actions{margin-top:3px}
+#people{color:#415e6b;margin:8px 0 0}#rounds{max-height:290px;width:min(100%,406px);margin:10px auto}
+.trial{padding:18px 24px;border-top:1px solid #bdd7cd;background:#f0f8f4}.trial table{margin:14px 0;border-collapse:collapse;width:100%;text-align:center}.trial th,.trial td{padding:5px;border-bottom:1px solid #cadae1}.trial td:last-child{color:#116957;font-weight:bold}
+.trial h3{color:#135644;margin-bottom:7px}main .ux-area .hint{font-size:16px}
+</style>
+</head><body><header><strong><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#006d95"/><path d="M6 10q7-2 12 2 5-4 12-2v16q-7-2-12 2-5-4-12-2Z" fill="#f7fcff"/><path d="M18 12v16" stroke="#006d95" stroke-width="2"/><path d="M23 6v12l3-2 3 2V6" fill="#ffc060"/></svg>武辰</strong><span class="lab-topic">几何分布</span><a style="font-size:16px;color:#006683;white-space:nowrap" href="../index.html">实验目录</a></header><main><h1 id="start">前 19 次都没抽到金卡，第 20 次更容易抽中吗？</h1><div class="wc-reading"><span>建议先读《大白话概率论》第 6.5 节，再来做这个实验。</span></div><p class="lead">游戏里每次抽到金卡的概率都是 5%，各次抽卡互不影响，抽多少次都没有保底。按这个规则，抽到第一张金卡平均要抽 20 次。</p>
+<p class="lead">假如你已经连抽 19 次都没中，我还一次都没抽。咱俩现在各抽一次，<strong>你是不是比我更有可能抽到金卡？</strong></p>
+<section class="panel ux-area ux-active">
+<div class="topline ux-line"><span class="ux-do">你可以操作</span><h2 class="ux-in">点“还没抽”和“19 次没中”，看看左边的柱子和右边的中奖概率各有什么变化。</h2><button class="reset" id="reset">重来</button></div>
 <div class="split"><div class="part ux-zone">
-
-<p class="hint">每根柱子表示抽完这一次，最初那批人里还有多大比例没中过。手指在柱子上划过去，可以从头看。</p>
-
-<svg class="play ux-tap" id="rounds" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="20" aria-label="抽卡次数" viewBox="0 0 360 256"></svg>
-
-<div class="actions"><button id="step">再抽一次</button><button id="twenty">直接看第 20 抽</button></div>
-
-
-
-<div class="ux-out"><div class="ux-line"><span class="ux-see">结果</span><strong class="ux-in">抽到这一步，还有多大比例的人没拿到金卡？</strong></div><div id="left" class="ux-reading result" aria-live="polite"></div></div>
-
-<p class="feedback" id="people"></p></div>
-
-<div class="part"><h3>每次走掉的 5%，是谁的 5%？</h3>
-
-<p>头一抽，平均每 100 人里有 5 人中奖，剩下 95 人。第二抽只有这 95 人还在抽。留下来的比例是原先的 95% 再乘 95%，也就是 90.25%。</p>
-
-<div class="feedback" id="bill"></div><p id="nextDraw"></p>
-
-<details class="expl"><summary>那平均 20 抽又是怎么算的？</summary>
-
-<p>从头抽到第一张金卡，平均要花的次数，先叫它 M。头一次肯定要抽，花掉 1 次。要是没中，前面那次没给你攒下任何好处，从这儿起平均还得花 M 次。</p>
-
-<p>没中的机会是 95%，所以 <b>M ＝ 1 ＋ 0.95 × M</b>。两边都减去 0.95 × M，得到 0.05 × M ＝ 1，算出来 M ＝ 20。</p></details>
-
-</div></div></section>
-
-<p>有人一抽就走，有人抽完 20 次还站在原地。把每个人抽到第一张金卡花的次数都记下来，早走的和晚走的一起算，才是那个平均数。</p></main><footer class="book-note"><div><div>《大白话概率论》 · 第 6 章　6.5 几何分布 · 纸书第 256 页起</div><span>本节暂未提供公开样章。</span></div><a href="#start">回到开头 ↑</a></footer><script>
+<div class="actions" id="jump"><button id="zero">还没抽</button><button id="nineteen">19 次没中</button><button id="twenty">20 次没中</button></div>
+<p class="hint">假设 1 万人一起抽卡，谁抽到金卡谁就停。点第 19 次的柱子，就能看到这 1 万人里，预计还有百分之几的人没抽到金卡。你也可以点其他柱子。</p>
+<svg class="play ux-tap" id="rounds" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="20" aria-label="已经抽了多少次" viewBox="0 0 360 256"></svg>
+<div class="actions" id="stepper"><button id="step">没中次数 +1</button><button id="simulate">模拟 1 万人抽卡</button></div>
+<div id="left" class="feedback" aria-live="polite"></div>
+<p id="people" class="minor"></p>
+</div>
+<div class="part">
+<div class="ux-out"><div class="ux-line"><span class="ux-see">结果</span><strong class="ux-in">下一次抽中金卡的概率</strong></div><div id="nextDraw" aria-live="polite"></div></div>
+<h3>为什么下一次还是 5%？</h3>
+<p>你可以把每次抽卡想成从下面 20 张牌里随机抽一张，每张牌被抽到的机会都一样。其中只有 1 张金卡，抽完把牌放回去，重新洗牌。</p>
+<div id="deck" aria-label="20 张牌，1 张金卡，19 张普通卡"></div>
+<p id="replace"></p>
+<details class="expl"><summary id="howMany"></summary>
+<p id="bill"></p><p>头一次抽，平均每 100 人里有 5 人中奖。到了第二次，只有还没中的人会继续抽。其中又有 95% 的人没中，所以前两次都没中的概率是 95% × 95% ＝ 90.25%。</p></details>
+<details class="expl"><summary>平均抽 20 次，怎么算出来的？</summary>
+<p>从头抽到第一张金卡，平均要抽多少次？我们先把这个数记作 M。第一次肯定要抽。要是没中，接下来就和从头开始一样，平均还要抽 M 次。</p>
+<p>第一次没中的概率是 95%，所以 <b>M ＝ 1 ＋ 0.95 × M</b>。两边都减去 0.95 × M，得到 0.05 × M ＝ 1，也就得出了 M ＝ 20。</p></details>
+</div></div>
+<div class="trial" id="trial" hidden aria-live="polite"></div>
+</section>
+<p>有人第一次就抽到了金卡，有人抽完 20 次还没中。把每个人抽到第一张金卡花的次数加起来，再除以总人数，得到的才是这群人平均抽了多少次。</p></main><footer class="book-note"><div><div>《大白话概率论》 · 第 6 章　6.5 几何分布 · 纸书第 256 页起</div><span>本节暂未提供公开样章。</span></div><a href="#start">回到开头 ↑</a></footer><script>
 
 const $=id=>document.getElementById(id),clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),pct=x=>+(100*x).toFixed(2)+'%',put=(id,s)=>$(id).innerHTML=s,press=(id,v)=>$(id).setAttribute('aria-pressed',v),click=(id,f)=>$(id).onclick=f;
 
@@ -462,44 +470,52 @@ const rect=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" 
 
 
 let n;
-
 const remain=i=>.95**i, X=i=>49+i*14.5;
-
-function draw(v){
-
- n=clamp(Math.round(v),0,20);
-
- let s='';
-
- for(let p of [0,.5,1])s+=line(42,30+174*(1-p),347,30+174*(1-p),'#dce5e9')+tx(20,35+174*(1-p),pct(p),ink,13);
-
- for(let i=0;i<=20;i++){
-
- const h=174*remain(i);s+=rect(X(i)-5.8,204-h,11.6,h,i===n?'#d78223':i<n?blue:'#b8d7e5');
-
- if(i%5===0)s+=tx(X(i),222,i);
-
+ let trials=null;
+ function report(){
+   if(!trials){$('trial').hidden=true;return}
+   const row=i=>{
+     const total=trials[i],winners=total-trials[i+1];
+     return '<tr><td>第 '+(i+1)+' 次</td><td>'+total+' 人</td><td>'+winners+' 人</td><td>'+(total?pct(winners/total):'无人抽卡')+'</td></tr>';
+   };
+   const indices=[...new Set([0,n,19])].sort((a,b)=>a-b);
+   $('trial').hidden=false;
+   $('trial').innerHTML='<h3>这 1 万个人里，每次还有多少人在抽？</h3><p>程序让每个人独立抽卡，谁抽到金卡谁就停。表格只统计还在抽的人，最后一列用本次抽中的人数除以本次抽卡的人数。</p><table><thead><tr><th>第几次抽</th><th>本次抽卡</th><th>本次抽中</th><th>抽中的比例</th></tr></thead><tbody>'+indices.map(row).join('')+'</tbody></table><p>抽得越久，留下的人越少。只要还在抽，每个人下一次抽中的概率仍然是 5%。表里记的是这次模拟中实际抽中的比例。多模拟几次，你会看到两个比例都在 5% 附近波动，有时第一次高，有时第二十次高。</p>';
  }
-
+ function run(){
+   trials=Array(22).fill(0);
+   for(let i=0;i<10000;i++){
+     for(let j=0;j<=21;j++){
+       trials[j]++;
+       if(j<21&&Math.floor(Math.random()*20)===0)break;
+     }
+   }
+   $('simulate').textContent='再模拟 1 万人';draw(n);
+ }
+ $('deck').innerHTML=Array.from({length:20},(_,i)=>i?'<i></i>':'<i>金</i>').join('');
+ function draw(v){
+ n=clamp(Math.round(v),0,20);
+ let s='';
+ for(let p of [0,.5,1])s+=line(42,30+174*(1-p),347,30+174*(1-p),'#dce5e9')+tx(20,35+174*(1-p),pct(p),ink,13);
+ for(let i=0;i<=20;i++){
+   const h=174*remain(i);s+=rect(X(i)-5.8,204-h,11.6,h,i===n?'#d78223':i<n?blue:'#b8d7e5');
+   if(i===n||i%5===0&&Math.abs(n-i)>1)s+=tx(X(i),222,i,i===n?gold:ink);
+ }
  put('rounds',s+tx(clamp(X(n),66,319),192-174*remain(n),pct(remain(n)),gold,15)+tx(191,248,'已经抽了几次'));
-
  $('rounds').setAttribute('aria-valuenow',n);$('step').disabled=n===20;
-
- put('left',n?'连抽 '+n+' 次还没中，机会'+(n>2?'约为 ':'为 ')+pct(remain(n)):'还没开抽，所有人都在。');
-
- put('people','假如一开始有 1000 人，按这个比例，'+(n?'大约还剩 '+Math.round(1000*remain(n))+' 人没中。':'起初就是 1000 人。')+(n===20?'哪怕到了第 20 抽，也还有三分之一以上的人要接着抽。':'图里表示按概率算出的比例，实际留下的人数会有浮动。'));
-
- put('nextDraw',n?'再抽一次，没中过的这些人里，平均有 5% 的人会抽到金卡。放到最初的 1000 人里看，第 '+(n+1)+' 抽才第一次中的，平均约有 '+Math.round(1000*remain(n)*.05)+' 人。':'最初 1000 人都要抽。第一抽平均会有 1000 × 5% ＝ 50 人中奖。');
-
- put('bill',n?'第 '+n+' 抽以前，还没中的比例'+(n>3?'约为':'为')+pct(remain(n-1))+'。这些人再有 95% 留下来。<br><b>连续 '+n+' 次不中的机会<br>0.95<sup>'+n+'</sup> '+(n>2?'≈':'＝')+' '+pct(remain(n))+'</b>。':'还没抽，不用乘 0.95，留下来的比例是 100%。')
-
-}
-
-drag('rounds',x=>draw((x-49)/14.5),d=>draw(n+d));click('step',()=>draw(n+1));click('twenty',()=>draw(20));function reset(){draw(1)}
-
-click("reset",reset);reset();
-
+ press('zero',n===0);press('nineteen',n===19);press('twenty',n===20);
+ put('left',n?'连续 '+n+' 次都没中的概率'+(n>2?'约为 ':'为 ')+'<b>'+pct(remain(n))+'</b>。':'开始时还没人抽过，所有人都在。');
+ put('people',(n?'1 万人里，预计还有 '+Math.round(10000*remain(n))+' 人没中。':'1 万人都要参加第一次抽卡。'));
+ put('nextDraw','<div><span>我第一次抽</span><b>5%</b></div><div><span>'+(n?'你前 '+n+' 次都没中，第 '+(n+1)+' 次抽':'你也是第一次抽')+'</span><b>5%</b></div>');
+ put('replace',n?'你前 '+n+' 次抽到的普通卡，每次抽完都放了回去。现在你和我面前都是 20 张牌，里面都只有 1 张金卡。所以，<b>咱俩下一次抽中的概率一样，都是 1 ÷ 20 ＝ 5%。</b>':'咱俩都从这 20 张牌里抽第一张，各有 1/20 的机会抽中金卡。');
+ put('howMany',n?'连续 '+n+' 次都没中的概率怎么算？':'图中每根柱子的高度怎么算？');
+ put('bill',n?'每次抽卡，没中的概率都是 95%。连续 '+n+' 次都没中的概率是 <b>0.95<sup>'+n+'</sup> '+(n>2?'≈':'＝')+' '+pct(remain(n))+'</b>。':'还没开始抽的时候，没中奖的人占 100%。');
+ if(trials)put('people','这次模拟中，第 '+(n+1)+' 次还有 '+trials[n]+' 人在抽，其中 '+(trials[n]-trials[n+1])+' 人抽到了金卡，'+(trials[n]?'占这次抽卡人数的 '+pct((trials[n]-trials[n+1])/trials[n])+'。':'这次已经没人需要抽卡了。')+'详见下表。');
+ report();
+ }
+ drag('rounds',x=>draw((x-49)/14.5),d=>draw(n+d));click('step',()=>draw(n+1));click('twenty',()=>draw(20));click('zero',()=>draw(0));click('nineteen',()=>draw(19));click('simulate',run);
+ function reset(){trials=null;$('simulate').textContent='模拟 1 万人抽卡';document.querySelectorAll('details').forEach(d=>d.open=false);draw(19)}
+ click('reset',reset);reset();
 </script>
 
-<!-- wc-feedback:begin --><script data-wc-feedback-bootstrap>(function(){if(location.protocol!=="https:"||!["https://wuchen2018.github.io","https://wuchen2018.pages.dev"].includes(location.origin))return;var s=document.createElement("script");s.src="https://wuchen2018.pages.dev/feedback/widget.js?v=5546016625b88ba4";s.dataset.feedback="{\"origins\":[\"https://wuchen2018.github.io\",\"https://wuchen2018.pages.dev\"],\"api\":\"https://wuchen2018.pages.dev/api/feedback\",\"targets\":[{\"content_id\":\"probability:geometric-distribution\",\"version\":\"37597ba499e04b74\",\"title\":\"大白话概率论｜6.5 几何分布\",\"kind\":\"interactive\",\"source_url\":\"https://wuchen2018.pages.dev/readers/probability/geometric-distribution/\"}]}";document.body.appendChild(s);})();</script><!-- wc-feedback:end --></body></html>
-
+<!-- wc-feedback:begin --><script data-wc-feedback-bootstrap>(function(){if(location.protocol!=="https:"||!["https://wuchen2018.github.io","https://wuchen2018.pages.dev"].includes(location.origin))return;var s=document.createElement("script");s.src="https://wuchen2018.pages.dev/feedback/widget.js?v=5546016625b88ba4";s.dataset.feedback="{\"origins\":[\"https://wuchen2018.github.io\",\"https://wuchen2018.pages.dev\"],\"api\":\"https://wuchen2018.pages.dev/api/feedback\",\"targets\":[{\"content_id\":\"probability:geometric-distribution\",\"version\":\"a7611433877f324a\",\"title\":\"大白话概率论｜6.5 几何分布\",\"kind\":\"interactive\",\"source_url\":\"https://wuchen2018.pages.dev/readers/probability/geometric-distribution/\"}]}";document.body.appendChild(s);})();</script><!-- wc-feedback:end --></body></html>

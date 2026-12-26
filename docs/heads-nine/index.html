@@ -1,0 +1,60 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>连抛 9 次硬币，1/512 和 1/2 分别在问什么？ · 武辰</title>
+<style>
+
+*{box-sizing:border-box}body{margin:0;color:#173949;background:#f7f9f7;font:18px/1.72 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1210px;padding:0 26px 46px;margin:auto}header,.between{display:flex;justify-content:space-between;align-items:center;gap:10px}header{border-bottom:1px solid #c9dbd9;padding:18px 0;color:#365462;font-size:16px}a{color:#07688a;text-underline-offset:4px}header a{white-space:nowrap}.mark,h2{display:inline-block;border-radius:5px;padding:2px 9px;background:#116857;color:white;font-size:17px}h2{margin:0}.mark{margin-right:10px}h1{font-size:clamp(26px,3vw,38px);line-height:1.35;margin:25px 0 8px;letter-spacing:-.02em}p{margin:.65em 0}p:last-child{margin-bottom:0}.lead{max-width:58em;font-size:19px;margin:15px 0 22px}.ref,small,.small{color:#486270;font-size:16px;line-height:1.6}.grid{display:grid;grid-template-columns:46% 54%;border:1px solid #ccdcdb;border-radius:15px;overflow:hidden;background:white}section{padding:23px;min-width:0}.ops{background:#fff6df;border-right:1px solid #eed9ad}.ops h2{background:#ffebba;color:#854100;border:1px solid #eabe6a}button,input{font:inherit;cursor:pointer;accent-color:#006c90}button{padding:8px 13px;line-height:1.45;min-height:44px;border-radius:8px;border:1.5px solid #b7771b;background:white;color:#065b78;font-weight:bold;transition:background .12s}button:hover{box-shadow:inset 0 0 0 1px #057091}button[aria-pressed=true],button.primary{background:#006b8c;color:white;border-color:#006b8c}button:focus-visible,input:focus-visible{outline:3px solid #115ea2;outline-offset:3px}button.reset{border:0;background:none;padding:0 5px;font-size:16px}.options{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.options button{flex:1}input[type=range]{width:100%;margin:6px 0 0;height:32px}label{font-weight:bold}h3{font-size:18px;margin:15px 0 6px}.answer{background:#e6f5ef;color:#0b5948;padding:13px 16px;border-left:4px solid #178467;font-weight:700;font-size:20px;line-height:1.55;margin:12px 0}.readout{background:#fff;border:1px solid #e2cdac;border-radius:8px;padding:12px 14px;margin:12px 0}.card{background:#f1f6f7;padding:12px 15px;border-radius:9px;margin:13px 0}.card p:first-child,.readout p:first-child{margin-top:0}table{width:100%;border-collapse:collapse;text-align:center;font-size:17px}th,td{border-bottom:1px solid #cededc;padding:7px 4px}th{font-weight:600}tr.now{background:#e4f6f0;color:#115b48}details{font-size:16px;margin-top:14px;color:#375766}summary{color:#086788;cursor:pointer;font-weight:bold}details[open] summary{margin-bottom:8px}
+@media(max-width:850px){main{padding:0 14px 30px}header{font-size:14px}body,.lead{font-size:17px}.grid{display:block}section{padding:16px}.ops{border-right:none;border-bottom:1px solid #eed9ad}.answer{font-size:18px}button{font-size:16px;padding:7px 9px}.mark{display:none}table{font-size:15px}h1{margin-top:18px}}
+
+.lead{font-size:18px;max-width:none;margin:13px 0 20px}.lead p{margin:7px 0}.lead strong{color:#084d64}.ops p,.output p{font-size:17px}.options button{font-size:16px;padding:9px 6px}.options{gap:7px}.readout{margin:14px 0}.answer{font-size:19px}.metric{display:flex;align-items:center;justify-content:space-between;gap:8px;line-height:1.5}.metric b{color:#0b614e;font-size:25px;white-space:nowrap}.metric+.metric{margin-top:12px}.pc{font-variant-numeric:tabular-nums;white-space:nowrap}.coin{border-radius:50%;display:inline-grid;place-items:center;border:1.5px solid #a36b15;color:#704600;line-height:1;aspect-ratio:1;background:#ffe294;box-shadow:inset 0 0 0 2px #fffa;font-weight:700}.coin.r{color:#284e67;background:#ddecf8;border-color:#7494ab}.coin.u{background:#f1f5f5;color:#536979;border:1.5px dashed #91a4ae}.line{display:grid;align-items:center;gap:5px;margin:9px 0}.label{font-weight:bold;font-size:16px;line-height:1.55}.tip{color:#486270;font-size:15px;line-height:1.62}.more{display:block;margin-top:17px;font-size:16px}#reset{font-size:16px}.full{width:100%;font-size:17px}.chip{color:#07678a;font-weight:bold}.output .card{font-size:16px}.output h3{margin-top:14px}.output .answer p{font-weight:500}.output .card b{color:#0c536f}#explain{line-height:1.75}.ops .readout p{margin:6px 0 0}.small{font-size:15px}.ops h3{font-size:17px} @media(max-width:1000px){.metric b{font-size:20px}.options button{font-size:15px}}#faces{grid-template-columns:repeat(9,1fr);gap:4px;font-size:clamp(13px,1.35vw,18px)}#number{color:#006e93;font-size:21px}#sample strong{font-size:19px;color:#095872}#sample p{margin:6px 0}#compare>div{display:flex;align-items:center;justify-content:space-between;gap:6px;border-left:4px solid transparent;border-bottom:1px solid #d4e2df;font-size:16px;padding:8px}#compare b{font-size:19px;color:#0b5949;white-space:nowrap}#compare .on{background:#ebf6f2;border-left-color:#138566}
+</style><body><main><header><b><span class="mark">武</span>武辰　·　概率论　14.2 赌徒谬误</b><a href="../index.html">实验目录</a></header>
+<h1>连抛 9 次硬币，1/512 和 1/2 分别在问什么？</h1>
+<div class="ref">建议先读《大白话概率论》第 14.2 节，再来做这个实验。　<a target="_blank" rel="noopener" href="https://wuchen2018.github.io/probability-book/samples/gamblers-fallacy-and-ruin.pdf">读本节样章（PDF）↗</a></div>
+<div class="lead"><p>我拿一枚均匀的硬币连抛 9 次，每次抛出正面的概率都是一半，各次抛掷相互独立。前 8 次我都抛出了正面。要是让你猜第 9 次，你会不会觉得，这回总该出反面了吧？</p>
+<p>你可能还会算一笔账，<strong>连抛 9 次都是正面的概率才 1/512，怎么第 9 次出正面的概率又成了 1/2 呢？</strong></p></div>
+<div class="grid"><section class="ops"><div class="between"><h2>你可以操作</h2><button type="button" class="reset" id="reset">↻ 重来</button></div><p>点“前 8 次都是正面”，看看 9 次抛掷里，还有几次的结果不知道。再点“一次都没看”，比较两个答案。</p>
+<div id="quick" class="options"><button>一次都没看</button><button>前 8 次都是正面</button></div>
+<div class="readout">
+<div id="caption" class="label"></div>
+<div id="faces" class="line" aria-label="9 次抛掷"></div>
+<div class="tip">从左往右是第 1 次到第 9 次。问号表示你还没看这一次的结果。</div></div>
+<label for="known">已知开头连续几次是正面？　<span id="number"></span></label>
+<input id="known" type="range" min="0" max="8" value="0" step="1">
+<div class="between tip"><span>一次都没看</span><span>前 8 次都是正面</span></div>
+<p>程序每组抛 9 次，一共模拟了 10 万组。比如把滑块拖到 7，程序就只看前 7 次全是正面的组，再数一数最后两次也都是正面的有多少组。</p>
+<button id="again" class="full">重新模拟 10 万组</button></section>
+<section class="output"><h2>结果</h2><div id="answer" class="answer" aria-live="polite"></div>
+<p id="explain"></p>
+<h3>这次模拟的结果和理论概率接近吗？</h3>
+<div id="sample" class="card" aria-live="polite"></div>
+<div id="compare"><div><span>一次都没看，9 次全是正面</span><b>1/512</b></div><div><span>前 8 次都是正面，第 9 次也是正面</span><b>1/2</b></div></div>
+<a class="more" href="../gamblers-ruin/index.html">再看看书里加倍下注的例子 →</a></section></div></main>
+<script>'use strict';
+const $=id=>document.getElementById(id);
+function pick(id,i){[...$(id).querySelectorAll('button')].forEach((b,j)=>b.setAttribute('aria-pressed',i===j))}
+const slider=$('known'),fmt=x=>x.toLocaleString('en-US');
+let groups=[];
+function simulate(){
+ groups=Array(10).fill(0);
+ for(let i=0;i<100000;i++){
+   let start=0;
+   for(let j=0;j<9;j++){const head=Math.random()<.5;if(head&&j===start)start++}
+   for(let j=0;j<=start;j++)groups[j]++;
+ }
+}
+function render(){
+ const seen=+slider.value,unknown=9-seen,d=2**unknown,n=groups[seen],all=groups[9];
+ pick('quick',seen===0?0:seen===8?1:-1);
+ $('number').textContent=seen+' 次';
+ $('caption').textContent=seen?'已知前 '+seen+' 次都是正面，还剩 '+unknown+' 次没看。':'9 次的结果都还没看。';
+ $('faces').innerHTML=Array.from({length:9},(_,i)=>'<span class="coin '+(i<seen?'':'u')+'">'+(i<seen?'正':'？')+'</span>').join('');
+ const goal=seen===8?'第 9 次出正面':seen?'最后 '+unknown+' 次全是正面':'9 次全是正面';
+ $('answer').innerHTML='<div class="metric"><span>'+goal+'的概率</span><b>1/'+d+'</b></div>';
+ $('explain').innerHTML=seen===8?'前 8 次已经是正面了。现在你只需要猜第 9 次。硬币还是那枚均匀的硬币，<strong>第 9 次出正面、出反面的机会各占一半。</strong>':(seen?'你已经知道前 '+seen+' 次都是正面了。要让 9 次全是正面，剩下的 '+unknown+' 次还得次次都出正面。':'你一次都还没看。要想 9 次全是正面，每一次都得抛出正面。')+'每次有一半的机会，'+unknown+' 个 1/2 乘起来就是 <strong>1/'+d+'</strong>。';
+ $('sample').innerHTML=(seen?'我们只看前 '+seen+' 次都是正面的记录，留下 <b>'+fmt(n)+' 组</b>。':'没有附加条件，<b>100,000 组</b>全都留下。')+(n?'<p>其中，'+(seen===8?'第 9 次也出正面':seen?'最后 '+unknown+' 次也全是正面':'9 次全是正面')+'的有 <b>'+fmt(all)+' 组</b>。</p><strong>'+fmt(all)+' ÷ '+fmt(n)+' ≈ '+(100*all/n).toFixed(3)+'%</strong><p class="tip">理论概率为 1/'+d+'（'+(seen<3?'约 ':'')+(+(100/d).toFixed(4))+'%）。'+(seen===8?'前 8 次全是正面的通常只有几百组，第 9 次出正面的比例不一定恰好是 50%。':'')+'重新模拟时，这个比例会在理论概率附近波动。</p>':'这批记录里没有符合条件的组，请重新模拟。');
+ [...$('compare').children].forEach((el,i)=>el.classList.toggle('on',seen===i*8));
+}
+slider.oninput=render;
+[...$('quick').children].forEach((b,i)=>b.onclick=()=>{slider.value=8*i;render()});
+$('again').onclick=()=>{simulate();render()};
+$('reset').onclick=()=>{slider.value=0;render()};
+simulate();render();
+</script><!-- wc-feedback:begin --><script data-wc-feedback-bootstrap>(function(){if(location.protocol!=="https:"||!["https://wuchen2018.github.io","https://wuchen2018.pages.dev"].includes(location.origin))return;var s=document.createElement("script");s.src="https://wuchen2018.pages.dev/feedback/widget.js?v=5546016625b88ba4";s.dataset.feedback="{\"origins\":[\"https://wuchen2018.github.io\",\"https://wuchen2018.pages.dev\"],\"api\":\"https://wuchen2018.pages.dev/api/feedback\",\"targets\":[{\"content_id\":\"probability:heads-nine\",\"version\":\"4cafa11efe15cbb6\",\"title\":\"大白话概率论｜14.2 赌徒谬误\",\"kind\":\"interactive\",\"source_url\":\"https://wuchen2018.pages.dev/readers/probability/heads-nine/\"}]}";document.body.appendChild(s);})();</script><!-- wc-feedback:end --></body></html>

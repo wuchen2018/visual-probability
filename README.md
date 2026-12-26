@@ -2,7 +2,7 @@
 
 **通过网页交互理解原理 · 武辰**
 
-43个概率论与统计例子。不用安装软件，也不用写代码，打开网页就能调整参数、拖动图形，观察计算结果怎样变化。
+50个概率论与统计例子。不用安装软件，也不用写代码，打开网页就能调整参数、拖动图形，观察计算结果怎样变化。
 
 **[打开全部交互实验](https://wuchen2018.github.io/visual-probability/)**
 
@@ -29,11 +29,14 @@
 
 | 问题 | 对应小节 |
 | --- | --- |
+| [两个人不可能同时中奖，就说明他们中奖这两件事相互独立吗？](https://wuchen2018.github.io/visual-probability/independent-or-exclusive/) | 3.2.2 |
 | [检测阳性，患病的概率就是 99% 吗？](https://wuchen2018.github.io/visual-probability/bayes/) | 3.4 |
 | [第一回抛出了字，第二回出字的机会会变大吗？](https://wuchen2018.github.io/visual-probability/conditional-independence/) | 3.5.1 |
+| [两枚硬币互不影响，怎么知道第一枚是反面，就能猜中第二枚？](https://wuchen2018.github.io/visual-probability/berkson-coins/) | 3.5.2 |
 | [只看入选的演员，为什么长相和演技会有关系？](https://wuchen2018.github.io/visual-probability/berkson/) | 3.5.2 |
 | [只看住院的人，怎么骨折的人反倒少得肺炎？](https://wuchen2018.github.io/visual-probability/berkson/hospital.html) | 3.5.2 |
 | [小结石和大结石分开看，手术 A 都更成功，合起来怎么输了？](https://wuchen2018.github.io/visual-probability/simpson/) | 3.5.3 |
+| [抛两次硬币，为什么一个答案是 1/3，另一个是 1/2？](https://wuchen2018.github.io/visual-probability/two-children/) | 3.6 |
 | [多知道一个“星期二”，两个都是男孩的机会为什么会变？](https://wuchen2018.github.io/visual-probability/tuesday-boy/) | 3.6 |
 | [只剩两扇门，为什么换门赢车的概率是 2/3？](https://wuchen2018.github.io/visual-probability/monty-hall/) | 3.7 |
 
@@ -52,8 +55,9 @@
 
 | 问题 | 对应小节 |
 | --- | --- |
+| [平均都能摸到 2 个金球，为什么摸到 5 个的概率不同？](https://wuchen2018.github.io/visual-probability/binomial-hypergeometric/) | 6.2、6.4 |
 | [平均每小时来 3 通电话，恰好来 2 通的机会有多大？](https://wuchen2018.github.io/visual-probability/poisson-distribution/) | 6.3 |
-| [平均 20 抽出金，怎么抽完 20 次还没中？](https://wuchen2018.github.io/visual-probability/geometric-distribution/) | 6.5 |
+| [前 19 次都没抽到金卡，第 20 次更容易抽中吗？](https://wuchen2018.github.io/visual-probability/geometric-distribution/) | 6.5 |
 | [已经等了半小时，接下来十分钟还等不到电话的机会有多大？](https://wuchen2018.github.io/visual-probability/exponential/) | 7.2 |
 | [平均身高上下各取一个标准差，能圈住多少人？](https://wuchen2018.github.io/visual-probability/normal-distribution/) | 7.3 |
 | [同一枚硬币，抛得越多，两个人的估计会越接近吗？](https://wuchen2018.github.io/visual-probability/beta/) | 7.5 |
@@ -69,8 +73,11 @@
 | --- | --- |
 | [正面占的比例更接近一半，正反面出现的次数也更接近吗？](https://wuchen2018.github.io/visual-probability/large-numbers/) | 12.1 |
 | [抛硬币只有 0 分和 1 分，钟形曲线是怎么来的？](https://wuchen2018.github.io/visual-probability/central-limit/) | 12.4 |
+| [23 个人里，至少有两个人生日相同的概率怎么就过半了？](https://wuchen2018.github.io/visual-probability/birthdays/) | 14.1 |
+| [连着抛出 20 次正面，到底有多难？](https://wuchen2018.github.io/visual-probability/longest-run/) | 14.1 |
 | [每格平均两颗豆，怎么还会有空格？](https://wuchen2018.github.io/visual-probability/clustering-illusion/) | 14.1 |
-| [加倍下注，本金多 500 倍能多撑几局？](https://wuchen2018.github.io/visual-probability/gamblers-ruin/) | 14.2 |
+| [连抛 9 次硬币，1/512 和 1/2 分别在问什么？](https://wuchen2018.github.io/visual-probability/heads-nine/) | 14.2 |
+| [加倍下注，本金变成原来的 500 倍，能多撑几局？](https://wuchen2018.github.io/visual-probability/gamblers-ruin/) | 14.2 |
 
 ### 熵与信息论
 
@@ -78,7 +85,7 @@
 | --- | --- |
 | [越难抽到的金签，为什么反而让开奖没那么悬？](https://wuchen2018.github.io/visual-probability/entropy/) | 15.1 |
 | [一个人每次都把正反说颠倒，他的消息还有用吗？](https://wuchen2018.github.io/visual-probability/mutual-information/) | 15.2 |
-| [同样两枚硬币，为什么换个方向算就不同？](https://wuchen2018.github.io/visual-probability/kl-divergence/) | 15.3 |
+| [同样两枚硬币，为什么换个方向算，平均扣分会变？](https://wuchen2018.github.io/visual-probability/kl-divergence/) | 15.3 |
 
 ### 样本、估计、检验与回归
 

@@ -1,0 +1,60 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>两枚硬币互不影响，怎么知道第一枚是反面，就能猜中第二枚？ · 武辰</title>
+<style>
+
+*{box-sizing:border-box}body{margin:0;color:#173949;background:#f7f9f7;font:18px/1.72 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1210px;padding:0 26px 46px;margin:auto}header,.between{display:flex;justify-content:space-between;align-items:center;gap:10px}header{border-bottom:1px solid #c9dbd9;padding:18px 0;color:#365462;font-size:16px}a{color:#07688a;text-underline-offset:4px}header a{white-space:nowrap}.mark,h2{display:inline-block;border-radius:5px;padding:2px 9px;background:#116857;color:white;font-size:17px}h2{margin:0}.mark{margin-right:10px}h1{font-size:clamp(26px,3vw,38px);line-height:1.35;margin:25px 0 8px;letter-spacing:-.02em}p{margin:.65em 0}p:last-child{margin-bottom:0}.lead{max-width:58em;font-size:19px;margin:15px 0 22px}.ref,small,.small{color:#486270;font-size:16px;line-height:1.6}.grid{display:grid;grid-template-columns:46% 54%;border:1px solid #ccdcdb;border-radius:15px;overflow:hidden;background:white}section{padding:23px;min-width:0}.ops{background:#fff6df;border-right:1px solid #eed9ad}.ops h2{background:#ffebba;color:#854100;border:1px solid #eabe6a}button,input{font:inherit;cursor:pointer;accent-color:#006c90}button{padding:8px 13px;line-height:1.45;min-height:44px;border-radius:8px;border:1.5px solid #b7771b;background:white;color:#065b78;font-weight:bold;transition:background .12s}button:hover{box-shadow:inset 0 0 0 1px #057091}button[aria-pressed=true],button.primary{background:#006b8c;color:white;border-color:#006b8c}button:focus-visible,input:focus-visible{outline:3px solid #115ea2;outline-offset:3px}button.reset{border:0;background:none;padding:0 5px;font-size:16px}.options{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.options button{flex:1}input[type=range]{width:100%;margin:6px 0 0;height:32px}label{font-weight:bold}h3{font-size:18px;margin:15px 0 6px}.answer{background:#e6f5ef;color:#0b5948;padding:13px 16px;border-left:4px solid #178467;font-weight:700;font-size:20px;line-height:1.55;margin:12px 0}.readout{background:#fff;border:1px solid #e2cdac;border-radius:8px;padding:12px 14px;margin:12px 0}.card{background:#f1f6f7;padding:12px 15px;border-radius:9px;margin:13px 0}.card p:first-child,.readout p:first-child{margin-top:0}table{width:100%;border-collapse:collapse;text-align:center;font-size:17px}th,td{border-bottom:1px solid #cededc;padding:7px 4px}th{font-weight:600}tr.now{background:#e4f6f0;color:#115b48}details{font-size:16px;margin-top:14px;color:#375766}summary{color:#086788;cursor:pointer;font-weight:bold}details[open] summary{margin-bottom:8px}
+@media(max-width:850px){main{padding:0 14px 30px}header{font-size:14px}body,.lead{font-size:17px}.grid{display:block}section{padding:16px}.ops{border-right:none;border-bottom:1px solid #eed9ad}.answer{font-size:18px}button{font-size:16px;padding:7px 9px}.mark{display:none}table{font-size:15px}h1{margin-top:18px}}
+
+.lead{font-size:18px;max-width:none;margin:13px 0 20px}.lead p{margin:7px 0}.lead strong{color:#084d64}.ops p,.output p{font-size:17px}.options button{font-size:16px;padding:9px 6px}.options{gap:7px}.readout{margin:14px 0}.answer{font-size:19px}.metric{display:flex;align-items:center;justify-content:space-between;gap:8px;line-height:1.5}.metric b{color:#0b614e;font-size:25px;white-space:nowrap}.metric+.metric{margin-top:12px}.pc{font-variant-numeric:tabular-nums;white-space:nowrap}.coin{border-radius:50%;display:inline-grid;place-items:center;border:1.5px solid #a36b15;color:#704600;line-height:1;aspect-ratio:1;background:#ffe294;box-shadow:inset 0 0 0 2px #fffa;font-weight:700}.coin.r{color:#284e67;background:#ddecf8;border-color:#7494ab}.coin.u{background:#f1f5f5;color:#536979;border:1.5px dashed #91a4ae}.line{display:grid;align-items:center;gap:5px;margin:9px 0}.label{font-weight:bold;font-size:16px;line-height:1.55}.tip{color:#486270;font-size:15px;line-height:1.62}.more{display:block;margin-top:17px;font-size:16px}#reset{font-size:16px}.full{width:100%;font-size:17px}.chip{color:#07678a;font-weight:bold}.output .card{font-size:16px}.output h3{margin-top:14px}.output .answer p{font-weight:500}.output .card b{color:#0c536f}#explain{line-height:1.75}.ops .readout p{margin:6px 0 0}.small{font-size:15px}.ops h3{font-size:17px} @media(max-width:1000px){.metric b{font-size:20px}.options button{font-size:15px}}#given button{flex:1.35}#given button:first-child{flex:.7}.coin{width:35px;font-size:17px}.drop .coin{opacity:.55;filter:grayscale(.7)}#rows td{padding:5px}#rows td:last-child{font-size:16px;width:43%}.stay td:last-child{font-weight:bold;color:#116652}.drop td:last-child{color:#687886}.readout th{font-size:15px}.selected{background:#d8f3e8;color:#0c5f4d;box-shadow:inset 0 0 0 2px #23836b}.compare td{font-weight:bold;font-size:18px;padding:10px 3px}.compare td:first-child{text-align:left;font-size:16px;font-weight:500}.compare th:first-child{text-align:left}#explain b{color:#0b5b49}.ops h3{margin:11px 0 0}.ops .options{margin:6px 0 11px}.readout{margin:14px 0 0}#filter button+button{flex:2.2}.compare th:last-child{width:34%;font-size:15px}.compare th{font-size:16px}
+</style><body><main><header><b><span class="mark">武</span>武辰　·　概率论　3.5.2 伯克森悖论</b><a href="../index.html">实验目录</a></header>
+<h1>两枚硬币互不影响，怎么知道第一枚是反面，就能猜中第二枚？</h1>
+<div class="ref">建议先读《大白话概率论》第 3.5.2 节，再来做这个实验。　<a target="_blank" rel="noopener" href="https://wuchen2018.github.io/probability-book/samples/conditional-independence-and-paradoxes.pdf#page=4">读本节样章（PDF）↗</a></div>
+<div class="lead"><p>我拿两枚均匀的硬币，每枚抛一次，算一轮。两枚硬币互不影响。我抛了很多轮，从中随机挑一轮。假如我告诉你第一枚是反面，你猜第二枚是正面还是反面？</p>
+<p>现在我把记录整理一下，<strong>凡是两枚都是反面的，我都删掉。</strong>我从剩下的记录里随机挑一轮，告诉你第一枚是反面。这回，你能确定第二枚是哪一面了吗？</p></div>
+<div class="grid"><section class="ops"><div class="between"><h2>你可以操作</h2><button type="button" class="reset" id="reset">↻ 重来</button></div><p>先点“第一枚是反面”，再点“删掉两枚都是反面的记录”。看看右边第二枚出正面的概率有没有变。</p>
+<h3>你知道第一枚的结果吗？</h3>
+<div class="options" id="given"><button>不知道</button><button>第一枚是正面</button><button>第一枚是反面</button></div>
+<h3>我把哪些记录拿给你看？</h3>
+<div class="options" id="filter"><button>全部记录</button><button>删掉两枚都是反面的记录</button></div>
+<div class="readout">
+<div class="label">每轮有四种可能，原本都一样容易出现。</div>
+<table><thead><tr><th>第一枚</th><th>第二枚</th><th>这一轮还看吗？</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="tip" id="reason"></p></div></section>
+<section class="output"><h2>结果</h2><div class="answer" aria-live="polite"><div class="metric"><span>第二枚是正面的概率</span><b id="answer"></b></div><p id="why"></p></div>
+<h3>第一枚的结果能帮你猜第二枚吗？</h3>
+<table class="compare"><thead><tr><th>你知道什么？</th><th>全部记录</th><th>删掉两枚都是反面的记录后</th></tr></thead><tbody id="compare"></tbody></table>
+<p class="tip">表里的数都表示第二枚是正面的概率。浅绿色标出你现在选的情况。</p>
+<p id="explain"></p>
+<a class="more" href="../berkson/index.html">换成书里的例子，看看导演挑演员时会发生什么 →</a></section></div></main>
+<script>'use strict';
+const $=id=>document.getElementById(id);
+function pick(id,i){[...$(id).querySelectorAll('button')].forEach((b,j)=>b.setAttribute('aria-pressed',i===j))}
+const pairs=[['正','正'],['正','反'],['反','正'],['反','反']];
+let first=0,cut=0;
+const faces=['','正','反'];
+const coin=f=>'<span class="coin '+(f==='反'?'r':'')+'">'+f+'</span>';
+function take([a,b],i,j){
+ if(j&&a==='反'&&b==='反')return '已删掉';
+ if(i&&a!==faces[i])return '第一枚不符';
+ return '';
+}
+function stats(i,j){
+ const left=pairs.filter(v=>!take(v,i,j));
+ const heads=left.filter(v=>v[1]==='正').length;
+ return {n:left.length,num:heads,label:heads===left.length?'100%':heads*2===left.length?'1/2':heads+'/'+left.length};
+}
+function render(){
+ pick('given',first);pick('filter',cut);
+ const s=stats(first,cut);
+ $('rows').innerHTML=pairs.map(pair=>{
+  const no=take(pair,first,cut);
+  return '<tr class="'+(no?'drop':'stay')+'"><td>'+coin(pair[0])+'</td><td>'+coin(pair[1])+'</td><td>'+(no?'× '+no:'✓ 留下')+'</td></tr>';
+ }).join('');
+ $('answer').textContent=s.label;
+ $('why').textContent=s.n===1?'只剩下一种可能。第一枚是反面，第二枚一定是正面。':'剩下 '+s.n+' 种可能，其中 '+s.num+' 种的第二枚是正面。';
+ $('reason').textContent=!cut?(first?'你已经知道第一枚是'+faces[first]+'面，所以只看符合这一点的两行。':'我没有删掉任何记录，你也还没看第一枚，四行都留下。'):'我删的是最后一行。'+(first===2?'你还知道第一枚是反面，所以只有第三行符合条件。':first===1?'你只看第一枚是正面的两行。这两行都还在。':'剩下的三行都至少有一枚是正面。');
+ $('compare').innerHTML=['不知道第一枚的结果','第一枚是正面','第一枚是反面'].map((t,i)=>'<tr><td>'+t+'</td>'+[0,1].map(j=>'<td class="'+(i===first&&j===cut?'selected':'')+'">'+stats(i,j).label+'</td>').join('')+'</tr>').join('');
+ $('explain').innerHTML=!cut?'在全部记录里，无论第一枚是正面还是反面，第二枚是正面的概率都是 <b>1/2</b>。知道第一枚的结果，对你猜第二枚没有帮助。':!first?'你还不知道第一枚的结果。只排除了两枚都是反面的情况，剩下的三行里有两行的第二枚是正面，所以概率是 <b>2/3</b>。再点“第一枚是反面”，会变成多少？':first===2?'如果第二枚也是反面，这一轮早就被我删掉了。<b>你能猜中第二枚，是因为你知道我删过哪些记录。</b>在我留下的记录里，两枚硬币的结果就不独立了。':'只看我留下的记录，第一枚是正面时，第二枚出正面的概率是 <b>1/2</b>。第一枚是反面时，这个概率变成 <b>100%</b>。在我选出来的记录里，两枚硬币的结果就不独立了。';
+}
+for(const id of ['given','filter'])[...$(id).children].forEach((b,i)=>b.onclick=()=>{if(id==='given')first=i;else cut=i;render()});
+$('reset').onclick=()=>{first=0;cut=0;render()};render();
+</script><!-- wc-feedback:begin --><script data-wc-feedback-bootstrap>(function(){if(location.protocol!=="https:"||!["https://wuchen2018.github.io","https://wuchen2018.pages.dev"].includes(location.origin))return;var s=document.createElement("script");s.src="https://wuchen2018.pages.dev/feedback/widget.js?v=5546016625b88ba4";s.dataset.feedback="{\"origins\":[\"https://wuchen2018.github.io\",\"https://wuchen2018.pages.dev\"],\"api\":\"https://wuchen2018.pages.dev/api/feedback\",\"targets\":[{\"content_id\":\"probability:berkson-coins\",\"version\":\"1aef098791a16578\",\"title\":\"大白话概率论｜3.5.2 伯克森悖论\",\"kind\":\"interactive\",\"source_url\":\"https://wuchen2018.pages.dev/readers/probability/berkson-coins/\"}]}";document.body.appendChild(s);})();</script><!-- wc-feedback:end --></body></html>

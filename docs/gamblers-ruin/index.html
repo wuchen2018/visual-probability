@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>加倍下注，本金多 500 倍能多撑几局？ · 武辰</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>加倍下注，本金变成原来的 500 倍，能多撑几局？ · 武辰</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#17354a;--muted:#486477;--line:#d7e2e7;--blue:#006d95;--green:#086954}
@@ -115,7 +115,7 @@ input[type=range]{width:100%;accent-color:#86520e;height:30px}
 <body>
 <header><strong><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#006d95"/><path d="M6 10q7-2 12 2 5-4 12-2v16q-7-2-12 2-5-4-12-2Z" fill="#f7fcff"/><path d="M18 12v16" stroke="#006d95" stroke-width="2"/><path d="M23 6v12l3-2 3 2V6" fill="#ffc060"/></svg>武辰</strong><span>概率论 · 第 14 章</span><a style="font-size:16px;color:#006683;white-space:nowrap" href="../index.html">实验目录</a></header>
 <main>
-<h1 id="start">加倍下注，本金多 500 倍能多撑几局？</h1><div class="wc-reading"><span>建议先读《大白话概率论》第 14.2 节，再来做这个实验。</span><a target="_blank" rel="noopener" href="https://wuchen2018.github.io/probability-book/samples/gamblers-fallacy-and-ruin.pdf">读本节样章（PDF）↗</a></div>
+<h1 id="start">加倍下注，本金变成原来的 500 倍，能多撑几局？</h1><div class="wc-reading"><span>建议先读《大白话概率论》第 14.2 节，再来做这个实验。</span><a target="_blank" rel="noopener" href="https://wuchen2018.github.io/probability-book/samples/gamblers-fallacy-and-ruin.pdf">读本节样章（PDF）↗</a></div>
 <p class="lead">你带着一笔本金去赌。每局输赢的机会各一半，各局互不影响，赢了净赚押上的钱，输了就赔掉这笔钱。你打算从 1 元押起：输一局，下一局就押双倍；赢一局就收手，下一轮再从 1 元押起。照这个办法，只要哪一局赢了，前面输掉的钱就都回来了，还能多赚 1 元。但这有个前提：你得押得起下一注。</p>
 <p class="lead">书里的例子是带 20 元。你来改本金，看看带多少钱能撑住几局连输，再算算这个办法平均下来能赚多少。</p>
 <div class="mobile-live" id="mobile-live" aria-hidden="true"></div>
@@ -130,7 +130,7 @@ input[type=range]{width:100%;accent-color:#86520e;height:30px}
   </div>
   <p class="marks">下面三个挑战不用提交：做到了，页面会自动打勾。</p>
   <div class="challenges">
-   <div class="ch-card" id="ch1"><strong>挑战一：把本金从 20 元调到 1 万元，看本金多了 500 倍，能多撑几局</strong><span class="ch-status" id="ch1-status">未达成</span><p class="ch-prog" id="ch1-prog"></p><p class="ch-fb" id="ch1-fb"></p></div><div class="ch-card" id="ch2"><strong>挑战二：找一个本金，让一直玩 100 轮都不出事的机会超过 99%</strong><span class="ch-status" id="ch2-status">未达成</span><p class="ch-prog" id="ch2-prog"></p><p class="ch-fb" id="ch2-fb"></p></div><div class="ch-card" id="ch3"><strong>挑战三：把本金调到 10 万元，看平均每轮能赚多少</strong><span class="ch-status" id="ch3-status">未达成</span><p class="ch-prog" id="ch3-prog"></p><p class="ch-fb" id="ch3-fb"></p></div>
+   <div class="ch-card" id="ch1"><strong>挑战一：把本金从 20 元调到 1 万元，看本金变成了原来的 500 倍，能多撑几局</strong><span class="ch-status" id="ch1-status">未达成</span><p class="ch-prog" id="ch1-prog"></p><p class="ch-fb" id="ch1-fb"></p></div><div class="ch-card" id="ch2"><strong>挑战二：找一个本金，让一直玩 100 轮都不出事的机会超过 99%</strong><span class="ch-status" id="ch2-status">未达成</span><p class="ch-prog" id="ch2-prog"></p><p class="ch-fb" id="ch2-fb"></p></div><div class="ch-card" id="ch3"><strong>挑战三：把本金调到 10 万元，看平均每轮能赚多少</strong><span class="ch-status" id="ch3-status">未达成</span><p class="ch-prog" id="ch3-prog"></p><p class="ch-fb" id="ch3-fb"></p></div>
   </div>
  </aside>
  <div class="view">
@@ -152,7 +152,7 @@ input[type=range]{width:100%;accent-color:#86520e;height:30px}
   </div>
   <details id="explain"><summary>连输了几局，下一局该赢了吗？这一页简化了什么？</summary>
    <p>不会。每局输赢各一半，各局互不影响，前面连输了几局，下一局赢的机会还是一半。觉得“输了这么多局，该赢了”，就是书里说的赌徒谬误。加倍下注的人心里常有这个念头，但硬币不记得前面的结果。</p>
-   <p>“一直玩 100 轮”是按概率算的，不是随机模拟：每赢一轮，本金多 1 元，能押的注数也可能跟着多一注，程序把这些都算进去了。平均最后剩多少钱，是把每一种结局按它出现的机会加权平均。</p>
+   <p>赢了就拿着新本金开始下一轮，押不起就停，手里剩的钱留着。程序按这个规则计算最多玩 100 轮的结果，不是随机模拟：每赢一轮，本金多 1 元，能押的注数也可能跟着多一注，程序把这些都算进去了。平均最后剩多少钱，是把每一种结局按它出现的机会加权平均。</p>
    <p>这一页做了简化：赌场不限注，你也不会中途改主意；每局只有输赢两种结果，没有平局，也不抽水。真实的赌场要抽水，这时平均每轮就是亏的。</p>
   </details>
  </div>
@@ -190,11 +190,11 @@ function render() {
   $('reading').textContent = '带 ' + yuan(B) + '，最多能连着押 ' + k + ' 注：' + sumTxt + ' ＝ ' + lost + ' 元。连输 ' + k + ' 局以后，手里只剩 ' + left + ' 元，第 ' + (k + 1) + ' 局要押 ' + next + ' 元，押不起了。';
   $('acct').innerHTML = '<span>一轮赚 1 元的机会</span><b>1 − 1/' + next + ' ≈ ' + pc(1 - q) + '</b>' +
     '<span>一轮出事、输掉 ' + lost + ' 元的机会</span><b>1/' + next + ' ≈ ' + pc(q) + '</b>' +
-    '<span>平均每轮赚多少</span><b>' + pc(1 - q).replace('%', '') + '% × 1 − 1/' + next + ' × ' + lost + ' ＝ 0 元</b>' +
+    '<span>平均每轮赚多少</span><b>' + '(1 − 1/' + next + ') × 1 − 1/' + next + ' × ' + lost + ' ＝ 0 元</b>' +
     '<span>一直玩 100 轮都不出事的机会</span><b>' + pc(R100.P) + '</b>' +
     '<span>玩 100 轮，平均最后剩多少钱</span><b>' + (Math.round(R100.E * 100) / 100) + ' 元</b>';
   let why = '要能连着押 k 注，本金至少得有 1 ＋ 2 ＋ 4 ＋ … ＋ 2 的 (k − 1) 次方，也就是 2 的 k 次方减 1 元。每多押一注，这一注就比前面所有注加起来还多 1 元，要的本金也就差不多翻一倍。';
-  if (B !== 20) why += '比起带 20 元，本金多了 ' + B / 20 + ' 倍，只多撑了 ' + (k - 4) + ' 局。';
+  if (B !== 20) why += '本金变成了 20 元的 ' + B / 20 + ' 倍，只多撑了 ' + (k - 4) + ' 局。';
   why += '一轮里，赢了只多赚 1 元，出事一次就输掉 ' + lost + ' 元。出事的机会是 1/' + next + '，正好把赚的那 1 元抵掉，平均每轮赚 0 元。';
   $('why').textContent = why;
   $('mobile-live').innerHTML = nw('本金 ' + yuan(B)) + ' ｜ ' + nw('能连押 ' + k + ' 注') + ' ｜ ' + nw('100 轮不出事 ' + pc(R100.P));
@@ -206,9 +206,9 @@ function render() {
     $(id + '-prog').textContent = done ? '' : (prog || '');
   };
 
-  set('ch1', c1, '做到了。带 20 元能连押 4 注，带 1 万元能连押 13 注。本金多了 500 倍，只多撑 9 局。连押 k 注要 2 的 k 次方减 1 元，每多押一注，要的钱就差不多翻一倍；500 倍差不多是 2 的 9 次方（512），所以只多出 9 注。', '现在是 ' + yuan(B) + '，把滑块拖到 1 万元。');
+  set('ch1', c1, '做到了。带 20 元能连押 4 注，带 1 万元能连押 13 注。本金变成了原来的 500 倍，只多撑 9 局。连押 k 注要 2 的 k 次方减 1 元，每多押一注，要的钱就差不多翻一倍；500 倍差不多是 2 的 9 次方（512），所以只多出 9 注。', '现在是 ' + yuan(B) + '，把滑块拖到 1 万元。');
   set('ch2', c2, '做到了。滑块上的金额里，要到 2 万元，一直玩 100 轮都不出事的机会才超过 99%。按同样的算法，不在滑块上的 16319 元其实就够了。就算平平安安玩完了，也只多赚 100 元。而 1 万元时还有 1% 多一点的机会出事，一出事就输掉 8191 元。', '现在是 ' + pc(R100.P) + '，本金再往右拖。');
-  set('ch3', c3, '做到了。带 10 万元，一轮出事的机会只有 1/65536，但一出事就输掉 65535 元，抵得上 65535 轮的收入。两边一抵，平均每轮还是 0 元。本金再多，也只是把常见的小赚和极少见的大输换了个比例，平均下来一分不多。一直玩下去不收手，迟早会碰上一次押不起的连输。', '把滑块拖到最右边。');
+  set('ch3', c3, '做到了。带 10 万元，一轮出事的机会只有 1/65536，但一出事就输掉 65535 元，抵得上 65535 轮的收入。两边一抵，平均每轮还是 0 元。本金再多，也只是把常见的小赚和极少见的大输换了个比例，平均下来一分不多。如果你一直玩下去，最终遇到一次押不起下一注的概率是 1。', '把滑块拖到最右边。');
   
   const nowDone = [c1, c2, c3], fresh = [];
   nowDone.forEach((x, j) => { if (x && !prevDone[j]) fresh.push('挑战' + '一二三'[j]); });
@@ -223,4 +223,4 @@ render();
 
 })();
 </script>
-<!-- wc-feedback:begin --><script data-wc-feedback-bootstrap>(function(){if(location.protocol!=="https:"||!["https://wuchen2018.github.io","https://wuchen2018.pages.dev"].includes(location.origin))return;var s=document.createElement("script");s.src="https://wuchen2018.pages.dev/feedback/widget.js?v=5546016625b88ba4";s.dataset.feedback="{\"origins\":[\"https://wuchen2018.github.io\",\"https://wuchen2018.pages.dev\"],\"api\":\"https://wuchen2018.pages.dev/api/feedback\",\"targets\":[{\"content_id\":\"probability:gamblers-ruin\",\"version\":\"e0e14fc925267a83\",\"title\":\"大白话概率论｜14.2 赌徒谬误与赌徒输光定理\",\"kind\":\"interactive\",\"source_url\":\"https://wuchen2018.pages.dev/readers/probability/gamblers-ruin/\"}]}";document.body.appendChild(s);})();</script><!-- wc-feedback:end --></body></html>
+<!-- wc-feedback:begin --><script data-wc-feedback-bootstrap>(function(){if(location.protocol!=="https:"||!["https://wuchen2018.github.io","https://wuchen2018.pages.dev"].includes(location.origin))return;var s=document.createElement("script");s.src="https://wuchen2018.pages.dev/feedback/widget.js?v=5546016625b88ba4";s.dataset.feedback="{\"origins\":[\"https://wuchen2018.github.io\",\"https://wuchen2018.pages.dev\"],\"api\":\"https://wuchen2018.pages.dev/api/feedback\",\"targets\":[{\"content_id\":\"probability:gamblers-ruin\",\"version\":\"c68dc86f229354e5\",\"title\":\"大白话概率论｜14.2 赌徒谬误与赌徒输光定理\",\"kind\":\"interactive\",\"source_url\":\"https://wuchen2018.pages.dev/readers/probability/gamblers-ruin/\"}]}";document.body.appendChild(s);})();</script><!-- wc-feedback:end --></body></html>

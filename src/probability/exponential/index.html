@@ -110,7 +110,7 @@ footer a{color:var(--blue)}
 <header><strong><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#006d95"/><path d="M6 10q7-2 12 2 5-4 12-2v16q-7-2-12 2-5-4-12-2Z" fill="#f7fcff"/><path d="M18 12v16" stroke="#006d95" stroke-width="2"/><path d="M23 6v12l3-2 3 2V6" fill="#ffc060"/></svg>武辰</strong><span>概率论 · 7.2 指数分布的无记忆性</span><a style="font-size:16px;color:#006683;white-space:nowrap" href="../index.html">实验目录</a></header>
 <main>
 <h1>已经等了半小时，接下来十分钟还等不到电话的机会有多大？</h1><div class="wc-reading"><span>建议先读《大白话概率论》第 7.2 节，再来做这个实验。</span><a target="_blank" rel="noopener" href="https://wuchen2018.github.io/probability-book/samples/exponential-distribution.pdf">读本节样章（PDF）↗</a></div>
-<p class="lead">假设总机平均每小时接到 3 通电话。电话随时可能打来，每小时平均 3 通这个数一直不变，前一段时间有没有来电，也不影响后一段时间。满足这几个条件时，书里说，从开始等到第一通电话打来的时间就服从指数分布。你已经守着电话等了一阵，一通都没来。很多人会觉得：等了这么久，电话也该来了。那么，接下来十分钟还等不到电话的机会，会比刚坐下时小吗？我们来模拟看看：下面有 1000 个人和你一样，同时坐下来等第一通电话，你来找找看。</p>
+<p class="lead">假设总机平均每小时接到 3 通电话。电话一通一通地打来，平均来电速度始终不变。任意几个互不重叠的时段里，来电的次数相互独立。满足这几个条件时，书里说，从开始等到第一通电话打来的时间就服从指数分布。你已经守着电话等了一阵，一通都没来。很多人会觉得：等了这么久，电话也该来了。那么，接下来十分钟还等不到电话的机会，会比刚坐下时小吗？我们来模拟看看：电脑模拟 1000 个人各自守着一部电话。每部电话都按上面的规律独立来电。</p>
 
 <section class="lab" aria-label="指数分布无记忆性模拟实验">
   <aside>
@@ -128,10 +128,10 @@ footer a{color:var(--blue)}
     </div>
 
     <div class="ctrl-block" id="guess-box">
-      <p class="ctrl-title">先猜一下：已经等了半小时的人里，再等十分钟还接不到电话的，比刚坐下时多、少，还是差不多？</p>
+      <p class="ctrl-title">先猜一下：只看已经等了半小时的人，再等十分钟还接不到电话的比例，比刚坐下时高、低，还是差不多？</p>
       <div class="btns row3">
-        <button type="button" id="guess-more" data-guess="多" aria-pressed="false">多</button>
-        <button type="button" id="guess-less" data-guess="少" aria-pressed="false">少</button>
+        <button type="button" id="guess-more" data-guess="高" aria-pressed="false">高</button>
+        <button type="button" id="guess-less" data-guess="低" aria-pressed="false">低</button>
         <button type="button" id="guess-same" data-guess="差不多" aria-pressed="false">差不多</button>
       </div>
       <p class="guess-hint" id="guess-hint" hidden></p>
@@ -158,7 +158,7 @@ footer a{color:var(--blue)}
           <strong>挑战一（等电话）</strong>
           <span class="ch-status" id="ch1-status">进行中</span>
         </div>
-        <p>试着找一个“已经等了”的时间，让“再等 10 分钟也接不到”的比例明显变小（比如低于 50%）。先说好，这样的时间可能根本找不到：至少试 3 个时间，最早和最晚相差 15 分钟以上，比一比就行。</p>
+        <p>先在 0 分钟时点“再等 10 分钟”，再试试已经等了 15 分钟和 30 分钟的人。还在等的人越来越少，接下来十分钟没接到电话的比例也会越来越小吗？你可以任选三个时间，最早和最晚至少相差 15 分钟。</p>
       </div>
       <div class="ch-card" id="ch2">
         <div class="ch-head">
@@ -174,7 +174,7 @@ footer a{color:var(--blue)}
     <div class="out" aria-live="polite">
       <div class="topline">
         <span class="tag see">结果</span>
-        <span class="q">还在等的人里，再等十分钟也接不到的占多少？</span>
+        <span class="q" id="questionLeft">还在等的人里，再等十分钟也接不到的占多少？</span>
       </div>
       <div class="reading" id="reading"></div>
       <div class="why" id="why"></div>
@@ -196,7 +196,7 @@ footer a{color:var(--blue)}
 
     <div class="cond-box">
       <div class="cond-title" id="cond-title">把还在等的 1000 人当成 100%</div>
-      <div class="cond-empty" id="cond-empty">点左侧“再等 10 分钟”，这里会画出还在等的人里，没接到和接到的比例。</div>
+      <div class="cond-empty" id="cond-empty">点“再等 10 分钟”，这里会画出还在等的人里，没接到和接到的比例。</div>
       <div id="cond-visual" hidden>
         <div class="cond-bar" role="img" aria-label="还在等的人再等 10 分钟的结果比例条">
           <div class="cond-seg still" id="cond-still" style="width:0%"></div>
@@ -223,7 +223,7 @@ footer a{color:var(--blue)}
         </thead>
         <tbody id="log-body"></tbody>
       </table>
-      <p class="small-note log-fluct" id="log-fluct" hidden>这 1000 个人是随机抽的，每次的比例会在 6 成上下晃几个百分点，这是随机造成的，不是规律变了。想看得更稳，可以点“重新抽一批人”多试几次。</p>
+      <p class="small-note log-fluct" id="log-fluct" hidden>电脑随机模拟了 1000 个人。每次只统计当时还在等的人，这些人中再等十分钟也接不到电话的比例通常在六成上下浮动。想看得更稳，可以点“重新抽一批人”多试几次。</p>
     </div>
 
     <details>
@@ -345,6 +345,7 @@ footer a{color:var(--blue)}
     const verbGot = isPhone ? '接到' : '等到';
     const verbShort = isPhone ? '接' : '等';
 
+    document.getElementById('questionLeft').textContent=isPhone?'还在等电话的人里，再等十分钟也接不到的占多少？':'还在等公交的人里，再等十分钟也没等到车的占多少？';
     valS.textContent = s + ' 分钟';
     btnPhone.setAttribute('aria-pressed', String(isPhone));
     btnBus.setAttribute('aria-pressed', String(!isPhone));
@@ -386,13 +387,19 @@ footer a{color:var(--blue)}
     const condEmpty = document.getElementById('cond-empty');
     const condVisual = document.getElementById('cond-visual');
     const lines = [];
+    if (!alive) {
+      document.getElementById('cond-title').textContent = '这一批人都已经等到了。';
+      condEmpty.hidden=false; condVisual.hidden=true;
+      reading.textContent=condEmpty.textContent='没有人还在等，分母是 0，算不出这个比例。请换一批人或缩短已等待的时间。';
+      why.innerHTML='';renderLog();return;
+    }
 
     if (!pushed) {
       condEmpty.hidden = false;
-      condEmpty.textContent = '点左侧“再等 10 分钟”，这里会画出还在等的 ' + alive + ' 人里，没' + verbGot + '和' + verbGot + '了的比例。';
+      condEmpty.textContent = '点“再等 10 分钟”，这里会画出还在等的 ' + alive + ' 人里，没' + verbGot + '和' + verbGot + '了的比例。';
       condVisual.hidden = true;
       reading.textContent = '已经等了 ' + s + ' 分钟，还在等的有 ' + alive + ' 人。';
-      lines.push('请点左侧“再等 10 分钟”，看这 ' + alive + ' 人里有多少人还' + verbShort + '不到。');
+      lines.push('请点“再等 10 分钟”，看这 ' + alive + ' 人里有多少人还' + verbShort + '不到。');
     } else {
       condEmpty.hidden = true;
       condVisual.hidden = false;
@@ -431,8 +438,8 @@ footer a{color:var(--blue)}
         const row0g = phoneLog.find(r => r.s === 0);
         const baseTxt = row0g ? '刚坐下时是 ' + row0g.pct.toFixed(1) + '%' : '按公式算刚坐下时是 60.65%';
         const baseVal = row0g ? row0g.pct : 60.65;
-        const rel = Math.abs(pct - baseVal) <= 5 ? '差不多' : (pct > baseVal ? '更多' : '更少');
-        lines.push('你刚才猜的是“' + guess + '”。这一批人里，已经等了半小时的是 ' + pctStr + '%，' + baseTxt + '，' + rel + '。');
+        const rel = Math.abs(pct - baseVal) <= 5 ? '差不多' : (pct > baseVal ? '更高' : '更低');
+        lines.push('你刚才猜的是“' + guess + '”。这一批人里，已经等了半小时的人再等十分钟还没接到电话的比例是 ' + pctStr + '%，' + baseTxt + '，' + rel + '。');
       }
 
       if (isPhone && phoneLog.length >= 3) {
@@ -440,7 +447,7 @@ footer a{color:var(--blue)}
         const span = Math.max(...ss) - Math.min(...ss);
         if (span >= 15) {
           ch1Done = true;
-          lines.push('你试了 ' + phoneLog.length + ' 个不同的已等分钟数，比例一直在 6 成上下。就算等了半小时，还在等的人里也有大约 6 成再等十分钟接不到，跟刚坐下时一样。书里把这叫作指数分布的无记忆性：前面等了多久，不影响接下来。');
+          lines.push('你试了 ' + phoneLog.length + ' 个不同的等待时间。电脑每次都只在还没接到电话的人里算比例，这个比例会随抽样波动。为什么理论概率一直是 60.65%？因为前面没来电话，跟接下来十分钟有没有电话相互独立。书里把这个性质叫作指数分布的无记忆性。');
         }
       }
 
@@ -451,7 +458,7 @@ footer a{color:var(--blue)}
     }
 
     ch1.classList.toggle('done', ch1Done);
-    ch1Status.textContent = ch1Done ? '✓ 已验证（找不到）' : '进行中';
+    ch1Status.textContent = ch1Done ? '✓ 已比较三个时间' : '进行中';
     ch2.classList.toggle('done', ch2Done);
     ch2Status.textContent = ch2Done ? '✓ 已找到' : '未达成';
 
@@ -504,7 +511,7 @@ footer a{color:var(--blue)}
       }
     }
     pushed = true;
-    recordLog(s, alive, still);
+    if(alive) recordLog(s, alive, still);
     update(true);
   });
 
@@ -542,5 +549,5 @@ footer a{color:var(--blue)}
   update(false);
 })();
 </script>
-<!-- wc-feedback:begin --><script data-wc-feedback-bootstrap>(function(){if(location.protocol!=="https:"||!["https://wuchen2018.github.io","https://wuchen2018.pages.dev"].includes(location.origin))return;var s=document.createElement("script");s.src="https://wuchen2018.pages.dev/feedback/widget.js?v=5546016625b88ba4";s.dataset.feedback="{\"origins\":[\"https://wuchen2018.github.io\",\"https://wuchen2018.pages.dev\"],\"api\":\"https://wuchen2018.pages.dev/api/feedback\",\"targets\":[{\"content_id\":\"probability:exponential\",\"version\":\"50c05a2945d9a27b\",\"title\":\"大白话概率论｜7.2 指数分布的无记忆性\",\"kind\":\"interactive\",\"source_url\":\"https://wuchen2018.pages.dev/readers/probability/exponential/\"}]}";document.body.appendChild(s);})();</script><!-- wc-feedback:end --></body>
+<!-- wc-feedback:begin --><script data-wc-feedback-bootstrap>(function(){if(location.protocol!=="https:"||!["https://wuchen2018.github.io","https://wuchen2018.pages.dev"].includes(location.origin))return;var s=document.createElement("script");s.src="https://wuchen2018.pages.dev/feedback/widget.js?v=5546016625b88ba4";s.dataset.feedback="{\"origins\":[\"https://wuchen2018.github.io\",\"https://wuchen2018.pages.dev\"],\"api\":\"https://wuchen2018.pages.dev/api/feedback\",\"targets\":[{\"content_id\":\"probability:exponential\",\"version\":\"eca7e1150544a2d3\",\"title\":\"大白话概率论｜7.2 指数分布的无记忆性\",\"kind\":\"interactive\",\"source_url\":\"https://wuchen2018.pages.dev/readers/probability/exponential/\"}]}";document.body.appendChild(s);})();</script><!-- wc-feedback:end --></body>
 </html>

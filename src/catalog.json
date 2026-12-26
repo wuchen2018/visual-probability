@@ -61,6 +61,15 @@
       "source": "probability/bertrand-chord/index.html"
     },
     {
+      "slug": "independent-or-exclusive",
+      "section": "3.2.2",
+      "title": "独立与互斥",
+      "question": "两个人不可能同时中奖，就说明他们中奖这两件事相互独立吗？",
+      "rel": "independent-or-exclusive/index.html",
+      "group": "conditions",
+      "source": "probability/independent-or-exclusive/index.html"
+    },
+    {
       "slug": "bayes",
       "section": "3.4",
       "title": "贝叶斯公式",
@@ -77,6 +86,15 @@
       "rel": "conditional-independence/index.html",
       "group": "conditions",
       "source": "probability/conditional-independence/index.html"
+    },
+    {
+      "slug": "berkson-coins",
+      "section": "3.5.2",
+      "title": "伯克森悖论",
+      "question": "两枚硬币互不影响，怎么知道第一枚是反面，就能猜中第二枚？",
+      "rel": "berkson-coins/index.html",
+      "group": "conditions",
+      "source": "probability/berkson-coins/index.html"
     },
     {
       "slug": "berkson",
@@ -104,6 +122,15 @@
       "rel": "simpson/index.html",
       "group": "conditions",
       "source": "probability/simpson/index.html"
+    },
+    {
+      "slug": "two-children",
+      "section": "3.6",
+      "title": "抛两次硬币",
+      "question": "抛两次硬币，为什么一个答案是 1/3，另一个是 1/2？",
+      "rel": "two-children/index.html",
+      "group": "conditions",
+      "source": "probability/two-children/index.html"
     },
     {
       "slug": "tuesday-boy",
@@ -178,6 +205,15 @@
       "source": "probability/correlation-causation/index.html"
     },
     {
+      "slug": "binomial-hypergeometric",
+      "section": "6.2、6.4",
+      "title": "二项分布和超几何分布",
+      "question": "平均都能摸到 2 个金球，为什么摸到 5 个的概率不同？",
+      "rel": "binomial-hypergeometric/index.html",
+      "group": "distributions",
+      "source": "probability/binomial-hypergeometric/index.html"
+    },
+    {
       "slug": "poisson-distribution",
       "section": "6.3",
       "title": "泊松分布",
@@ -190,7 +226,7 @@
       "slug": "geometric-distribution",
       "section": "6.5",
       "title": "几何分布",
-      "question": "平均 20 抽出金，怎么抽完 20 次还没中？",
+      "question": "前 19 次都没抽到金卡，第 20 次更容易抽中吗？",
       "rel": "geometric-distribution/index.html",
       "group": "distributions",
       "source": "probability/geometric-distribution/index.html"
@@ -286,6 +322,24 @@
       "source": "probability/central-limit/index.html"
     },
     {
+      "slug": "birthdays",
+      "section": "14.1",
+      "title": "生日问题",
+      "question": "23 个人里，至少有两个人生日相同的概率怎么就过半了？",
+      "rel": "birthdays/index.html",
+      "group": "limits",
+      "source": "probability/birthdays/index.html"
+    },
+    {
+      "slug": "longest-run",
+      "section": "14.1",
+      "title": "聚类错觉",
+      "question": "连着抛出 20 次正面，到底有多难？",
+      "rel": "longest-run/index.html",
+      "group": "limits",
+      "source": "probability/longest-run/index.html"
+    },
+    {
       "slug": "clustering-illusion",
       "section": "14.1",
       "title": "小数定律与聚类错觉",
@@ -295,10 +349,19 @@
       "source": "probability/clustering-illusion/index.html"
     },
     {
+      "slug": "heads-nine",
+      "section": "14.2",
+      "title": "赌徒谬误",
+      "question": "连抛 9 次硬币，1/512 和 1/2 分别在问什么？",
+      "rel": "heads-nine/index.html",
+      "group": "limits",
+      "source": "probability/heads-nine/index.html"
+    },
+    {
       "slug": "gamblers-ruin",
       "section": "14.2",
       "title": "赌徒谬误与赌徒输光定理",
-      "question": "加倍下注，本金多 500 倍能多撑几局？",
+      "question": "加倍下注，本金变成原来的 500 倍，能多撑几局？",
       "rel": "gamblers-ruin/index.html",
       "group": "limits",
       "source": "probability/gamblers-ruin/index.html"
@@ -325,7 +388,7 @@
       "slug": "kl-divergence",
       "section": "15.3",
       "title": "交叉熵与 KL 散度",
-      "question": "同样两枚硬币，为什么换个方向算就不同？",
+      "question": "同样两枚硬币，为什么换个方向算，平均扣分会变？",
       "rel": "kl-divergence/index.html",
       "group": "information",
       "source": "probability/kl-divergence/index.html"

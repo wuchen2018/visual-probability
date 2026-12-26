@@ -139,7 +139,7 @@ input[type=range]{width:100%;accent-color:#86520e;height:30px}
   </div>
   <p class="marks">下面三个挑战不用提交：做到了，页面会自动打勾。</p>
   <div class="challenges">
-   <div class="ch-card" id="ch1"><strong>挑战一：甲保持 Beta(5, 2)，真抛 10 次、正面占三成，看甲变成了什么</strong><span class="ch-status" id="ch1-status">未达成</span><p class="ch-prog" id="ch1-prog"></p><p class="ch-fb" id="ch1-fb"></p></div><div class="ch-card" id="ch2"><strong>挑战二：把甲调成书里的“顽固派” Beta(100, 1)，正面占三成，看要抛多少次，甲的平均估计才降到 50% 以下</strong><span class="ch-status" id="ch2-status">未达成</span><p class="ch-prog" id="ch2-prog"></p><p class="ch-fb" id="ch2-fb"></p></div><div class="ch-card" id="ch3"><strong>挑战三：让甲和乙的平均估计相差不到 1 个百分点</strong><span class="ch-status" id="ch3-status">未达成</span><p class="ch-prog" id="ch3-prog"></p><p class="ch-fb" id="ch3-fb"></p></div>
+   <div class="ch-card" id="ch1"><strong>挑战一：甲保持 Beta(5, 2)，真抛 10 次、正面占三成，看甲变成了什么</strong><span class="ch-status" id="ch1-status">未达成</span><p class="ch-prog" id="ch1-prog"></p><p class="ch-fb" id="ch1-fb"></p></div><div class="ch-card" id="ch2"><strong>挑战二：把甲调成书里的“顽固派” Beta(100, 1)，正面占三成，看要抛多少次，甲的平均估计才降到 50% 以下</strong><span class="ch-status" id="ch2-status">未达成</span><p class="ch-prog" id="ch2-prog"></p><p class="ch-fb" id="ch2-fb"></p></div><div class="ch-card" id="ch3"><strong>挑战三：让甲和乙的平均估计起初相差至少 10 个百分点，看过抛掷结果以后相差不到 1 个百分点</strong><span class="ch-status" id="ch3-status">未达成</span><p class="ch-prog" id="ch3-prog"></p><p class="ch-fb" id="ch3-fb"></p></div>
   </div>
  </aside>
  <div class="view">
@@ -207,8 +207,8 @@ function render() {
   $('reading').textContent = (n ? '看了 ' + n + ' 次，' : '还没抛，') + '甲估计正面的概率是 ' + pct(J.mean) + '，乙是 ' + pct(Y.mean) + '，相差 ' + gap.toFixed(1) + ' 个百分点。';
   let why;
   if (!n) why = '甲心里想象了 ' + (a + b) + ' 次，其中 ' + a + ' 次正面；乙想象了 7 次，其中 2 次正面。' + (a === 2 && b === 5 ? '两人想象的一样，两条曲线一开始就完全重合，以后加进同样的结果，也会一直重合。' : '两条曲线一开始鼓起来的地方不一样。');
-  else why = '两人都把同样的 ' + h + ' 次正面、' + t + ' 次反面加进自己的账本。甲想象的 ' + (a + b) + ' 次在他的 ' + (a + b + n) + ' 次里占 ' + pct((a + b) / (a + b + n)) + '，乙想象的 7 次在他的 ' + (7 + n) + ' 次里占 ' + pct(7 / (7 + n)) + '。真抛的次数越多，两人的估计都越靠近真抛出来的 ' + r + '%，曲线也越窄。';
-  if (ni > 0) { const pn = NS[ni - 1], ph = Math.round(pn * r / 100), pg = Math.abs((a + ph) / (a + b + pn) - (2 + ph) / (7 + pn)) * 100; if (gap > pg + 0.05) why += '注意：和抛 ' + pn + ' 次时比，两人的差反而从 ' + pg.toFixed(1) + ' 变大到 ' + gap.toFixed(1) + ' 个百分点。乙想象的次数少，估计跑得快，先追上甲又超了过去。抛得更多以后，两人都会靠近 ' + r + '%，差最终会变小，但不一定每一步都在变小。'; }
+  else why = '两人都把同样的 ' + h + ' 次正面、' + t + ' 次反面加进自己的账本。甲想象的 ' + (a + b) + ' 次在他的 ' + (a + b + n) + ' 次里占 ' + pct((a + b) / (a + b + n)) + '，乙想象的 7 次在他的 ' + (7 + n) + ' 次里占 ' + pct(7 / (7 + n)) + '。在正面比例不变的前提下，抛的次数足够多，两人的平均估计都会接近 ' + r + '%。';
+  if (ni > 0) { const pn = NS[ni - 1], ph = Math.round(pn * r / 100), pg = Math.abs((a + ph) / (a + b + pn) - (2 + ph) / (7 + pn)) * 100; if (gap > pg + 0.05) why += '注意：和抛 ' + pn + ' 次时比，两人的差反而从 ' + pg.toFixed(1) + ' 变大到 ' + gap.toFixed(1) + ' 个百分点。甲想象了 ' + (a + b) + ' 次，乙想象了 7 次。同样加进一批数据，两个人的估计往 ' + r + '% 靠近的幅度可以不同。抛得更多以后，两人都会靠近 ' + r + '%，差最终会变小，但不一定每一步都在变小。'; }
   $('why').textContent = why;
   $('mobile-live').innerHTML = nw('抛 ' + n + ' 次') + ' ｜ ' + nw('甲 ' + pct(J.mean)) + ' ｜ ' + nw('乙 ' + pct(Y.mean)) + ' ｜ ' + nw('差 ' + gap.toFixed(1) + ' 点');
   
@@ -243,4 +243,4 @@ render();
 
 })();
 </script>
-<!-- wc-feedback:begin --><script data-wc-feedback-bootstrap>(function(){if(location.protocol!=="https:"||!["https://wuchen2018.github.io","https://wuchen2018.pages.dev"].includes(location.origin))return;var s=document.createElement("script");s.src="https://wuchen2018.pages.dev/feedback/widget.js?v=5546016625b88ba4";s.dataset.feedback="{\"origins\":[\"https://wuchen2018.github.io\",\"https://wuchen2018.pages.dev\"],\"api\":\"https://wuchen2018.pages.dev/api/feedback\",\"targets\":[{\"content_id\":\"probability:beta\",\"version\":\"eaf6040fac6ab98f\",\"title\":\"大白话概率论｜7.5 贝塔分布\",\"kind\":\"interactive\",\"source_url\":\"https://wuchen2018.pages.dev/readers/probability/beta/\"}]}";document.body.appendChild(s);})();</script><!-- wc-feedback:end --></body></html>
+<!-- wc-feedback:begin --><script data-wc-feedback-bootstrap>(function(){if(location.protocol!=="https:"||!["https://wuchen2018.github.io","https://wuchen2018.pages.dev"].includes(location.origin))return;var s=document.createElement("script");s.src="https://wuchen2018.pages.dev/feedback/widget.js?v=5546016625b88ba4";s.dataset.feedback="{\"origins\":[\"https://wuchen2018.github.io\",\"https://wuchen2018.pages.dev\"],\"api\":\"https://wuchen2018.pages.dev/api/feedback\",\"targets\":[{\"content_id\":\"probability:beta\",\"version\":\"07cb991076fd0423\",\"title\":\"大白话概率论｜7.5 贝塔分布\",\"kind\":\"interactive\",\"source_url\":\"https://wuchen2018.pages.dev/readers/probability/beta/\"}]}";document.body.appendChild(s);})();</script><!-- wc-feedback:end --></body></html>

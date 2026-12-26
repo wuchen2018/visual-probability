@@ -63,7 +63,7 @@ th{font-weight:600;font-size:15px;color:#3c596c}
 <h2>如果让你连猜 1 万次，你会选哪一段？还是说，每段一样宽，选哪段都一样？</h2>
 <div id="choices" role="group" aria-label="选择一个区间"></div>
 <div class="confirm"><strong id="picked" aria-live="polite">请先选一个区间。</strong><button class="primary" id="startGame" disabled>让电脑取两个数</button></div>
-<p class="small">正好碰到分界线时，我们把这个数归到右边的区间。比如两个数的和恰好是 0.9，就归到 0.9 到 1 这一段。最后一段包括 2。</p></section>
+<p class="small">正好碰到分界线时，我们把这个数归到右边的区间。比如两个数的和恰好是 0.9，就归到 0.9 到 1 这一段。最后一段包括 2。电脑模拟时，每个数随机取自 0、0.00001、0.00002……0.99999，用这些相隔十万分之一的数来近似连续取数。</p></section>
 <section id="play" class="paper" hidden>
 <div class="warm run">
 <div class="bar"><h2 id="bet"></h2><button id="newGame">换区间，重新开始</button></div>
@@ -80,7 +80,7 @@ th{font-weight:600;font-size:15px;color:#3c596c}
 <div class="legend"><span>你猜的区间</span><span>其他区间</span><span>最后一次的和</span></div>
 <p class="small">每根柱子代表一个区间。柱子越高，两个数的和落在这一段的次数就越多。</p>
 <div class="inspector warm">
-<p>小三角标出你正在查看的区间。点一根柱子，或拖动滑块，看看方格里的绿色区域怎么变。查看记录不会改变成绩。</p>
+<p>小三角标出你正在查看的区间。点一根柱子，或拖动滑块，看看绿色区域的面积和这一段的理论概率怎么变。你开局猜的区间不变。</p>
 <label for="lookup" id="readout"></label>
 <input id="lookup" type="range" min="0" max="19" step="1">
 </div>
@@ -161,6 +161,7 @@ function show(){
  $('lookup').value=k;$('readout').textContent='和落在 '+label(k)+' 之间的有 '+counts[k]+' 次'+(total<2?'。':'，占全部 '+total+' 次的 '+percent(counts[k],total)+'。');
  $('graphTitle').textContent=total<100&&inspect<0&&!open?'电脑取了哪两个数？':inspect<0?'哪些点能让你猜中？':'两个数的和在 '+label(k)+' 之间的点在哪里？';
  const showBand=total>=100||inspect>=0||open;
+ if(showBand)$('readout').textContent+=' 按连续均匀分布算，这一段的理论概率是 '+(Math.min(k,19-k)+.5)+'%。';
  $('meaning').textContent='横坐标是电脑取的第一个数，纵坐标是第二个数。橙点代表最后一次。'+(showBand?'绿色区域表示两个数的和在 '+label(k)+' 之间的所有取法。':'')+(total>1?'图里画了全部 '+total+' 次的点，有些点会重叠。':'');
  const ctx=$('plane').getContext('2d'),side=640;
  ctx.fillStyle='#f6fbfc';ctx.fillRect(0,0,side,side);
@@ -197,4 +198,4 @@ $('reset').onclick=reset;$('newGame').onclick=()=>{const prev=pick;reset();btns[
 $('startGame').onclick=()=>{if(!total)run(1)};$('once').onclick=()=>run(1);
 for(const n of [100,1000,10000])$('n'+n).onclick=()=>run(n);
 reset();
-</script><!-- wc-feedback:begin --><script data-wc-feedback-bootstrap>(function(){if(location.protocol!=="https:"||!["https://wuchen2018.github.io","https://wuchen2018.pages.dev"].includes(location.origin))return;var s=document.createElement("script");s.src="https://wuchen2018.pages.dev/feedback/widget.js?v=5546016625b88ba4";s.dataset.feedback="{\"origins\":[\"https://wuchen2018.github.io\",\"https://wuchen2018.pages.dev\"],\"api\":\"https://wuchen2018.pages.dev/api/feedback\",\"targets\":[{\"content_id\":\"probability:sum-uniform\",\"version\":\"7b39ac578c3f98da\",\"title\":\"大白话概率论｜11.2 两个均匀分布相加\",\"kind\":\"interactive\",\"source_url\":\"https://wuchen2018.pages.dev/readers/probability/sum-uniform/\"}]}";document.body.appendChild(s);})();</script><!-- wc-feedback:end --></body></html>
+</script><!-- wc-feedback:begin --><script data-wc-feedback-bootstrap>(function(){if(location.protocol!=="https:"||!["https://wuchen2018.github.io","https://wuchen2018.pages.dev"].includes(location.origin))return;var s=document.createElement("script");s.src="https://wuchen2018.pages.dev/feedback/widget.js?v=5546016625b88ba4";s.dataset.feedback="{\"origins\":[\"https://wuchen2018.github.io\",\"https://wuchen2018.pages.dev\"],\"api\":\"https://wuchen2018.pages.dev/api/feedback\",\"targets\":[{\"content_id\":\"probability:sum-uniform\",\"version\":\"5c07920a5aa09bcc\",\"title\":\"大白话概率论｜11.2 两个均匀分布相加\",\"kind\":\"interactive\",\"source_url\":\"https://wuchen2018.pages.dev/readers/probability/sum-uniform/\"}]}";document.body.appendChild(s);})();</script><!-- wc-feedback:end --></body></html>

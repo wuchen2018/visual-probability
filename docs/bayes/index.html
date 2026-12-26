@@ -392,6 +392,7 @@ function explainResult(c) {
   if (c.positive === 0) return '这次没有阳性结果，所以也没有可以用来计算“阳性后患病概率”的人群。';
   if (c.truePositive === 0) return `测出的${number(c.positive)}名阳性全部来自健康人的误判，没有真阳性，所以阳性后患病的概率是0%。`;
   if (c.falsePositive === 0) return `这组参数下，没有健康人被误判。测出的${number(c.positive)}名阳性全部来自患者，所以阳性后患病的概率是100%。`;
+  if (Math.abs(c.truePositive - c.falsePositive) <= Number.EPSILON * 8 * c.positive) return `这次共测出${number(c.positive)}名阳性，其中${number(c.truePositive)}人确实患病，另外${number(c.falsePositive)}人是健康人。两组一样大，所以测出阳性后患病的概率是50%。`;
   if (c.falsePositive > c.truePositive && c.healthy > c.sick) return `健康人有${number(c.healthy)}人，患者只有${number(c.sick)}人。健康人中${number(values['false-positive'])}%被误判，就有${number(c.falsePositive)}名阳性，已经多过了${number(c.truePositive)}名真阳性。所以只看阳性的人，真正患病的比例${c.posterior < 0.0001 ? '' : '约为'}${resultWords(c)}。`;
   if (c.truePositive === c.falsePositive) return `真阳性和被误判的健康人各有${number(c.truePositive)}人，两组人数一样多，所以阳性的人里有一半确实患病。`;
   return `这次有${number(c.sick)}名患者，其中${number(c.truePositive)}人测出阳性；${number(c.healthy)}名健康人中，${number(c.falsePositive)}人被误判为阳性。${c.truePositive > c.falsePositive ? '真阳性比假阳性多' : '假阳性比真阳性多'}，阳性后患病的概率${resultLabel(c).startsWith('<') || resultLabel(c).startsWith('>') ? '' : '约为'}${resultWords(c)}。`;
@@ -475,7 +476,7 @@ function render() {
   ];
   $('step-label').textContent = experiment ? '自己试一试' : `第${step}步 / 共4步`;
   $('step-title').textContent = experiment ? '你来改一改，看看人数怎样变化' : titles[step - 1];
-  $('step-description').textContent = experiment ? '先只改变患病率，观察真阳性、假阳性的人数和最后的概率。需要时，也可以直接在下面“可选操作项二”里修改检测的准确率。' : descriptions[step - 1];
+  $('step-description').textContent = experiment ? '先只改变患病率，观察真阳性、假阳性的人数和最后的概率。需要时，也可以直接在下面“操作二”里修改检测的准确率。' : descriptions[step - 1];
   document.querySelectorAll('#step-navigation [data-step]').forEach(button => {
     if (Number(button.dataset.step) === step) button.setAttribute('aria-current', 'step');
     else button.removeAttribute('aria-current');
@@ -651,4 +652,4 @@ document.documentElement.dataset.labReady = 'true';
   }
   addEventListener('resize',schedule);addEventListener('load',schedule);wide.addEventListener('change',schedule);update();
 })();
-</script><!-- wc-feedback:begin --><script data-wc-feedback-bootstrap>(function(){if(location.protocol!=="https:"||!["https://wuchen2018.github.io","https://wuchen2018.pages.dev"].includes(location.origin))return;var s=document.createElement("script");s.src="https://wuchen2018.pages.dev/feedback/widget.js?v=5546016625b88ba4";s.dataset.feedback="{\"origins\":[\"https://wuchen2018.github.io\",\"https://wuchen2018.pages.dev\"],\"api\":\"https://wuchen2018.pages.dev/api/feedback\",\"targets\":[{\"content_id\":\"probability:bayes\",\"version\":\"d278a62dbdf924e1\",\"title\":\"大白话概率论｜3.4 贝叶斯公式\",\"kind\":\"interactive\",\"source_url\":\"https://wuchen2018.pages.dev/readers/probability/bayes/\"}]}";document.body.appendChild(s);})();</script><!-- wc-feedback:end --></body></html>
+</script><!-- wc-feedback:begin --><script data-wc-feedback-bootstrap>(function(){if(location.protocol!=="https:"||!["https://wuchen2018.github.io","https://wuchen2018.pages.dev"].includes(location.origin))return;var s=document.createElement("script");s.src="https://wuchen2018.pages.dev/feedback/widget.js?v=5546016625b88ba4";s.dataset.feedback="{\"origins\":[\"https://wuchen2018.github.io\",\"https://wuchen2018.pages.dev\"],\"api\":\"https://wuchen2018.pages.dev/api/feedback\",\"targets\":[{\"content_id\":\"probability:bayes\",\"version\":\"bd4f80a579179454\",\"title\":\"大白话概率论｜3.4 贝叶斯公式\",\"kind\":\"interactive\",\"source_url\":\"https://wuchen2018.pages.dev/readers/probability/bayes/\"}]}";document.body.appendChild(s);})();</script><!-- wc-feedback:end --></body></html>

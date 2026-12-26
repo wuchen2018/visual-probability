@@ -130,13 +130,52 @@ footer a{color:var(--blue)}
 .wc-more{display:block;max-width:1180px;width:92%;margin:24px auto;padding:14px 0;border-top:1px solid #cbdedc;font:16px/1.7 system-ui,sans-serif}
 .wc-more a{color:#006486;text-decoration:underline;text-underline-offset:4px}
 </style>
+<style id="coinLabStyle">
+.coin-lab{display:grid;grid-template-columns:46% 54%;background:#fff;border:1px solid #cbdcdb;border-radius:15px;overflow:hidden;margin:20px 0 17px}
+.coin-ops,.coin-output{padding:22px;min-width:0}.coin-ops{background:#fff6df;border-right:1px solid #eed9ad}.coin-label{margin:13px 0 5px;font-weight:650}
+.coin-group{display:grid;grid-template-columns:.8fr 1fr 1fr;gap:6px}.coin-group button{padding:6px 2px;font-size:16px}.coin-group button[aria-pressed=true]{background:#006987;border-color:#006987;color:#fff}
+#coin-task{margin-top:10px;min-height:3.5em}.coin-pad{margin-top:18px;background:white;border:1px solid #e1cca5;border-radius:10px;padding:12px}
+.coin-shapes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:9px 0;text-align:center}.coin-pair{background:#edf5f9;padding:6px 3px 9px;border-radius:8px;font-size:15px}.coin-pair+.coin-pair{background:#e7f6ee}
+.coin-side{position:relative;display:inline-grid;place-items:center;width:48px;height:48px;margin:5px;border-radius:50%;background:#ffe198;border:2px solid #b77921;box-shadow:inset 0 0 0 3px #fff4d7;color:#734506;font-size:21px;font-weight:700}
+.coin-side.no{box-shadow:none;border-color:#c3cdd0;background:#e6ecee;color:#758790}.coin-side.no:after{content:'';height:2px;transform:rotate(-40deg);background:#7d8a91;position:absolute;width:105%}
+.coin-note{font-size:15px;line-height:1.55;color:#445e6c}
+#chance,#forecast{margin:13px 0 9px;display:flex;align-items:center;justify-content:space-between;gap:8px;line-height:1.55;background:#edf5fa;padding:12px;border-left:4px solid #177694;font-size:17px;font-weight:650;color:#104f6c}
+#forecast{border-color:#126953;background:#e9f7ef;color:#0f5e48;margin-top:23px}
+.coin-lab .pc{white-space:nowrap;font-size:23px}#next-why,#identity-why{line-height:1.8}
+.coin-math,#more-coins{border-top:1px solid #d6e1e2;margin:20px 0 12px;padding-top:12px}summary{cursor:pointer;color:#006887;font-weight:650}summary+p{margin-top:10px}
+@media(max-width:870px){.coin-lab{display:block}.coin-group button{font-size:14px}.coin-ops,.coin-output{padding:15px}#chance,#forecast{font-size:16px}.coin-lab .pc{font-size:19px}}
+</style>
 </head>
 <body id="top">
 <header><strong><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#006d95"/><path d="M6 10q7-2 12 2 5-4 12-2v16q-7-2-12 2-5-4-12-2Z" fill="#f7fcff"/><path d="M18 12v16" stroke="#006d95" stroke-width="2"/><path d="M23 6v12l3-2 3 2V6" fill="#ffc060"/></svg>武辰</strong><span>概率论 · 第 3 章</span><a style="font-size:16px;color:#006683;white-space:nowrap" href="../index.html">实验目录</a></header>
 <main>
 <h1>第一回抛出了字，第二回出字的机会会变大吗？</h1><div class="wc-reading"><span>建议先读《大白话概率论》第 3.5.1 节，再来做这个实验。</span><a target="_blank" rel="noopener" href="https://wuchen2018.github.io/probability-book/samples/conditional-independence-and-paradoxes.pdf">读本节样章（PDF）↗</a></div>
-<p class="lead">书里讲条件独立时，举过一个抛硬币的例子。桌子上摆着一枚普通币和一枚双字币：普通币一面是字、一面是花，双字币两面都是字。你闭着眼睛摸一枚，拿这一枚连抛两次，中途不换硬币。书里说，要是你看到第一回出了字，就会怀疑自己摸到的是双字币。第二回出字的机会，取决于你手里是哪种硬币：你越怀疑手里是双字币，就越觉得第二回容易出字。那么，第二回出字的机会到底涨了多少？我们把桌上的两枚硬币换成一个袋子，袋子里一共 10 枚硬币，其中有几枚双字币由你来定。书里是两种硬币各一枚，一样多，所以相当于 10 枚里有 5 枚双字币。做完下面的挑战三，你会看到书里说的条件独立指的是哪件事。</p>
-
+<p class="lead">咱们平时说，抛硬币时，第一次的结果不会影响第二次。那你看书里这个例子，<strong>为什么我告诉你第一次抛出了字，你就更有把握说第二次也会出字？</strong></p>
+<p class="lead" style="margin-top:10px">桌上有两枚硬币。普通币一面是字，一面是花。双字币两面都是字。你闭着眼睛随机摸一枚，<strong>拿着这枚硬币连抛两次，中途不换</strong>。两枚硬币被摸到的机会一样大。每次抛的时候，两面朝上的机会各占一半，哪一面朝上跟上一次无关。</p>
+<section class="coin-lab" aria-label="用第一次的结果判断手里的硬币">
+<div class="coin-ops">
+ <div class="topline"><span class="tag do">你可以操作</span><button class="reset" id="again">重来</button></div>
+ <p id="coin-task"></p>
+ <div class="coin-label">你知道自己摸到哪枚硬币吗？</div>
+ <div class="coin-group" id="identity"><button>不知道</button><button>知道是普通币</button><button>知道是双字币</button></div>
+ <div class="coin-label">第一次抛完，你看到了什么？</div>
+ <div class="coin-group" id="seen"><button>还没看</button><button>看到了字</button><button>看到了花</button></div>
+ <p class="coin-note" id="impossible" hidden>双字币两面都是字，抛不出花。</p>
+ <div class="coin-pad">
+  <b>第一次可能是哪一面朝上？</b>
+  <div class="coin-shapes" id="faces"></div>
+  <p class="coin-note" id="face-note"></p>
+ </div>
+</div>
+<div class="coin-output">
+ <span class="tag see">结果</span>
+ <div aria-live="polite"><div id="chance"></div><p id="identity-why"></p>
+ <div id="forecast"></div><p id="next-why"></p></div>
+ <details class="coin-math"><summary>第二次出字的概率怎么算？</summary><p id="coin-math-body"></p></details>
+</div>
+</section>
+<details id="more-coins"><summary>想继续试试？把两枚硬币换成一袋硬币，看看双字币有几枚时，第一次出字这条消息最有用。</summary>
+<p>袋子里一共 10 枚硬币，每枚被摸到的机会相同。开始时有 5 枚普通币和 5 枚双字币，摸到双字币的概率和刚才一样，都是一半。你可以拖动滑块，改变袋子里双字币的数量。</p>
 <section class="lab" aria-label="条件独立：袋子里的硬币实验">
   <div class="mobile-live" id="mobile-live" aria-hidden="true"></div>
   <aside>
@@ -236,6 +275,7 @@ footer a{color:var(--blue)}
     </div>
   </div>
 </section>
+</details>
 </main>
 <footer>
   <div><div>《大白话概率论》 · 第 3 章　3.5.1 从独立到条件独立 · 纸书第 88 页起</div><a href="https://wuchen2018.github.io/probability-book/samples/conditional-independence-and-paradoxes.pdf">阅读公开样章（PDF）</a></div>
@@ -411,7 +451,7 @@ footer a{color:var(--blue)}
     }
     if (ch3) {
       const mid = ch3kind === 1 ? '第二回出字的机会还是 50%。' : '第二回出字的机会一直是 100%。';
-      msgs.push('挑战三做到了。你看清了手里是' + KIND_NAME[ch3kind] + '，袋子里还有几枚双字币都没关系了：只剩这种硬币的格子，第一回出字以后，' + mid + '（看清是' + KIND_NAME[3 - ch3kind] + '也一样，' + (ch3kind === 1 ? '前后都是 100%' : '前后都是 50%') + '。）所以，不知道手里是哪枚的时候，第一回的结果会改变第二回出字的机会，也就是说两回的结果不独立；知道了是哪枚，两回的结果就互不影响。书里把这叫作条件独立：在已经知道硬币真实身份的条件下，两回的结果独立。');
+      msgs.push('挑战三做到了。你看清了手里是' + KIND_NAME[ch3kind] + '，袋子里还有几枚双字币都没关系了：只剩这种硬币的格子，第一回出字以后，' + mid + '（看清是' + KIND_NAME[3 - ch3kind] + '也一样，' + (ch3kind === 1 ? '前后都是 100%' : '前后都是 50%') + '。）所以，袋子里两种硬币都有、你又不知道手里是哪一种时，看到第一回的结果会改变你对第二回出字概率的判断，也就是说两回的结果不独立；知道了是哪枚，两回的结果就互不影响。书里把这叫作条件独立：在已经知道硬币真实身份的条件下，两回的结果独立。');
     }
     $('why').innerHTML = '';
     const nowDone = [ch1, ch2, ch3];
@@ -470,5 +510,37 @@ footer a{color:var(--blue)}
   update();
 })();
 </script>
-<!-- wc-feedback:begin --><script data-wc-feedback-bootstrap>(function(){if(location.protocol!=="https:"||!["https://wuchen2018.github.io","https://wuchen2018.pages.dev"].includes(location.origin))return;var s=document.createElement("script");s.src="https://wuchen2018.pages.dev/feedback/widget.js?v=5546016625b88ba4";s.dataset.feedback="{\"origins\":[\"https://wuchen2018.github.io\",\"https://wuchen2018.pages.dev\"],\"api\":\"https://wuchen2018.pages.dev/api/feedback\",\"targets\":[{\"content_id\":\"probability:conditional-independence\",\"version\":\"45d3e742d7434acc\",\"title\":\"大白话概率论｜3.5.1 条件独立\",\"kind\":\"interactive\",\"source_url\":\"https://wuchen2018.pages.dev/readers/probability/conditional-independence/\"}]}";document.body.appendChild(s);})();</script><!-- wc-feedback:end --></body>
+<script id="coinLabScript">
+(()=>{
+ const $=s=>document.getElementById(s);
+ const faceNames=['字','花','字','字'];
+ const rates=[.5,.5,1,1];
+ let know=0,seen=0;
+ function render(){
+  const possible=faceNames.map((name,i)=>(!know||(i<2?1:2)===know)&&(!seen||name===faceNames[seen-1]));
+  const indices=rates.map((_,i)=>i).filter(i=>possible[i]);
+  const dbl=indices.filter(i=>i>1).length, norm=indices.length-dbl;
+  const pD=dbl/indices.length, pNext=indices.reduce((v,i)=>v+rates[i],0)/indices.length;
+  const pc=p=>+(p*100).toFixed(2)+'%';
+  [...$('identity').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(know===i)));
+  [...$('seen').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(seen===i)));
+  $('seen').children[2].disabled=know===2;$('impossible').hidden=know!==2;
+  $('coin-task').textContent=know?'切换“还没看”和“看到了字”，看看第二次出字的概率有没有变化。':!seen?'点“看到了字”，观察普通币的花面和右边的两个概率。':seen===1?'再点“知道是普通币”。第一次同样出了字，第二次出字的概率是多少？':'点“看到了字”换一种情况，再看你能排除哪一面。';
+  $('faces').innerHTML=['普通币','双字币'].map((name,j)=>'<div class="coin-pair"><div>'+name+'</div>'+[0,1].map(h=>{
+   const i=2*j+h;
+   return '<span class="coin-side'+(possible[i]?'':' no')+'" aria-label="'+name+'，'+faceNames[i]+(possible[i]?'，可能':'，排除')+'">'+faceNames[i]+'</span>'
+  }).join('')+'</div>').join('');
+  $('face-note').textContent=indices.length===4?'两枚硬币一共四个面。你随机摸一枚抛一次，这四个面朝上的机会都一样大。':'划掉的面在第一次没有朝上。'+(indices.length===1?'我们已经知道第一次朝上的是普通币的'+faceNames[indices[0]]+'面。第二次重新抛，字和花都有可能朝上。':'剩下的 '+indices.length+' 个面在第一次朝上的可能性相同。');
+  $('chance').innerHTML='<span>你手里是双字币的概率</span><span class="pc">'+pc(pD)+'</span>';
+  $('forecast').innerHTML='<span>第二次抛出字的概率</span><span class="pc">'+pc(pNext)+'</span>';
+  $('identity-why').innerHTML=know===1?'你在第一次抛之前就知道手里是普通币。我们可以直接排除双字币的两个面。':know===2?'你在第一次抛之前就知道手里是双字币。它的两面都是字。':!seen?'你还没看第一次抛出的结果。普通币和双字币都有可能，两种硬币被你摸到的概率各占一半。':seen===1?'第一次抛出的是字，所以我们把普通币的花面划掉。剩下三个字面，其中两个属于双字币。<strong>你手里是双字币的概率就从 1/2 变成了 2/3。</strong>':'第一次抛出了花。双字币上没有花，所以你现在可以肯定，手里拿的就是普通币。';
+  $('next-why').innerHTML=know?'拿着'+(know===1?'普通币，每次抛出字的机会都是一半。':'双字币，每次抛出来的一定是字。')+'<strong>一旦知道了硬币的种类，第一次的结果就不会改变你对第二次的判断。</strong>书里把这种关系叫作条件独立。':!seen?'如果摸到普通币，第二次有一半的机会出字。如果摸到双字币，第二次一定出字。现在两种硬币各占一半，所以第二次出字的概率是 75%。':seen===1?'两次抛的都是你摸到的那枚硬币。你现在更有理由相信手里是双字币，而双字币下一次一定出字。所以，<strong>第二次出字的概率从 75% 提高到了约 83.33%。</strong>':'既然你拿的是普通币，第二次抛出字和花的机会就各占一半。';
+  $('coin-math-body').textContent=pD===1?'双字币两面都是字，所以第二次出字的概率是 100%。':pD===0?'普通币只有一面是字，所以第二次出字的概率是 1/2。':'摸到普通币的概率是 '+norm+'/'+indices.length+'，摸到双字币的概率是 '+dbl+'/'+indices.length+'。所以第二次出字的概率是 '+norm+'/'+indices.length+' × 1/2 ＋ '+dbl+'/'+indices.length+' × 1 ＝ '+(seen?'5/6，约为 83.33%。':'3/4，也就是 75%。');
+ }
+ [...$('identity').children].forEach((b,i)=>b.onclick=()=>{know=i;if(know===2&&seen===2)seen=0;render()});
+ [...$('seen').children].forEach((b,i)=>b.onclick=()=>{seen=i;render()});
+ $('again').onclick=()=>{know=0;seen=0;document.querySelector('.coin-math').open=false;render()};render();
+})();
+</script>
+<!-- wc-feedback:begin --><script data-wc-feedback-bootstrap>(function(){if(location.protocol!=="https:"||!["https://wuchen2018.github.io","https://wuchen2018.pages.dev"].includes(location.origin))return;var s=document.createElement("script");s.src="https://wuchen2018.pages.dev/feedback/widget.js?v=5546016625b88ba4";s.dataset.feedback="{\"origins\":[\"https://wuchen2018.github.io\",\"https://wuchen2018.pages.dev\"],\"api\":\"https://wuchen2018.pages.dev/api/feedback\",\"targets\":[{\"content_id\":\"probability:conditional-independence\",\"version\":\"dbb943ffbea5d572\",\"title\":\"大白话概率论｜3.5.1 条件独立\",\"kind\":\"interactive\",\"source_url\":\"https://wuchen2018.pages.dev/readers/probability/conditional-independence/\"}]}";document.body.appendChild(s);})();</script><!-- wc-feedback:end --></body>
 </html>

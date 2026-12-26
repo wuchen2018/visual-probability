@@ -133,7 +133,7 @@ input[type=range]{width:100%;accent-color:#86520e;height:30px}
    <p class="marks">B 组 4 块田一起加减同样多，组内起伏不变。</p>
   </div>
   <div class="ctrl-block">
-   <p class="ctrl-title">假设肥料没用：把 12 块田的肥料标签打乱，重新分成三组</p>
+   <p class="ctrl-title">假设每块田用哪种肥料都一样：把 12 块田的肥料标签打乱，重新分成三组</p>
    <div class="btns g2 g2s"><button type="button" id="sh1">打乱 1 次</button><button type="button" id="sh1000">再打乱 1000 次</button></div>
    <p class="marks" id="sh-note"></p>
   </div>
@@ -163,8 +163,8 @@ input[type=range]{width:100%;accent-color:#86520e;height:30px}
   </div>
   <details id="explain"><summary>为什么分母是 2 和 9？打乱标签和 F 分布是什么关系？</summary>
    <p>三组平均数里，总平均定了以后，知道两组就能算出第三组，所以组间平方和有 2 个自由度。每组的平均数定了以后，知道 3 块田就能算出第 4 块，三组一共 3 × 3 ＝ 9 个自由度。F ＝ (组间平方和 ÷ 2) ÷ (组内平方和 ÷ 9)。书里的原始数据是 (104 ÷ 2) ÷ (26 ÷ 9) ＝ 18.0。</p>
-   <p>书里讲 F 分布从哪来时，用的就是打乱标签这个思想实验：假如三种肥料一模一样，哪块田贴哪个标签全凭运气，把打乱、算 F 重复成千上万次，这些 F 值的分布接近自由度为 2 和 9 的 F 分布。页面上的 p 值是按 F(2, 9) 算的，它要求每块田的收成相互独立、每组都服从正态分布、三组的方差相同。打乱标签只用到眼前这 12 个数，两种算法得出的比例接近，但不完全一样。</p>
-   <p>结果区的 p 值就是用这两个自由度，按分子自由度 2、分母自由度 9 的 F 分布，也就是 F(2, 9) 算的。F 分布表里，F(2, 9) 超过 4.26 的概率是 5%，所以 F 小于 4.26 时 p 值就超过 5%。p 值低于 5% 只说明三种肥料的平均效果不全相同，具体是哪两种之间有差别，还得做事后的多重比较。</p>
+   <p>打乱标签时，咱们假设每块田不管用哪种肥料，收成都一样。这样，12 个亩产可以原样保留，只要电脑把肥料标签重新随机分配，就能看看光靠分组能凑出多大的 F。多打乱几次，图上的比例通常就更接近这 12 个数所有分组中 F 达到或超过原值的比例。</p>
+   <p>结果区的 p 值另有算法。咱们假设各块田的收成相互独立，每组亩产服从正态分布，三组方差相同。如果三组平均亩产也相同，F 就服从自由度为 2 和 9 的 F 分布。查表可知，右边占 5% 的区域从约 4.26 开始。电脑按这个分布算出的 p 值和打乱标签所得的比例可能不同。p 值低于 5% 时，我们有理由认为三种肥料的平均效果不全相同，具体是哪两种之间有差别，还得做事后的多重比较。</p>
   </details>
  </div>
 </section>
@@ -215,13 +215,18 @@ function plot(G, st) {
 }
 function hist(Fo) {
   const W = 380, H = 150, bins = Array(21).fill(0);
-  shuf.forEach(f => bins[Math.min(20, Math.floor(f))]++);
+  const tail = Array(21).fill(0);
+  shuf.forEach(f => { const i = Math.min(20, Math.floor(f + 1e-9)); bins[i]++; if(f >= Fo - 1e-9) tail[i]++; });
   const mx = Math.max(1, ...bins), bw = (W - 40) / 21;
   let m = '<path d="M30 ' + (H - 24) + 'H' + (W - 6) + '" stroke="#9cb3b9"/>';
-  bins.forEach((c, i) => { const h = c / mx * (H - 44); if (c) m += '<rect x="' + (30 + i * bw + 1) + '" y="' + (H - 24 - h) + '" width="' + (bw - 2) + '" height="' + h + '" fill="' + (i >= Math.floor(Math.min(20, Fo)) ? '#c78a2d' : '#55aeca') + '"/>'; });
+  bins.forEach((c, i) => {
+    const base = H - 24, scale = (H - 44) / mx, left = 30 + i * bw + 1;
+    const rect = (y, count, color) => count ? `<rect x="${left}" y="${y}" width="${bw-2}" height="${count*scale}" fill="${color}"><title>${count} 次</title></rect>` : '';
+    m += rect(base-(c-tail[i])*scale,c-tail[i],'#55aeca') + rect(base-c*scale,tail[i],'#c78a2d');
+  });
   for (const t of [0, 5, 10, 15, 20]) m += '<text x="' + (30 + t * bw) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="' + FS() + '" fill="#5b7280">' + (t === 20 ? '20+' : t) + '</text>';
   const xo = 30 + Math.min(20.5, Fo) * bw;
-  m += '<path d="M' + xo + ' 10V' + (H - 24) + '" stroke="#b2510f" stroke-width="2" stroke-dasharray="4 3"/><text x="' + (xo > W * 0.55 ? xo - 5 : xo + 5) + '" y="' + (FS() + 6) + '" text-anchor="' + (xo > W * 0.55 ? 'end' : 'start') + '" font-size="' + FS() + '" fill="#874311">眼前 F ＝ ' + r1(Fo) + '</text>';
+  if(Fo<20) m += '<path d="M' + xo + ' 10V' + (H - 24) + '" stroke="#b2510f" stroke-width="2" stroke-dasharray="4 3"/><text x="' + (xo > W * 0.55 ? xo - 5 : xo + 5) + '" y="' + (FS() + 6) + '" text-anchor="' + (xo > W * 0.55 ? 'end' : 'start') + '" font-size="' + FS() + '" fill="#874311">眼前 F ＝ ' + r1(Fo) + '</text>';
   $('hist').innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="打乱标签得到的 F 值分布">' + m + '</svg>';
 }
 function render() {
@@ -229,21 +234,21 @@ function render() {
   const ge = shuf.filter(f => f >= st.F - 1e-9).length, N = shuf.length;
   if (acted && b === 26 && !sig) c1 = true;
   if (acted && Math.abs(s - 1) < 1e-9 && !sig) c2 = true;
-  if (!c3 && Math.abs(s - 1) < 1e-9 && b === 26 && N >= 1000) { c3 = true; fb3 = '做到了。用书里的数据打乱了 ' + N + ' 次，F 不小于 18 的只有 ' + ge + ' 次。假如肥料没用、哪块田贴哪个标签全凭运气，几乎凑不出这么大的 F。书里由此下结论：三种肥料的平均亩产并非全部相等。要是你再把组内起伏拖到 3 倍，眼前的 F 会降到 2；那时再打乱 1000 次，大约五分之一的 F 不小于 2，和按 F 分布算的 p 值 19.1% 差不多。'; }
+  if (!c3 && Math.abs(s - 1) < 1e-9 && b === 26 && N >= 1000) { c3 = true; fb3 = '做到了。用书里的数据打乱了 ' + N + ' 次，F 不小于 18 的有 ' + ge + ' 次。假如每块田用哪种肥料都一样、哪块田贴哪个标签全凭运气，几乎凑不出这么大的 F。书里由此下结论：三种肥料的平均亩产并非全部相等。要是你再把组内起伏拖到 3 倍，眼前的 F 会降到 2；那时再打乱 1000 次，大约五分之一的 F 不小于 2，和按 F 分布算的 p 值 19.1% 差不多。'; }
   $('s').value = s; $('s-v').textContent = r1(s); $('b').value = b; $('b-v').textContent = b;
   plot(G, st);
-  $('stats').innerHTML = '<div>组间平方和<b>' + r2(st.ssa) + '</b></div><div>组内平方和<b>' + r2(st.sse) + '</b></div><div>F 值<b>' + r2(st.F) + '</b></div><div>p 值<b>' + pp(st.p) + '</b></div><div>5% 的门槛<b>F ＝ 4.26</b></div><div>结论<b>' + (sig ? '不全相同' : '难说') + '</b></div>';
-  $('calc').textContent = 'F ＝ (' + r2(st.ssa) + ' ÷ 2) ÷ (' + r2(st.sse) + ' ÷ 9) ＝ ' + r2(st.F) + '。组间平方和 ＝ 4 × 各组平均数与总平均 ' + r2(st.grand) + ' 之差的平方之和；组内平方和 ＝ 每块田与本组平均数之差的平方之和。';
+  $('stats').innerHTML = '<div>组间平方和<b>' + r2(st.ssa) + '</b></div><div>组内平方和<b>' + r2(st.sse) + '</b></div><div>F 值<b>' + r2(st.F) + '</b></div><div>p 值<b>' + pp(st.p) + '</b></div><div>5% 的门槛<b>F ≈ 4.26</b></div><div>结论<b>' + (sig ? '不全相同' : '难说') + '</b></div>';
+  $('calc').textContent = 'F ≈ (' + r2(st.ssa) + ' ÷ 2) ÷ (' + r2(st.sse) + ' ÷ 9) ≈ ' + r2(st.F) + '。组间平方和 ＝ 4 × 各组平均数与总平均 ' + r2(st.grand) + ' 之差的平方之和；组内平方和 ＝ 每块田与本组平均数之差的平方之和。';
   $('reading').textContent = 'F ＝ ' + r2(st.F) + '，p 值' + (st.p < 0.0001 ? '不到 0.01%' : '约 ' + pp(st.p)) + '，' + (sig ? '低于 5%，有证据认为三种肥料的效果不全相同。' : '高于 5%，凭这 12 块田还难说肥料效果有差别。');
   let why;
   if (Math.abs(s - 1) > 1e-9 && b === 26) why = '三组平均数没动，组间平方和还是 104；组内起伏放大到 ' + r1(s) + ' 倍，每个差距放大 ' + r1(s) + ' 倍，差距的平方就放大 ' + r1(s) + '² 倍，组内平方和变成 26 × ' + r1(s) + '² ＝ ' + r2(st.sse) + '。分母变' + (s > 1 ? '大' : '小') + '，F 就跟着变' + (s > 1 ? '小' : '大') + '。';
-  else if (b !== 26) why = 'B 组平均亩产变成 ' + b + '，三组平均数是 21、' + b + '、19，总平均跟着变成 (21 ＋ ' + b + ' ＋ 19) ÷ 3 ＝ ' + r2(st.grand) + '。三组平均数离得' + (b < 26 ? '更近' : '更远') + '，组间平方和变成 ' + r2(st.ssa) + '，F ＝ (' + r2(st.ssa) + ' ÷ 2) ÷ (' + r2(st.sse) + ' ÷ 9) ＝ ' + r2(st.F) + '。' + (Math.abs(s - 1) < 1e-9 ? '组内起伏没变，组内平方和还是 ' : '组内平方和是 ') + r2(st.sse) + '。';
+  else if (b !== 26) why = 'B 组平均亩产变成 ' + b + '，三组平均数是 21、' + b + '、19，总平均跟着变成 (21 ＋ ' + b + ' ＋ 19) ÷ 3 ＝ ' + r2(st.grand) + '。三组平均数离得' + (b < 26 ? '更近' : '更远') + '，组间平方和变成 ' + r2(st.ssa) + '，F ≈ (' + r2(st.ssa) + ' ÷ 2) ÷ (' + r2(st.sse) + ' ÷ 9) ≈ ' + r2(st.F) + '。' + (Math.abs(s - 1) < 1e-9 ? '组内起伏没变，组内平方和还是 ' : '组内平方和是 ') + r2(st.sse) + '。';
   else why = '这是书里的原始数据：组间平方和 104，组内平方和 26，F ＝ (104 ÷ 2) ÷ (26 ÷ 9) ＝ 52 ÷ 2.889 ≈ 18.0。同组的田收成很接近，三组的平均数却离得挺远。';
   $('why').textContent = why;
   $('sh-note').textContent = N ? '已经打乱了 ' + N + ' 次。改了上面的滑块，眼前的数据就变了，打乱的记录会清空。' : '每打乱一次，程序就把眼前这 12 个亩产随机分成三组，各 4 块，再算一次 F。';
   hist(st.F);
-  $('hist-cap').textContent = N ? '打乱了 ' + N + ' 次，F 不小于眼前 ' + r2(st.F) + ' 的有 ' + ge + ' 次，占 ' + (ge / N * 100).toFixed(1) + '%。结果区的 p 值 ' + pp(st.p) + ' 是按 F 分布（分子自由度 2、分母自由度 9）算的；打乱标签只用这 12 个数，前提不同，两个比例接近但不会完全一样，比例很小时差得更明显。橙色柱是不小于眼前 F 的那几档' + (ge && ge < 15 ? '，这次只有 ' + ge + ' 次，柱子太矮，几乎看不见' : '') + '。' : '还没打乱过。点“打乱 1 次”或“再打乱 1000 次”，这里会画出每次算出的 F 值落在哪一档。';
-  $('mobile-live').innerHTML = nw('F ＝ ' + r2(st.F)) + ' ｜ ' + nw('p ' + pp(st.p)) + ' ｜ ' + nw(sig ? '效果不全相同' : '难说') + (N ? ' ｜ ' + nw('打乱 ' + N + ' 次，' + ge + ' 次 F ≥ ' + r1(st.F)) : '');
+  $('hist-cap').textContent = N ? '打乱了 ' + N + ' 次，F 不小于眼前 ' + r2(st.F) + ' 的有 ' + ge + ' 次，占 ' + (ge / N * 100).toFixed(1) + '%。结果区的 p 值 ' + pp(st.p) + ' 是按 F 分布（分子自由度 2、分母自由度 9）算的；打乱标签只用这 12 个数，每次重新分组，看看有多少次能得到这么大的 F。图中橙色部分只计入 F 达到或超过原值的次数，最后一档合并了所有不小于 20 的 F 值' + (ge && ge < 15 ? '，这次只有 ' + ge + ' 次，柱子太矮，几乎看不见' : '') + '。' : '还没打乱过。点“打乱 1 次”或“再打乱 1000 次”，这里会画出每次算出的 F 值落在哪一档。';
+  $('mobile-live').innerHTML = nw('F ＝ ' + r2(st.F)) + ' ｜ ' + nw('p ' + pp(st.p)) + ' ｜ ' + nw(sig ? '效果不全相同' : '难说') + (N ? ' ｜ ' + nw('打乱 ' + N + ' 次，' + ge + ' 次 F ≥ ' + r2(st.F)) : '');
   
   const set = (id, done, fb, prog) => {
     $(id).classList.toggle('done', done);
@@ -252,7 +257,7 @@ function render() {
     $(id + '-prog').textContent = done ? '' : (prog || '');
   };
 
-  set('ch1', c1, '做到了。组内起伏放大到约 2.1 倍以后，F 就掉到 4.26 以下，p 值超过 5%。三组的平均数一点没动，组间平方和一直是 104，变的只有分母：同组的田收成越参差，平均数之间差 7 千克就越可能是随机起伏凑出来的。所以只看平均数差多少，判断不了肥料有没有用。', b !== 26 ? '先把 B 组拖回 26 千克。' : '拖动组内起伏的滑块，让 F 低于 4.26。F 正好等于 4.26 时，p 值正好是 5%。');
+  set('ch1', c1, '做到了。组内起伏放大到约 2.1 倍以后，F 就掉到 4.26 以下，p 值超过 5%。三组的平均数一点没动，组间平方和一直是 104，变的只有分母：同组的田收成越参差，平均数之间差 7 千克就越可能是随机起伏凑出来的。所以只看平均数差多少，判断不了三种肥料的效果有没有差别。', b !== 26 ? '先把 B 组拖回 26 千克。' : '拖动组内起伏的滑块，让 F 低于 4.26。p 值等于 5% 时，F 约为 4.26。');
   set('ch2', c2, '做到了。B 组降到 22 千克时，组间平方和只剩约 18.67，F ≈ 3.23，p 值超过 5%；23 千克时 F ≈ 5.54，p 值还低于 5%。组内起伏不变时，三组平均数离得越近，组间差距就越难比组内的随机起伏大出多少。', Math.abs(s - 1) > 1e-9 ? '先把组内起伏拖回 1 倍。' : '把 B 组的平均亩产往下拉。');
   set('ch3', c3, fb3, Math.abs(s - 1) > 1e-9 || b !== 26 ? '先把两个滑块拖回 1 倍和 26 千克。' : '点“再打乱 1000 次”。');
   
@@ -276,4 +281,4 @@ render();
 
 })();
 </script>
-<!-- wc-feedback:begin --><script data-wc-feedback-bootstrap>(function(){if(location.protocol!=="https:"||!["https://wuchen2018.github.io","https://wuchen2018.pages.dev"].includes(location.origin))return;var s=document.createElement("script");s.src="https://wuchen2018.pages.dev/feedback/widget.js?v=5546016625b88ba4";s.dataset.feedback="{\"origins\":[\"https://wuchen2018.github.io\",\"https://wuchen2018.pages.dev\"],\"api\":\"https://wuchen2018.pages.dev/api/feedback\",\"targets\":[{\"content_id\":\"probability:one-way-anova\",\"version\":\"4318410fe73dfcc3\",\"title\":\"大白话概率论｜19.1 方差分析\",\"kind\":\"interactive\",\"source_url\":\"https://wuchen2018.pages.dev/readers/probability/one-way-anova/\"}]}";document.body.appendChild(s);})();</script><!-- wc-feedback:end --></body></html>
+<!-- wc-feedback:begin --><script data-wc-feedback-bootstrap>(function(){if(location.protocol!=="https:"||!["https://wuchen2018.github.io","https://wuchen2018.pages.dev"].includes(location.origin))return;var s=document.createElement("script");s.src="https://wuchen2018.pages.dev/feedback/widget.js?v=5546016625b88ba4";s.dataset.feedback="{\"origins\":[\"https://wuchen2018.github.io\",\"https://wuchen2018.pages.dev\"],\"api\":\"https://wuchen2018.pages.dev/api/feedback\",\"targets\":[{\"content_id\":\"probability:one-way-anova\",\"version\":\"a41b53d02b14dee2\",\"title\":\"大白话概率论｜19.1 方差分析\",\"kind\":\"interactive\",\"source_url\":\"https://wuchen2018.pages.dev/readers/probability/one-way-anova/\"}]}";document.body.appendChild(s);})();</script><!-- wc-feedback:end --></body></html>
